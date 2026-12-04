@@ -1,17 +1,17 @@
 [
     {
-        "time_stamp": 1796167690,
+        "time_stamp": 1796363031,
         "id": "76561198210275259",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772491,
+            "allowed_at_time": 1796967831,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167703,
+        "time_stamp": 1796363032,
         "id": "76561198126545924",
         "response": {
             "allowed": true,
@@ -22,15 +22,18 @@
         }
     },
     {
-        "time_stamp": 1796167691,
+        "time_stamp": 1796363031,
         "id": "76561198123987772",
         "response": {
             "allowed": true,
-            "reason": 0
+            "reason": 0,
+            "allowed_at_time": 0,
+            "steamguard_required_days": 15,
+            "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167706,
+        "time_stamp": 1796363033,
         "id": "76561198313790296",
         "response": {
             "allowed": true,
@@ -41,7 +44,7 @@
         }
     },
     {
-        "time_stamp": 1796167706,
+        "time_stamp": 1796363035,
         "id": "76561198314418549",
         "response": {
             "allowed": true,
@@ -52,7 +55,7 @@
         }
     },
     {
-        "time_stamp": 1796167703,
+        "time_stamp": 1796363032,
         "id": "76561198357039108",
         "response": {
             "allowed": true,
@@ -63,7 +66,7 @@
         }
     },
     {
-        "time_stamp": 1796167703,
+        "time_stamp": 1796363032,
         "id": "76561198161176458",
         "response": {
             "allowed": true,
@@ -74,7 +77,7 @@
         }
     },
     {
-        "time_stamp": 1796167707,
+        "time_stamp": 1796363034,
         "id": "76561198370597902",
         "response": {
             "allowed": false,
@@ -85,7 +88,7 @@
         }
     },
     {
-        "time_stamp": 1796167705,
+        "time_stamp": 1796363032,
         "id": "76561198126330161",
         "response": {
             "allowed": true,
@@ -96,7 +99,7 @@
         }
     },
     {
-        "time_stamp": 1796167706,
+        "time_stamp": 1796363033,
         "id": "76561198355625888",
         "response": {
             "allowed": true,
@@ -107,7 +110,7 @@
         }
     },
     {
-        "time_stamp": 1796167704,
+        "time_stamp": 1796363034,
         "id": "76561198028121353",
         "response": {
             "allowed": true,
@@ -118,7 +121,7 @@
         }
     },
     {
-        "time_stamp": 1796167705,
+        "time_stamp": 1796363034,
         "id": "76561198128158703",
         "response": {
             "allowed": true,
@@ -129,7 +132,7 @@
         }
     },
     {
-        "time_stamp": 1796167755,
+        "time_stamp": 1796363079,
         "id": "76561198107061020",
         "response": {
             "allowed": true,
@@ -140,7 +143,7 @@
         }
     },
     {
-        "time_stamp": 1796167799,
+        "time_stamp": 1796363084,
         "id": "76561198827778875",
         "response": {
             "allowed": true,
@@ -151,7 +154,7 @@
         }
     },
     {
-        "time_stamp": 1796167736,
+        "time_stamp": 1796363068,
         "id": "76561197960448844",
         "response": {
             "allowed": true,
@@ -162,7 +165,7 @@
         }
     },
     {
-        "time_stamp": 1796167804,
+        "time_stamp": 1796363071,
         "id": "76561198994972718",
         "response": {
             "allowed": true,
@@ -173,7 +176,7 @@
         }
     },
     {
-        "time_stamp": 1796167764,
+        "time_stamp": 1796363045,
         "id": "76561198171544970",
         "response": {
             "allowed": true,
@@ -184,7 +187,7 @@
         }
     },
     {
-        "time_stamp": 1796167787,
+        "time_stamp": 1796363074,
         "id": "76561198393004695",
         "response": {
             "allowed": true,
@@ -195,7 +198,7 @@
         }
     },
     {
-        "time_stamp": 1796167708,
+        "time_stamp": 1796363074,
         "id": "76561198139001462",
         "response": {
             "allowed": true,
@@ -206,7 +209,7 @@
         }
     },
     {
-        "time_stamp": 1796167732,
+        "time_stamp": 1796363073,
         "id": "76561198368348725",
         "response": {
             "allowed": true,
@@ -217,7 +220,7 @@
         }
     },
     {
-        "time_stamp": 1796167771,
+        "time_stamp": 1796363063,
         "id": "76561198279699012",
         "response": {
             "allowed": true,
@@ -228,7 +231,7 @@
         }
     },
     {
-        "time_stamp": 1796167802,
+        "time_stamp": 1796363092,
         "id": "76561198868020752",
         "response": {
             "allowed": true,
@@ -239,7 +242,7 @@
         }
     },
     {
-        "time_stamp": 1796167788,
+        "time_stamp": 1796363078,
         "id": "76561198406432974",
         "response": {
             "allowed": true,
@@ -250,7 +253,7 @@
         }
     },
     {
-        "time_stamp": 1796167770,
+        "time_stamp": 1796363107,
         "id": "76561198259330995",
         "response": {
             "allowed": true,
@@ -261,7 +264,7 @@
         }
     },
     {
-        "time_stamp": 1796167719,
+        "time_stamp": 1796363037,
         "id": "76561198001327955",
         "response": {
             "allowed": true,
@@ -272,7 +275,7 @@
         }
     },
     {
-        "time_stamp": 1796167719,
+        "time_stamp": 1796363038,
         "id": "76561198870469857",
         "response": {
             "allowed": true,
@@ -283,7 +286,7 @@
         }
     },
     {
-        "time_stamp": 1796167710,
+        "time_stamp": 1796363039,
         "id": "76561198117967228",
         "response": {
             "allowed": true,
@@ -294,7 +297,7 @@
         }
     },
     {
-        "time_stamp": 1796167737,
+        "time_stamp": 1796363101,
         "id": "76561198011024503",
         "response": {
             "allowed": true,
@@ -305,7 +308,7 @@
         }
     },
     {
-        "time_stamp": 1796167792,
+        "time_stamp": 1796363088,
         "id": "76561198436353479",
         "response": {
             "allowed": true,
@@ -316,7 +319,7 @@
         }
     },
     {
-        "time_stamp": 1796167721,
+        "time_stamp": 1796363090,
         "id": "76561198110565621",
         "response": {
             "allowed": true,
@@ -327,7 +330,7 @@
         }
     },
     {
-        "time_stamp": 1796167808,
+        "time_stamp": 1796363072,
         "id": "76561199188976500",
         "response": {
             "allowed": true,
@@ -338,7 +341,7 @@
         }
     },
     {
-        "time_stamp": 1796167776,
+        "time_stamp": 1796363091,
         "id": "76561198315929726",
         "response": {
             "allowed": false,
@@ -349,7 +352,7 @@
         }
     },
     {
-        "time_stamp": 1796167777,
+        "time_stamp": 1796363108,
         "id": "76561198324736954",
         "response": {
             "allowed": true,
@@ -360,7 +363,7 @@
         }
     },
     {
-        "time_stamp": 1796167769,
+        "time_stamp": 1796363041,
         "id": "76561198251835488",
         "response": {
             "allowed": true,
@@ -371,7 +374,7 @@
         }
     },
     {
-        "time_stamp": 1796167712,
+        "time_stamp": 1796363098,
         "id": "76561198192399786",
         "response": {
             "allowed": true,
@@ -382,7 +385,7 @@
         }
     },
     {
-        "time_stamp": 1796167755,
+        "time_stamp": 1796363099,
         "id": "76561198109083829",
         "response": {
             "allowed": true,
@@ -393,7 +396,7 @@
         }
     },
     {
-        "time_stamp": 1796167730,
+        "time_stamp": 1796363065,
         "id": "76561198026438875",
         "response": {
             "allowed": true,
@@ -404,7 +407,7 @@
         }
     },
     {
-        "time_stamp": 1796167739,
+        "time_stamp": 1796363045,
         "id": "76561198021629919",
         "response": {
             "allowed": true,
@@ -415,7 +418,7 @@
         }
     },
     {
-        "time_stamp": 1796167781,
+        "time_stamp": 1796363042,
         "id": "76561198352957086",
         "response": {
             "allowed": true,
@@ -426,7 +429,7 @@
         }
     },
     {
-        "time_stamp": 1796167781,
+        "time_stamp": 1796363066,
         "id": "76561198351294632",
         "response": {
             "allowed": true,
@@ -437,7 +440,7 @@
         }
     },
     {
-        "time_stamp": 1796167761,
+        "time_stamp": 1796363105,
         "id": "76561198150467988",
         "response": {
             "allowed": true,
@@ -448,7 +451,7 @@
         }
     },
     {
-        "time_stamp": 1796167732,
+        "time_stamp": 1796363067,
         "id": "76561198096632451",
         "response": {
             "allowed": true,
@@ -459,18 +462,18 @@
         }
     },
     {
-        "time_stamp": 1796167712,
+        "time_stamp": 1796363035,
         "id": "76561198354598999",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772512,
+            "allowed_at_time": 1796967835,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167760,
+        "time_stamp": 1796363069,
         "id": "76561198145946545",
         "response": {
             "allowed": true,
@@ -481,7 +484,7 @@
         }
     },
     {
-        "time_stamp": 1796167713,
+        "time_stamp": 1796363042,
         "id": "76561198164557965",
         "response": {
             "allowed": true,
@@ -492,7 +495,7 @@
         }
     },
     {
-        "time_stamp": 1796167760,
+        "time_stamp": 1796363070,
         "id": "76561198146465337",
         "response": {
             "allowed": true,
@@ -503,7 +506,7 @@
         }
     },
     {
-        "time_stamp": 1796167786,
+        "time_stamp": 1796363043,
         "id": "76561198382511664",
         "response": {
             "allowed": true,
@@ -514,7 +517,7 @@
         }
     },
     {
-        "time_stamp": 1796167768,
+        "time_stamp": 1796363070,
         "id": "76561198251597496",
         "response": {
             "allowed": true,
@@ -525,7 +528,7 @@
         }
     },
     {
-        "time_stamp": 1796167714,
+        "time_stamp": 1796363073,
         "id": "76561198065725089",
         "response": {
             "allowed": true,
@@ -536,7 +539,7 @@
         }
     },
     {
-        "time_stamp": 1796167786,
+        "time_stamp": 1796363045,
         "id": "76561198387619217",
         "response": {
             "allowed": true,
@@ -547,7 +550,7 @@
         }
     },
     {
-        "time_stamp": 1796167757,
+        "time_stamp": 1796363074,
         "id": "76561198114321455",
         "response": {
             "allowed": true,
@@ -558,7 +561,7 @@
         }
     },
     {
-        "time_stamp": 1796167772,
+        "time_stamp": 1796363090,
         "id": "76561198281692011",
         "response": {
             "allowed": true,
@@ -569,7 +572,7 @@
         }
     },
     {
-        "time_stamp": 1796167779,
+        "time_stamp": 1796363110,
         "id": "76561198335227794",
         "response": {
             "allowed": true,
@@ -580,7 +583,7 @@
         }
     },
     {
-        "time_stamp": 1796167716,
+        "time_stamp": 1796363076,
         "id": "76561199002451092",
         "response": {
             "allowed": true,
@@ -591,7 +594,7 @@
         }
     },
     {
-        "time_stamp": 1796167717,
+        "time_stamp": 1796363077,
         "id": "76561198258371221",
         "response": {
             "allowed": true,
@@ -602,7 +605,7 @@
         }
     },
     {
-        "time_stamp": 1796167718,
+        "time_stamp": 1796363049,
         "id": "76561198051725954",
         "response": {
             "allowed": true,
@@ -613,7 +616,7 @@
         }
     },
     {
-        "time_stamp": 1796167757,
+        "time_stamp": 1796363049,
         "id": "76561198121643357",
         "response": {
             "allowed": true,
@@ -624,7 +627,7 @@
         }
     },
     {
-        "time_stamp": 1796167759,
+        "time_stamp": 1796363080,
         "id": "76561198132262671",
         "response": {
             "allowed": true,
@@ -635,7 +638,7 @@
         }
     },
     {
-        "time_stamp": 1796167742,
+        "time_stamp": 1796363037,
         "id": "76561198047438206",
         "response": {
             "allowed": true,
@@ -646,7 +649,7 @@
         }
     },
     {
-        "time_stamp": 1796167773,
+        "time_stamp": 1796363050,
         "id": "76561198283395702",
         "response": {
             "allowed": true,
@@ -657,7 +660,7 @@
         }
     },
     {
-        "time_stamp": 1796167709,
+        "time_stamp": 1796363037,
         "id": "76561198016825144",
         "response": {
             "allowed": true,
@@ -668,7 +671,7 @@
         }
     },
     {
-        "time_stamp": 1796167746,
+        "time_stamp": 1796363081,
         "id": "76561198066382393",
         "response": {
             "allowed": true,
@@ -679,7 +682,7 @@
         }
     },
     {
-        "time_stamp": 1796167743,
+        "time_stamp": 1796363038,
         "id": "76561198049905605",
         "response": {
             "allowed": true,
@@ -690,7 +693,7 @@
         }
     },
     {
-        "time_stamp": 1796167776,
+        "time_stamp": 1796363082,
         "id": "76561198318944318",
         "response": {
             "allowed": true,
@@ -701,7 +704,7 @@
         }
     },
     {
-        "time_stamp": 1796167768,
+        "time_stamp": 1796363106,
         "id": "76561198237402290",
         "response": {
             "allowed": true,
@@ -723,7 +726,7 @@
         }
     },
     {
-        "time_stamp": 1796167759,
+        "time_stamp": 1796363105,
         "id": "76561198134044398",
         "response": {
             "allowed": true,
@@ -734,7 +737,7 @@
         }
     },
     {
-        "time_stamp": 1796167782,
+        "time_stamp": 1796363086,
         "id": "76561198355953202",
         "response": {
             "allowed": true,
@@ -745,7 +748,7 @@
         }
     },
     {
-        "time_stamp": 1796167806,
+        "time_stamp": 1796363077,
         "id": "76561199038151643",
         "response": {
             "allowed": true,
@@ -756,7 +759,7 @@
         }
     },
     {
-        "time_stamp": 1796167751,
+        "time_stamp": 1796363082,
         "id": "76561198082419386",
         "response": {
             "allowed": true,
@@ -767,7 +770,7 @@
         }
     },
     {
-        "time_stamp": 1796167795,
+        "time_stamp": 1796363052,
         "id": "76561198808371265",
         "response": {
             "allowed": true,
@@ -778,7 +781,7 @@
         }
     },
     {
-        "time_stamp": 1796167749,
+        "time_stamp": 1796363052,
         "id": "76561198078322518",
         "response": {
             "allowed": true,
@@ -789,18 +792,18 @@
         }
     },
     {
-        "time_stamp": 1796167802,
+        "time_stamp": 1796363115,
         "id": "76561198867465159",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772602,
+            "allowed_at_time": 1796967915,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167736,
+        "time_stamp": 1796363084,
         "id": "76561198006715789",
         "response": {
             "allowed": true,
@@ -811,7 +814,7 @@
         }
     },
     {
-        "time_stamp": 1796167745,
+        "time_stamp": 1796363052,
         "id": "76561198059213322",
         "response": {
             "allowed": true,
@@ -822,7 +825,7 @@
         }
     },
     {
-        "time_stamp": 1796167761,
+        "time_stamp": 1796363086,
         "id": "76561198152618007",
         "response": {
             "allowed": true,
@@ -833,7 +836,7 @@
         }
     },
     {
-        "time_stamp": 1796167789,
+        "time_stamp": 1796363052,
         "id": "76561198413088851",
         "response": {
             "allowed": true,
@@ -844,7 +847,7 @@
         }
     },
     {
-        "time_stamp": 1796167753,
+        "time_stamp": 1796363087,
         "id": "76561198099530754",
         "response": {
             "allowed": true,
@@ -855,7 +858,7 @@
         }
     },
     {
-        "time_stamp": 1796167780,
+        "time_stamp": 1796363089,
         "id": "76561198344947341",
         "response": {
             "allowed": true,
@@ -866,7 +869,7 @@
         }
     },
     {
-        "time_stamp": 1796167720,
+        "time_stamp": 1796363053,
         "id": "76561198027668357",
         "response": {
             "allowed": true,
@@ -877,7 +880,7 @@
         }
     },
     {
-        "time_stamp": 1796167736,
+        "time_stamp": 1796363090,
         "id": "76561197969148931",
         "response": {
             "allowed": true,
@@ -888,7 +891,7 @@
         }
     },
     {
-        "time_stamp": 1796167721,
+        "time_stamp": 1796363056,
         "id": "76561198217186687",
         "response": {
             "allowed": true,
@@ -899,7 +902,7 @@
         }
     },
     {
-        "time_stamp": 1796167794,
+        "time_stamp": 1796363081,
         "id": "76561198453593233",
         "response": {
             "allowed": true,
@@ -910,7 +913,7 @@
         }
     },
     {
-        "time_stamp": 1796167722,
+        "time_stamp": 1796363041,
         "id": "76561197963550511",
         "response": {
             "allowed": true,
@@ -921,7 +924,7 @@
         }
     },
     {
-        "time_stamp": 1796167744,
+        "time_stamp": 1796363092,
         "id": "76561198051034048",
         "response": {
             "allowed": true,
@@ -932,7 +935,7 @@
         }
     },
     {
-        "time_stamp": 1796167724,
+        "time_stamp": 1796363057,
         "id": "76561197994153029",
         "response": {
             "allowed": true,
@@ -943,7 +946,7 @@
         }
     },
     {
-        "time_stamp": 1796167734,
+        "time_stamp": 1796363059,
         "id": "76561198119667710",
         "response": {
             "allowed": true,
@@ -954,7 +957,7 @@
         }
     },
     {
-        "time_stamp": 1796167735,
+        "time_stamp": 1796363094,
         "id": "76561198303301667",
         "response": {
             "allowed": true,
@@ -965,7 +968,7 @@
         }
     },
     {
-        "time_stamp": 1796167740,
+        "time_stamp": 1796363062,
         "id": "76561198043834216",
         "response": {
             "allowed": true,
@@ -976,7 +979,7 @@
         }
     },
     {
-        "time_stamp": 1796167761,
+        "time_stamp": 1796363095,
         "id": "76561198154462478",
         "response": {
             "allowed": true,
@@ -987,7 +990,7 @@
         }
     },
     {
-        "time_stamp": 1796167727,
+        "time_stamp": 1796363062,
         "id": "76561198213148949",
         "response": {
             "allowed": true,
@@ -998,7 +1001,7 @@
         }
     },
     {
-        "time_stamp": 1796167746,
+        "time_stamp": 1796363044,
         "id": "76561198062722704",
         "response": {
             "allowed": true,
@@ -1009,7 +1012,7 @@
         }
     },
     {
-        "time_stamp": 1796167728,
+        "time_stamp": 1796363096,
         "id": "76561198125150695",
         "response": {
             "allowed": true,
@@ -1020,7 +1023,7 @@
         }
     },
     {
-        "time_stamp": 1796167775,
+        "time_stamp": 1796363108,
         "id": "76561198313432047",
         "response": {
             "allowed": true,
@@ -1031,7 +1034,7 @@
         }
     },
     {
-        "time_stamp": 1796167729,
+        "time_stamp": 1796363064,
         "id": "76561198102096345",
         "response": {
             "allowed": true,
@@ -1042,7 +1045,7 @@
         }
     },
     {
-        "time_stamp": 1796167718,
+        "time_stamp": 1796363049,
         "id": "76561198064849194",
         "response": {
             "allowed": true,
@@ -1053,7 +1056,7 @@
         }
     },
     {
-        "time_stamp": 1796167765,
+        "time_stamp": 1796363099,
         "id": "76561198195513841",
         "response": {
             "allowed": true,
@@ -1064,7 +1067,7 @@
         }
     },
     {
-        "time_stamp": 1796167730,
+        "time_stamp": 1796363100,
         "id": "76561197990256831",
         "response": {
             "allowed": true,
@@ -1075,7 +1078,7 @@
         }
     },
     {
-        "time_stamp": 1796167731,
+        "time_stamp": 1796363065,
         "id": "76561198413266831",
         "response": {
             "allowed": true,
@@ -1086,7 +1089,7 @@
         }
     },
     {
-        "time_stamp": 1796167731,
+        "time_stamp": 1796363065,
         "id": "76561198169081087",
         "response": {
             "allowed": true,
@@ -1097,7 +1100,7 @@
         }
     },
     {
-        "time_stamp": 1796167741,
+        "time_stamp": 1796363100,
         "id": "76561198044686391",
         "response": {
             "allowed": true,
@@ -1108,7 +1111,7 @@
         }
     },
     {
-        "time_stamp": 1796167766,
+        "time_stamp": 1796363101,
         "id": "76561198202016634",
         "response": {
             "allowed": true,
@@ -1119,7 +1122,7 @@
         }
     },
     {
-        "time_stamp": 1796167731,
+        "time_stamp": 1796363066,
         "id": "76561198101018487",
         "response": {
             "allowed": true,
@@ -1130,7 +1133,7 @@
         }
     },
     {
-        "time_stamp": 1796167772,
+        "time_stamp": 1796363067,
         "id": "76561198282843545",
         "response": {
             "allowed": true,
@@ -1141,7 +1144,7 @@
         }
     },
     {
-        "time_stamp": 1796167763,
+        "time_stamp": 1796363068,
         "id": "76561198170509179",
         "response": {
             "allowed": true,
@@ -1152,18 +1155,18 @@
         }
     },
     {
-        "time_stamp": 1796167791,
+        "time_stamp": 1796363113,
         "id": "76561198428872434",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772592,
+            "allowed_at_time": 1796967913,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167713,
+        "time_stamp": 1796363042,
         "id": "76561198148223691",
         "response": {
             "allowed": true,
@@ -1174,7 +1177,7 @@
         }
     },
     {
-        "time_stamp": 1796167772,
+        "time_stamp": 1796363069,
         "id": "76561198282714886",
         "response": {
             "allowed": true,
@@ -1185,7 +1188,7 @@
         }
     },
     {
-        "time_stamp": 1796167708,
+        "time_stamp": 1796363036,
         "id": "76561198218390935",
         "response": {
             "allowed": true,
@@ -1196,7 +1199,7 @@
         }
     },
     {
-        "time_stamp": 1796167763,
+        "time_stamp": 1796363069,
         "id": "76561198170123639",
         "response": {
             "allowed": true,
@@ -1207,7 +1210,7 @@
         }
     },
     {
-        "time_stamp": 1796167764,
+        "time_stamp": 1796363070,
         "id": "76561198190884814",
         "response": {
             "allowed": true,
@@ -1218,7 +1221,7 @@
         }
     },
     {
-        "time_stamp": 1796167805,
+        "time_stamp": 1796363051,
         "id": "76561199030645914",
         "response": {
             "allowed": true,
@@ -1229,7 +1232,7 @@
         }
     },
     {
-        "time_stamp": 1796167705,
+        "time_stamp": 1796363035,
         "id": "76561198313220322",
         "response": {
             "allowed": true,
@@ -1240,7 +1243,7 @@
         }
     },
     {
-        "time_stamp": 1796167764,
+        "time_stamp": 1796363043,
         "id": "76561198174248557",
         "response": {
             "allowed": true,
@@ -1251,18 +1254,18 @@
         }
     },
     {
-        "time_stamp": 1796167763,
+        "time_stamp": 1796363106,
         "id": "76561198163388366",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772563,
+            "allowed_at_time": 1796967906,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167767,
+        "time_stamp": 1796363044,
         "id": "76561198211033193",
         "response": {
             "allowed": true,
@@ -1273,7 +1276,7 @@
         }
     },
     {
-        "time_stamp": 1796167780,
+        "time_stamp": 1796363072,
         "id": "76561198343906653",
         "response": {
             "allowed": true,
@@ -1284,7 +1287,7 @@
         }
     },
     {
-        "time_stamp": 1796167714,
+        "time_stamp": 1796363044,
         "id": "76561199029213468",
         "response": {
             "allowed": true,
@@ -1295,18 +1298,18 @@
         }
     },
     {
-        "time_stamp": 1796167803,
+        "time_stamp": 1796363073,
         "id": "76561198885817202",
         "response": {
             "allowed": false,
             "reason": 16420,
-            "allowed_at_time": 1796772603,
+            "allowed_at_time": 1796967873,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167795,
+        "time_stamp": 1796363077,
         "id": "76561198802744181",
         "response": {
             "allowed": true,
@@ -1317,7 +1320,7 @@
         }
     },
     {
-        "time_stamp": 1796167777,
+        "time_stamp": 1796363109,
         "id": "76561198326064150",
         "response": {
             "allowed": true,
@@ -1328,7 +1331,7 @@
         }
     },
     {
-        "time_stamp": 1796167793,
+        "time_stamp": 1796363113,
         "id": "76561198443388781",
         "response": {
             "allowed": true,
@@ -1339,7 +1342,7 @@
         }
     },
     {
-        "time_stamp": 1796167714,
+        "time_stamp": 1796363074,
         "id": "76561198163450509",
         "response": {
             "allowed": true,
@@ -1350,7 +1353,7 @@
         }
     },
     {
-        "time_stamp": 1796167715,
+        "time_stamp": 1796363046,
         "id": "76561198337326969",
         "response": {
             "allowed": true,
@@ -1361,7 +1364,7 @@
         }
     },
     {
-        "time_stamp": 1796167784,
+        "time_stamp": 1796363075,
         "id": "76561198359329541",
         "response": {
             "allowed": true,
@@ -1372,7 +1375,7 @@
         }
     },
     {
-        "time_stamp": 1796167715,
+        "time_stamp": 1796363046,
         "id": "76561198288711736",
         "response": {
             "allowed": true,
@@ -1383,7 +1386,7 @@
         }
     },
     {
-        "time_stamp": 1796167767,
+        "time_stamp": 1796363075,
         "id": "76561198219152947",
         "response": {
             "allowed": true,
@@ -1394,7 +1397,7 @@
         }
     },
     {
-        "time_stamp": 1796167785,
+        "time_stamp": 1796363076,
         "id": "76561198376190120",
         "response": {
             "allowed": true,
@@ -1405,7 +1408,7 @@
         }
     },
     {
-        "time_stamp": 1796167757,
+        "time_stamp": 1796363076,
         "id": "76561198120619094",
         "response": {
             "allowed": true,
@@ -1416,7 +1419,7 @@
         }
     },
     {
-        "time_stamp": 1796167712,
+        "time_stamp": 1796363042,
         "id": "76561198853664230",
         "response": {
             "allowed": true,
@@ -1427,7 +1430,7 @@
         }
     },
     {
-        "time_stamp": 1796167789,
+        "time_stamp": 1796363076,
         "id": "76561198408922198",
         "response": {
             "allowed": true,
@@ -1438,7 +1441,7 @@
         }
     },
     {
-        "time_stamp": 1796167785,
+        "time_stamp": 1796363047,
         "id": "76561198368297256",
         "response": {
             "allowed": true,
@@ -1460,7 +1463,7 @@
         }
     },
     {
-        "time_stamp": 1796167790,
+        "time_stamp": 1796363047,
         "id": "76561198417144062",
         "response": {
             "allowed": true,
@@ -1471,7 +1474,7 @@
         }
     },
     {
-        "time_stamp": 1796167759,
+        "time_stamp": 1796363068,
         "id": "76561198122276418",
         "response": {
             "allowed": true,
@@ -1482,7 +1485,7 @@
         }
     },
     {
-        "time_stamp": 1796167786,
+        "time_stamp": 1796363035,
         "id": "76561198388522904",
         "response": {
             "allowed": true,
@@ -1493,7 +1496,7 @@
         }
     },
     {
-        "time_stamp": 1796167717,
+        "time_stamp": 1796363048,
         "id": "76561197993544755",
         "response": {
             "allowed": true,
@@ -1504,7 +1507,7 @@
         }
     },
     {
-        "time_stamp": 1796167787,
+        "time_stamp": 1796363111,
         "id": "76561198394108808",
         "response": {
             "allowed": true,
@@ -1515,7 +1518,7 @@
         }
     },
     {
-        "time_stamp": 1796167782,
+        "time_stamp": 1796363037,
         "id": "76561198357129482",
         "response": {
             "allowed": true,
@@ -1526,18 +1529,18 @@
         }
     },
     {
-        "time_stamp": 1796167717,
+        "time_stamp": 1796363048,
         "id": "76561198185114382",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772518,
+            "allowed_at_time": 1796967784,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167778,
+        "time_stamp": 1796363078,
         "id": "76561198326125666",
         "response": {
             "allowed": true,
@@ -1548,7 +1551,7 @@
         }
     },
     {
-        "time_stamp": 1796167762,
+        "time_stamp": 1796363079,
         "id": "76561198160693238",
         "response": {
             "allowed": true,
@@ -1559,7 +1562,7 @@
         }
     },
     {
-        "time_stamp": 1796167768,
+        "time_stamp": 1796363080,
         "id": "76561198249954826",
         "response": {
             "allowed": true,
@@ -1570,7 +1573,7 @@
         }
     },
     {
-        "time_stamp": 1796167754,
+        "time_stamp": 1796363080,
         "id": "76561198103654291",
         "response": {
             "allowed": true,
@@ -1581,7 +1584,7 @@
         }
     },
     {
-        "time_stamp": 1796167773,
+        "time_stamp": 1796363107,
         "id": "76561198283216302",
         "response": {
             "allowed": true,
@@ -1592,7 +1595,7 @@
         }
     },
     {
-        "time_stamp": 1796167771,
+        "time_stamp": 1796363082,
         "id": "76561198277626767",
         "response": {
             "allowed": true,
@@ -1603,7 +1606,7 @@
         }
     },
     {
-        "time_stamp": 1796167762,
+        "time_stamp": 1796363106,
         "id": "76561198155787932",
         "response": {
             "allowed": true,
@@ -1614,7 +1617,7 @@
         }
     },
     {
-        "time_stamp": 1796167780,
+        "time_stamp": 1796363039,
         "id": "76561198346824641",
         "response": {
             "allowed": true,
@@ -1625,7 +1628,7 @@
         }
     },
     {
-        "time_stamp": 1796167795,
+        "time_stamp": 1796363113,
         "id": "76561198809972108",
         "response": {
             "allowed": true,
@@ -1647,7 +1650,7 @@
         }
     },
     {
-        "time_stamp": 1796167803,
+        "time_stamp": 1796363082,
         "id": "76561198869445968",
         "response": {
             "allowed": true,
@@ -1658,7 +1661,7 @@
         }
     },
     {
-        "time_stamp": 1796167741,
+        "time_stamp": 1796363083,
         "id": "76561198044199459",
         "response": {
             "allowed": true,
@@ -1669,7 +1672,7 @@
         }
     },
     {
-        "time_stamp": 1796167803,
+        "time_stamp": 1796363086,
         "id": "76561198874577570",
         "response": {
             "allowed": true,
@@ -1691,7 +1694,7 @@
         }
     },
     {
-        "time_stamp": 1796167742,
+        "time_stamp": 1796363053,
         "id": "76561198045255607",
         "response": {
             "allowed": true,
@@ -1702,7 +1705,7 @@
         }
     },
     {
-        "time_stamp": 1796167738,
+        "time_stamp": 1796363040,
         "id": "76561198020746864",
         "response": {
             "allowed": true,
@@ -1713,7 +1716,7 @@
         }
     },
     {
-        "time_stamp": 1796167775,
+        "time_stamp": 1796363066,
         "id": "76561198312243405",
         "response": {
             "allowed": true,
@@ -1724,18 +1727,18 @@
         }
     },
     {
-        "time_stamp": 1796167802,
+        "time_stamp": 1796363090,
         "id": "76561198864340745",
         "response": {
-            "allowed": false,
-            "reason": 512,
-            "allowed_at_time": 1796313683,
+            "allowed": true,
+            "reason": 0,
+            "allowed_at_time": 0,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167733,
+        "time_stamp": 1796363055,
         "id": "76561198047029711",
         "response": {
             "allowed": true,
@@ -1746,7 +1749,7 @@
         }
     },
     {
-        "time_stamp": 1796167711,
+        "time_stamp": 1796363091,
         "id": "76561198101523563",
         "response": {
             "allowed": true,
@@ -1757,7 +1760,7 @@
         }
     },
     {
-        "time_stamp": 1796167791,
+        "time_stamp": 1796363095,
         "id": "76561198425150375",
         "response": {
             "allowed": true,
@@ -1779,7 +1782,7 @@
         }
     },
     {
-        "time_stamp": 1796167711,
+        "time_stamp": 1796363092,
         "id": "76561198082792608",
         "response": {
             "allowed": true,
@@ -1790,7 +1793,7 @@
         }
     },
     {
-        "time_stamp": 1796167793,
+        "time_stamp": 1796363092,
         "id": "76561198443277008",
         "response": {
             "allowed": true,
@@ -1801,7 +1804,7 @@
         }
     },
     {
-        "time_stamp": 1796167805,
+        "time_stamp": 1796363093,
         "id": "76561199032872345",
         "response": {
             "allowed": true,
@@ -1812,7 +1815,7 @@
         }
     },
     {
-        "time_stamp": 1796167755,
+        "time_stamp": 1796363104,
         "id": "76561198105680429",
         "response": {
             "allowed": true,
@@ -1823,7 +1826,7 @@
         }
     },
     {
-        "time_stamp": 1796167741,
+        "time_stamp": 1796363102,
         "id": "76561198044387084",
         "response": {
             "allowed": true,
@@ -1834,7 +1837,7 @@
         }
     },
     {
-        "time_stamp": 1796167806,
+        "time_stamp": 1796363058,
         "id": "76561199068196811",
         "response": {
             "allowed": true,
@@ -1845,7 +1848,7 @@
         }
     },
     {
-        "time_stamp": 1796167739,
+        "time_stamp": 1796363101,
         "id": "76561198027066612",
         "response": {
             "allowed": true,
@@ -1856,7 +1859,7 @@
         }
     },
     {
-        "time_stamp": 1796167759,
+        "time_stamp": 1796363091,
         "id": "76561198135678631",
         "response": {
             "allowed": true,
@@ -1867,7 +1870,7 @@
         }
     },
     {
-        "time_stamp": 1796167746,
+        "time_stamp": 1796363093,
         "id": "76561198070088215",
         "response": {
             "allowed": true,
@@ -1878,18 +1881,18 @@
         }
     },
     {
-        "time_stamp": 1796167802,
+        "time_stamp": 1796363115,
         "id": "76561198864213876",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772602,
+            "allowed_at_time": 1796967915,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167756,
+        "time_stamp": 1796363093,
         "id": "76561198110706566",
         "response": {
             "allowed": true,
@@ -1900,18 +1903,18 @@
         }
     },
     {
-        "time_stamp": 1796167785,
+        "time_stamp": 1796363110,
         "id": "76561198365164288",
         "response": {
             "allowed": false,
             "reason": 16420,
-            "allowed_at_time": 1796772585,
+            "allowed_at_time": 1796967910,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167801,
+        "time_stamp": 1796363115,
         "id": "76561198857391207",
         "response": {
             "allowed": true,
@@ -1922,7 +1925,7 @@
         }
     },
     {
-        "time_stamp": 1796167754,
+        "time_stamp": 1796363093,
         "id": "76561198104323854",
         "response": {
             "allowed": true,
@@ -1933,7 +1936,7 @@
         }
     },
     {
-        "time_stamp": 1796167726,
+        "time_stamp": 1796363061,
         "id": "76561198071276876",
         "response": {
             "allowed": true,
@@ -1944,7 +1947,7 @@
         }
     },
     {
-        "time_stamp": 1796167753,
+        "time_stamp": 1796363104,
         "id": "76561198094485719",
         "response": {
             "allowed": true,
@@ -1955,7 +1958,7 @@
         }
     },
     {
-        "time_stamp": 1796167751,
+        "time_stamp": 1796363103,
         "id": "76561198085900270",
         "response": {
             "allowed": true,
@@ -1966,7 +1969,7 @@
         }
     },
     {
-        "time_stamp": 1796167738,
+        "time_stamp": 1796363094,
         "id": "76561198019946240",
         "response": {
             "allowed": true,
@@ -1977,7 +1980,7 @@
         }
     },
     {
-        "time_stamp": 1796167714,
+        "time_stamp": 1796363045,
         "id": "76561198137312426",
         "response": {
             "allowed": true,
@@ -1988,7 +1991,7 @@
         }
     },
     {
-        "time_stamp": 1796167777,
+        "time_stamp": 1796363095,
         "id": "76561198320631380",
         "response": {
             "allowed": true,
@@ -1999,18 +2002,18 @@
         }
     },
     {
-        "time_stamp": 1796167753,
+        "time_stamp": 1796363104,
         "id": "76561198100306249",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772553,
+            "allowed_at_time": 1796967904,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167726,
+        "time_stamp": 1796363062,
         "id": "76561198085065107",
         "response": {
             "allowed": true,
@@ -2021,7 +2024,7 @@
         }
     },
     {
-        "time_stamp": 1796167756,
+        "time_stamp": 1796363043,
         "id": "76561198113554588",
         "response": {
             "allowed": true,
@@ -2032,7 +2035,7 @@
         }
     },
     {
-        "time_stamp": 1796167740,
+        "time_stamp": 1796363096,
         "id": "76561198042074060",
         "response": {
             "allowed": true,
@@ -2043,7 +2046,7 @@
         }
     },
     {
-        "time_stamp": 1796167749,
+        "time_stamp": 1796363103,
         "id": "76561198079158823",
         "response": {
             "allowed": true,
@@ -2054,7 +2057,7 @@
         }
     },
     {
-        "time_stamp": 1796167801,
+        "time_stamp": 1796363114,
         "id": "76561198852539744",
         "response": {
             "allowed": true,
@@ -2065,7 +2068,7 @@
         }
     },
     {
-        "time_stamp": 1796167750,
+        "time_stamp": 1796363096,
         "id": "76561198081621680",
         "response": {
             "allowed": true,
@@ -2076,7 +2079,7 @@
         }
     },
     {
-        "time_stamp": 1796167711,
+        "time_stamp": 1796363096,
         "id": "76561198120745583",
         "response": {
             "allowed": true,
@@ -2087,7 +2090,7 @@
         }
     },
     {
-        "time_stamp": 1796167798,
+        "time_stamp": 1796363114,
         "id": "76561198817834075",
         "response": {
             "allowed": true,
@@ -2098,7 +2101,7 @@
         }
     },
     {
-        "time_stamp": 1796167728,
+        "time_stamp": 1796363063,
         "id": "76561197992105918",
         "response": {
             "allowed": true,
@@ -2109,7 +2112,7 @@
         }
     },
     {
-        "time_stamp": 1796167728,
+        "time_stamp": 1796363097,
         "id": "76561197970081131",
         "response": {
             "allowed": true,
@@ -2120,7 +2123,7 @@
         }
     },
     {
-        "time_stamp": 1796167729,
+        "time_stamp": 1796363064,
         "id": "76561197969050296",
         "response": {
             "allowed": true,
@@ -2131,7 +2134,7 @@
         }
     },
     {
-        "time_stamp": 1796167751,
+        "time_stamp": 1796363104,
         "id": "76561198086250077",
         "response": {
             "allowed": true,
@@ -2142,7 +2145,7 @@
         }
     },
     {
-        "time_stamp": 1796167730,
+        "time_stamp": 1796363098,
         "id": "76561198161270932",
         "response": {
             "allowed": true,
@@ -2153,7 +2156,7 @@
         }
     },
     {
-        "time_stamp": 1796167764,
+        "time_stamp": 1796363098,
         "id": "76561198194317567",
         "response": {
             "allowed": true,
@@ -2164,18 +2167,18 @@
         }
     },
     {
-        "time_stamp": 1796167785,
+        "time_stamp": 1796363110,
         "id": "76561198381859997",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772586,
+            "allowed_at_time": 1796967911,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167773,
+        "time_stamp": 1796363108,
         "id": "76561198284699206",
         "response": {
             "allowed": true,
@@ -2186,7 +2189,7 @@
         }
     },
     {
-        "time_stamp": 1796167753,
+        "time_stamp": 1796363065,
         "id": "76561198103457777",
         "response": {
             "allowed": true,
@@ -2197,7 +2200,7 @@
         }
     },
     {
-        "time_stamp": 1796167760,
+        "time_stamp": 1796363105,
         "id": "76561198149679938",
         "response": {
             "allowed": true,
@@ -2219,7 +2222,7 @@
         }
     },
     {
-        "time_stamp": 1796167781,
+        "time_stamp": 1796363100,
         "id": "76561198346980693",
         "response": {
             "allowed": true,
@@ -2230,7 +2233,7 @@
         }
     },
     {
-        "time_stamp": 1796167735,
+        "time_stamp": 1796363044,
         "id": "76561197960355882",
         "response": {
             "allowed": true,
@@ -2252,18 +2255,18 @@
         }
     },
     {
-        "time_stamp": 1796167740,
+        "time_stamp": 1796363101,
         "id": "76561198040147501",
         "response": {
             "allowed": false,
             "reason": 16420,
-            "allowed_at_time": 1796772540,
+            "allowed_at_time": 1796967902,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167742,
+        "time_stamp": 1796363102,
         "id": "76561198045455280",
         "response": {
             "allowed": true,
@@ -2274,7 +2277,7 @@
         }
     },
     {
-        "time_stamp": 1796167743,
+        "time_stamp": 1796363102,
         "id": "76561198047589624",
         "response": {
             "allowed": true,
@@ -2285,40 +2288,40 @@
         }
     },
     {
-        "time_stamp": 1796167747,
+        "time_stamp": 1796363102,
         "id": "76561198072650098",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772548,
+            "allowed_at_time": 1796967903,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167748,
+        "time_stamp": 1796363103,
         "id": "76561198073840943",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772548,
+            "allowed_at_time": 1796967903,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167749,
+        "time_stamp": 1796363103,
         "id": "76561198077366410",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772549,
+            "allowed_at_time": 1796967903,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167752,
+        "time_stamp": 1796363082,
         "id": "76561198087381980",
         "response": {
             "allowed": true,
@@ -2329,7 +2332,7 @@
         }
     },
     {
-        "time_stamp": 1796167725,
+        "time_stamp": 1796363058,
         "id": "76561198096081579",
         "response": {
             "allowed": true,
@@ -2351,7 +2354,7 @@
         }
     },
     {
-        "time_stamp": 1796167756,
+        "time_stamp": 1796363072,
         "id": "76561198111894292",
         "response": {
             "allowed": true,
@@ -2362,18 +2365,18 @@
         }
     },
     {
-        "time_stamp": 1796167757,
+        "time_stamp": 1796363104,
         "id": "76561198118965684",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772557,
+            "allowed_at_time": 1796967905,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167760,
+        "time_stamp": 1796363105,
         "id": "76561198148627568",
         "response": {
             "allowed": true,
@@ -2384,7 +2387,7 @@
         }
     },
     {
-        "time_stamp": 1796167762,
+        "time_stamp": 1796363053,
         "id": "76561198161846848",
         "response": {
             "allowed": true,
@@ -2395,18 +2398,18 @@
         }
     },
     {
-        "time_stamp": 1796167768,
+        "time_stamp": 1796363106,
         "id": "76561198239119396",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772568,
+            "allowed_at_time": 1796967907,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167769,
+        "time_stamp": 1796363097,
         "id": "76561198254079467",
         "response": {
             "allowed": true,
@@ -2417,7 +2420,7 @@
         }
     },
     {
-        "time_stamp": 1796167769,
+        "time_stamp": 1796363051,
         "id": "76561198254138194",
         "response": {
             "allowed": true,
@@ -2428,7 +2431,7 @@
         }
     },
     {
-        "time_stamp": 1796167711,
+        "time_stamp": 1796363040,
         "id": "76561198256347186",
         "response": {
             "allowed": true,
@@ -2439,18 +2442,18 @@
         }
     },
     {
-        "time_stamp": 1796167770,
+        "time_stamp": 1796363107,
         "id": "76561198256802972",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772570,
+            "allowed_at_time": 1796967907,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167770,
+        "time_stamp": 1796363107,
         "id": "76561198258643573",
         "response": {
             "allowed": true,
@@ -2461,7 +2464,7 @@
         }
     },
     {
-        "time_stamp": 1796167774,
+        "time_stamp": 1796363072,
         "id": "76561198286209051",
         "response": {
             "allowed": true,
@@ -2472,7 +2475,7 @@
         }
     },
     {
-        "time_stamp": 1796167774,
+        "time_stamp": 1796363046,
         "id": "76561198287766799",
         "response": {
             "allowed": true,
@@ -2483,62 +2486,62 @@
         }
     },
     {
-        "time_stamp": 1796167775,
+        "time_stamp": 1796363108,
         "id": "76561198292863728",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772575,
+            "allowed_at_time": 1796967908,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167778,
+        "time_stamp": 1796363109,
         "id": "76561198330334726",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772579,
+            "allowed_at_time": 1796967909,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167779,
+        "time_stamp": 1796363109,
         "id": "76561198331011635",
         "response": {
             "allowed": false,
             "reason": 16420,
-            "allowed_at_time": 1796772579,
+            "allowed_at_time": 1796967909,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167779,
+        "time_stamp": 1796363110,
         "id": "76561198341596093",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772580,
+            "allowed_at_time": 1796967910,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167780,
+        "time_stamp": 1796363081,
         "id": "76561198342042322",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772580,
+            "allowed_at_time": 1796967881,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167783,
+        "time_stamp": 1796363083,
         "id": "76561198357558302",
         "response": {
             "allowed": true,
@@ -2549,7 +2552,7 @@
         }
     },
     {
-        "time_stamp": 1796167784,
+        "time_stamp": 1796363110,
         "id": "76561198360321514",
         "response": {
             "allowed": true,
@@ -2560,18 +2563,18 @@
         }
     },
     {
-        "time_stamp": 1796167787,
+        "time_stamp": 1796363111,
         "id": "76561198388917320",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772587,
+            "allowed_at_time": 1796967911,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167788,
+        "time_stamp": 1796363111,
         "id": "76561198404010304",
         "response": {
             "allowed": true,
@@ -2582,7 +2585,7 @@
         }
     },
     {
-        "time_stamp": 1796167789,
+        "time_stamp": 1796363112,
         "id": "76561198409212689",
         "response": {
             "allowed": true,
@@ -2593,7 +2596,7 @@
         }
     },
     {
-        "time_stamp": 1796167790,
+        "time_stamp": 1796363036,
         "id": "76561198413814666",
         "response": {
             "allowed": true,
@@ -2604,18 +2607,18 @@
         }
     },
     {
-        "time_stamp": 1796167791,
+        "time_stamp": 1796363112,
         "id": "76561198427872494",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772591,
+            "allowed_at_time": 1796967912,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167792,
+        "time_stamp": 1796363113,
         "id": "76561198433178240",
         "response": {
             "allowed": true,
@@ -2626,7 +2629,7 @@
         }
     },
     {
-        "time_stamp": 1796167805,
+        "time_stamp": 1796363069,
         "id": "76561199031420603",
         "response": {
             "allowed": true,
@@ -2714,7 +2717,7 @@
         }
     },
     {
-        "time_stamp": 1796167739,
+        "time_stamp": 1796363089,
         "id": "76561198024284707",
         "response": {
             "allowed": true,
@@ -2725,7 +2728,7 @@
         }
     },
     {
-        "time_stamp": 1796167715,
+        "time_stamp": 1796363047,
         "id": "76561198064854033",
         "response": {
             "allowed": true,
@@ -2747,7 +2750,7 @@
         }
     },
     {
-        "time_stamp": 1796167790,
+        "time_stamp": 1796363068,
         "id": "76561198422527851",
         "response": {
             "allowed": true,
@@ -2769,7 +2772,7 @@
         }
     },
     {
-        "time_stamp": 1796167727,
+        "time_stamp": 1796363063,
         "id": "76561199187733000",
         "response": {
             "allowed": true,
@@ -2780,7 +2783,7 @@
         }
     },
     {
-        "time_stamp": 1796167719,
+        "time_stamp": 1796363051,
         "id": "76561197996291826",
         "response": {
             "allowed": true,
@@ -2791,7 +2794,7 @@
         }
     },
     {
-        "time_stamp": 1796167810,
+        "time_stamp": 1796363060,
         "id": "76561199492215670",
         "response": {
             "allowed": true,
@@ -2802,7 +2805,7 @@
         }
     },
     {
-        "time_stamp": 1796167744,
+        "time_stamp": 1796363100,
         "id": "76561198058848103",
         "response": {
             "allowed": true,
@@ -2813,7 +2816,7 @@
         }
     },
     {
-        "time_stamp": 1796167709,
+        "time_stamp": 1796363036,
         "id": "76561198071743939",
         "response": {
             "allowed": true,
@@ -2835,18 +2838,18 @@
         }
     },
     {
-        "time_stamp": 1796167808,
+        "time_stamp": 1796363116,
         "id": "76561199263935477",
         "response": {
             "allowed": false,
             "reason": 16488,
-            "allowed_at_time": 1796772609,
+            "allowed_at_time": 1796967916,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
     },
     {
-        "time_stamp": 1796167766,
+        "time_stamp": 1796363065,
         "id": "76561198210847881",
         "response": {
             "allowed": true,
@@ -2857,7 +2860,7 @@
         }
     },
     {
-        "time_stamp": 1796167787,
+        "time_stamp": 1796363056,
         "id": "76561198396935816",
         "response": {
             "allowed": true,
@@ -2868,7 +2871,7 @@
         }
     },
     {
-        "time_stamp": 1796167807,
+        "time_stamp": 1796363084,
         "id": "76561199082315099",
         "response": {
             "allowed": true,
@@ -2879,7 +2882,7 @@
         }
     },
     {
-        "time_stamp": 1796167724,
+        "time_stamp": 1796363058,
         "id": "76561198448426581",
         "response": {
             "allowed": true,
@@ -2890,7 +2893,7 @@
         }
     },
     {
-        "time_stamp": 1796167808,
+        "time_stamp": 1796363090,
         "id": "76561199198960898",
         "response": {
             "allowed": true,
@@ -2901,7 +2904,7 @@
         }
     },
     {
-        "time_stamp": 1796167804,
+        "time_stamp": 1796363115,
         "id": "76561199019085461",
         "response": {
             "allowed": true,
@@ -2912,7 +2915,7 @@
         }
     },
     {
-        "time_stamp": 1796167752,
+        "time_stamp": 1796363054,
         "id": "76561198093146971",
         "response": {
             "allowed": true,
@@ -2923,7 +2926,7 @@
         }
     },
     {
-        "time_stamp": 1796167800,
+        "time_stamp": 1796363071,
         "id": "76561198843062544",
         "response": {
             "allowed": true,
@@ -2934,7 +2937,7 @@
         }
     },
     {
-        "time_stamp": 1796167775,
+        "time_stamp": 1796363045,
         "id": "76561198305960245",
         "response": {
             "allowed": true,
@@ -2945,7 +2948,7 @@
         }
     },
     {
-        "time_stamp": 1796167777,
+        "time_stamp": 1796363109,
         "id": "76561198325659358",
         "response": {
             "allowed": true,
@@ -2956,7 +2959,7 @@
         }
     },
     {
-        "time_stamp": 1796167778,
+        "time_stamp": 1796363067,
         "id": "76561198329451027",
         "response": {
             "allowed": true,
@@ -2967,7 +2970,7 @@
         }
     },
     {
-        "time_stamp": 1796167766,
+        "time_stamp": 1796363046,
         "id": "76561198205929157",
         "response": {
             "allowed": true,
@@ -2978,7 +2981,7 @@
         }
     },
     {
-        "time_stamp": 1796167707,
+        "time_stamp": 1796363035,
         "id": "76561198859098173",
         "response": {
             "allowed": true,
@@ -2989,7 +2992,7 @@
         }
     },
     {
-        "time_stamp": 1796167804,
+        "time_stamp": 1796363070,
         "id": "76561199015485783",
         "response": {
             "allowed": true,
@@ -3000,7 +3003,7 @@
         }
     },
     {
-        "time_stamp": 1796167791,
+        "time_stamp": 1796363112,
         "id": "76561198424166161",
         "response": {
             "allowed": true,
@@ -3011,7 +3014,7 @@
         }
     },
     {
-        "time_stamp": 1796167800,
+        "time_stamp": 1796363041,
         "id": "76561198843136395",
         "response": {
             "allowed": true,
@@ -3033,7 +3036,7 @@
         }
     },
     {
-        "time_stamp": 1796167718,
+        "time_stamp": 1796363048,
         "id": "76561199224789543",
         "response": {
             "allowed": true,
@@ -3044,7 +3047,7 @@
         }
     },
     {
-        "time_stamp": 1796167794,
+        "time_stamp": 1796363074,
         "id": "76561198451065291",
         "response": {
             "allowed": true,
@@ -3055,7 +3058,7 @@
         }
     },
     {
-        "time_stamp": 1796167749,
+        "time_stamp": 1796363076,
         "id": "76561198081507037",
         "response": {
             "allowed": true,
@@ -3066,7 +3069,7 @@
         }
     },
     {
-        "time_stamp": 1796167724,
+        "time_stamp": 1796363092,
         "id": "76561198287171866",
         "response": {
             "allowed": true,
@@ -3077,7 +3080,7 @@
         }
     },
     {
-        "time_stamp": 1796167807,
+        "time_stamp": 1796363078,
         "id": "76561199181489786",
         "response": {
             "allowed": true,
@@ -3088,7 +3091,7 @@
         }
     },
     {
-        "time_stamp": 1796167807,
+        "time_stamp": 1796363081,
         "id": "76561199081348625",
         "response": {
             "allowed": true,
@@ -3099,7 +3102,7 @@
         }
     },
     {
-        "time_stamp": 1796167809,
+        "time_stamp": 1796363084,
         "id": "76561199389632628",
         "response": {
             "allowed": true,
@@ -3110,7 +3113,7 @@
         }
     },
     {
-        "time_stamp": 1796167718,
+        "time_stamp": 1796363049,
         "id": "76561199141095362",
         "response": {
             "allowed": true,
@@ -3121,7 +3124,7 @@
         }
     },
     {
-        "time_stamp": 1796167792,
+        "time_stamp": 1796363071,
         "id": "76561198440963094",
         "response": {
             "allowed": true,
@@ -3143,7 +3146,7 @@
         }
     },
     {
-        "time_stamp": 1796167801,
+        "time_stamp": 1796363114,
         "id": "76561198848189443",
         "response": {
             "allowed": true,
@@ -3154,7 +3157,7 @@
         }
     },
     {
-        "time_stamp": 1796167803,
+        "time_stamp": 1796363094,
         "id": "76561198890581618",
         "response": {
             "allowed": true,
@@ -3165,7 +3168,7 @@
         }
     },
     {
-        "time_stamp": 1796167709,
+        "time_stamp": 1796363079,
         "id": "76561198414460198",
         "response": {
             "allowed": true,
@@ -3176,7 +3179,7 @@
         }
     },
     {
-        "time_stamp": 1796167799,
+        "time_stamp": 1796363114,
         "id": "76561198821145680",
         "response": {
             "allowed": true,
@@ -3187,7 +3190,7 @@
         }
     },
     {
-        "time_stamp": 1796167793,
+        "time_stamp": 1796363088,
         "id": "76561198445125260",
         "response": {
             "allowed": true,
@@ -3440,12 +3443,12 @@
         }
     },
     {
-        "time_stamp": 1796167707,
+        "time_stamp": 1796363066,
         "id": "76561199665244257",
         "response": {
             "allowed": false,
             "reason": 16416,
-            "allowed_at_time": 1796772507,
+            "allowed_at_time": 1796967866,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
@@ -4166,7 +4169,7 @@
         }
     },
     {
-        "time_stamp": 1796167804,
+        "time_stamp": 1796363064,
         "id": "76561199002571573",
         "response": {
             "allowed": true,
@@ -4188,7 +4191,7 @@
         }
     },
     {
-        "time_stamp": 1796167800,
+        "time_stamp": 1796363089,
         "id": "76561198831342483",
         "response": {
             "allowed": true,
@@ -4199,7 +4202,7 @@
         }
     },
     {
-        "time_stamp": 1796167723,
+        "time_stamp": 1796363057,
         "id": "76561198401986101",
         "response": {
             "allowed": false,
@@ -4210,7 +4213,7 @@
         }
     },
     {
-        "time_stamp": 1796167807,
+        "time_stamp": 1796363080,
         "id": "76561199099525135",
         "response": {
             "allowed": true,
@@ -4221,7 +4224,7 @@
         }
     },
     {
-        "time_stamp": 1796167732,
+        "time_stamp": 1796363087,
         "id": "76561198268749500",
         "response": {
             "allowed": true,
@@ -4232,7 +4235,7 @@
         }
     },
     {
-        "time_stamp": 1796167806,
+        "time_stamp": 1796363040,
         "id": "76561199032958552",
         "response": {
             "allowed": true,
@@ -4243,7 +4246,7 @@
         }
     },
     {
-        "time_stamp": 1796167808,
+        "time_stamp": 1796363051,
         "id": "76561199208585296",
         "response": {
             "allowed": true,
@@ -4254,7 +4257,7 @@
         }
     },
     {
-        "time_stamp": 1796167809,
+        "time_stamp": 1796363067,
         "id": "76561199403591823",
         "response": {
             "allowed": true,
