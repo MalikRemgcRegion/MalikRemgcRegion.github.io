@@ -19789,12 +19789,12 @@
         }
     },
     {
-        "time_stamp": 1793763532,
+        "time_stamp": 1797355146,
         "id": "76561199141095362",
         "response": {
-            "allowed": true,
-            "reason": 0,
-            "allowed_at_time": 0,
+            "allowed": false,
+            "reason": 384,
+            "allowed_at_time": 1798581526,
             "steamguard_required_days": 15,
             "new_device_cooldown_days": 0
         }
