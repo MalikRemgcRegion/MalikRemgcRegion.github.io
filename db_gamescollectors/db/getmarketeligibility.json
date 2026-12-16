@@ -50853,7 +50853,7 @@
         }
     },
     {
-        "time_stamp": 1789563807,
+        "time_stamp": 1797443377,
         "id": "76561198426034921",
         "response": {
             "allowed": true,
@@ -73238,7 +73238,7 @@
         }
     },
     {
-        "time_stamp": 1726646122,
+        "time_stamp": 1797446184,
         "id": "76561198872760667",
         "response": {
             "allowed": true,
@@ -75108,7 +75108,7 @@
         }
     },
     {
-        "time_stamp": 1783504991,
+        "time_stamp": 1797444359,
         "id": "76561197966671661",
         "response": {
             "allowed": true,
@@ -80313,6 +80313,83 @@
     {
         "time_stamp": 1796854625,
         "id": "76561198144505928",
+        "response": {
+            "allowed": true,
+            "reason": 0,
+            "allowed_at_time": 0,
+            "steamguard_required_days": 15,
+            "new_device_cooldown_days": 0
+        }
+    },
+    {
+        "time_stamp": 1797444343,
+        "id": "76561198026841463",
+        "response": {
+            "allowed": true,
+            "reason": 0,
+            "allowed_at_time": 0,
+            "steamguard_required_days": 15,
+            "new_device_cooldown_days": 0
+        }
+    },
+    {
+        "time_stamp": 1797444582,
+        "id": "76561198316047499",
+        "response": {
+            "allowed": true,
+            "reason": 0,
+            "allowed_at_time": 0,
+            "steamguard_required_days": 15,
+            "new_device_cooldown_days": 0
+        }
+    },
+    {
+        "time_stamp": 1797444675,
+        "id": "76561198314387015",
+        "response": {
+            "allowed": true,
+            "reason": 0,
+            "allowed_at_time": 0,
+            "steamguard_required_days": 15,
+            "new_device_cooldown_days": 0
+        }
+    },
+    {
+        "time_stamp": 1797444679,
+        "id": "76561198159883240",
+        "response": {
+            "allowed": true,
+            "reason": 0,
+            "allowed_at_time": 0,
+            "steamguard_required_days": 15,
+            "new_device_cooldown_days": 0
+        }
+    },
+    {
+        "time_stamp": 1797444776,
+        "id": "76561198136537487",
+        "response": {
+            "allowed": true,
+            "reason": 0,
+            "allowed_at_time": 0,
+            "steamguard_required_days": 15,
+            "new_device_cooldown_days": 0
+        }
+    },
+    {
+        "time_stamp": 1797445877,
+        "id": "76561198335133582",
+        "response": {
+            "allowed": true,
+            "reason": 0,
+            "allowed_at_time": 0,
+            "steamguard_required_days": 15,
+            "new_device_cooldown_days": 0
+        }
+    },
+    {
+        "time_stamp": 1797446347,
+        "id": "76561198380425228",
         "response": {
             "allowed": true,
             "reason": 0,
