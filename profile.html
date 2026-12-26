@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Account Profile | Account Tracker</title>
+  <meta name="description" content="Detailed Steam account region history, market eligibility audit, and owned AppID inspector.">
+  <link rel="canonical" href="https://malikremgcregion.github.io/profile.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Account Tracker">
+  <meta property="og:url" content="https://malikremgcregion.github.io/profile.html">
+  <meta property="og:title" content="Account Profile | Account Tracker">
+  <meta property="og:description" content="Inspect any tracked Steam account's chronological store-region timeline, library growth chart, geographic footprint map, market eligibility, and AppIDs.">
+  <meta property="og:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Account Profile | Account Tracker">
+  <meta name="twitter:description" content="Inspect any tracked Steam account's chronological store-region timeline, library growth chart, geographic footprint map, market eligibility, and AppIDs.">
+  <meta name="twitter:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta name="twitter:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Account Profile | Account Tracker",
+    "url": "https://malikremgcregion.github.io/profile.html",
+    "description": "Detailed Steam account region history, market eligibility audit, and owned AppID inspector.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Account Tracker",
+      "url": "https://malikremgcregion.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #162032;
+      --bg-hover: #1c2940;
+      --border-hairline: #223047;
+      --border-strong: #314361;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --status-clean: #16a34a;
+      --status-clean-soft: rgba(22, 163, 74, 0.14);
+      --status-warn: #d97706;
+      --status-warn-soft: rgba(217, 119, 6, 0.14);
+      --status-danger: #dc2626;
+      --status-danger-soft: rgba(220, 38, 38, 0.14);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    a:hover {
+      color: #7dd3fc;
+      text-decoration: underline;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Bar Contract: 3 zones separated by clean gaps */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand-mark {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+    }
+
+    .nav-link-item {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link-item:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .btn-primary-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b1120;
+      background: var(--accent);
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-primary-nav:hover {
+      background: #7dd3fc;
+      color: #0b1120;
+      text-decoration: none;
+    }
+
+    /* Main Workspace Container */
+    .workspace {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* Breadcrumb + Quick Switcher Toolbar */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .breadcrumb a {
+      color: var(--text-secondary);
+    }
+
+    .breadcrumb a:hover {
+      color: var(--text-primary);
+    }
+
+    .breadcrumb-sep {
+      color: var(--text-muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 300px;
+      max-width: 100%;
+    }
+
+    .input-field {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      max-height: 320px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .search-results.open {
+      display: block;
+    }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover {
+      background: var(--bg-hover);
+      text-decoration: none;
+    }
+
+    .search-result-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .search-result-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Single-Elevation Panels */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .panel-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin: 2px 0 0;
+    }
+
+    /* Hero Identity Panel */
+    .hero-panel {
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .identity-cluster {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+      flex: 1 1 520px;
+    }
+
+    .avatar-frame {
+      width: 88px;
+      height: 88px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #172554, #1e293b);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .identity-details {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .identity-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
+    .copy-id-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .copy-id-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .meta-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .meta-sep {
+      color: var(--text-muted);
+    }
+
+    .inline-flag {
+      width: 16px;
+      height: 12px;
+      object-fit: cover;
+      border-radius: 2px;
+      vertical-align: -1px;
+      margin-right: 4px;
+    }
+
+    .external-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+    }
+
+    .external-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .external-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Status Verdict Block */
+    .verdict-box {
+      flex: 0 1 360px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+    }
+
+    .verdict-box.clean {
+      border-color: rgba(22, 163, 74, 0.35);
+      background: var(--status-clean-soft);
+    }
+
+    .verdict-box.warn {
+      border-color: rgba(217, 119, 6, 0.4);
+      background: var(--status-warn-soft);
+    }
+
+    .verdict-box.danger {
+      border-color: rgba(220, 38, 38, 0.4);
+      background: var(--status-danger-soft);
+    }
+
+    .verdict-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .verdict-box.clean .verdict-title { color: #4ade80; }
+    .verdict-box.warn .verdict-title { color: #fbbf24; }
+    .verdict-box.danger .verdict-title { color: #f87171; }
+
+    .verdict-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* 4-Column Metric Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .kpi-cell {
+      padding: 18px 24px;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .kpi-cell:last-child {
+      border-right: none;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .kpi-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* 2-Column Analytical Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+      align-items: start;
+    }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .chart-box {
+      padding: 20px 24px;
+      height: 290px;
+      position: relative;
+    }
+
+    .map-box {
+      padding: 16px;
+      height: 310px;
+      position: relative;
+    }
+
+    #accountMapDiv {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Data Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .data-table th {
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.015);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+      color: var(--text-primary);
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover td {
+      background: var(--bg-hover);
+    }
+
+    .num-col {
+      text-align: right !important;
+    }
+
+    .delta-pos {
+      color: #4ade80;
+    }
+
+    .delta-zero {
+      color: var(--text-muted);
+    }
+
+    .delta-neg {
+      color: #f87171;
+    }
+
+    /* Audit Key-Value Table */
+    .audit-list {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .audit-list tr {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .audit-list tr:last-child {
+      border-bottom: none;
+    }
+
+    .audit-list th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 12px 24px;
+      width: 44%;
+    }
+
+    .audit-list td {
+      text-align: right;
+      padding: 12px 24px;
+      color: var(--text-primary);
+    }
+
+    .status-text-ok {
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .status-text-bad {
+      color: #f87171;
+      font-weight: 600;
+    }
+
+    /* AppIDs Grid */
+    .appids-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .appids-grid {
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+      gap: 10px;
+    }
+
+    .appid-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .appid-cell:hover {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+      text-decoration: none;
+    }
+
+    .appid-cell-ext {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .panel-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    /* Empty / Directory / Loading States */
+    .state-panel {
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .state-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .state-copy {
+      color: var(--text-secondary);
+      max-width: 56ch;
+      margin: 0 auto 24px;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+      padding: 24px;
+      text-align: left;
+    }
+
+    .directory-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .directory-item:hover {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+      text-decoration: none;
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-elevated) 50%, var(--bg-surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 6px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton {
+        animation: none;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .feedback-banner {
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feedback-banner.visible {
+      display: flex;
+    }
+
+    .feedback-banner.error {
+      border-color: rgba(220, 38, 38, 0.45);
+      background: var(--status-danger-soft);
+    }
+
+    .feedback-banner.success {
+      border-color: rgba(22, 163, 74, 0.45);
+      background: var(--status-clean-soft);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-cell:nth-child(2n) {
+        border-right: none;
+      }
+      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner {
+        padding: 12px 16px;
+        gap: 16px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 14px;
+        flex: 1 1 auto;
+        min-width: 0;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .btn-primary-nav {
+        display: none;
+      }
+      .workspace {
+        padding: 16px;
+      }
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+      .kpi-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .kpi-cell:last-child {
+        border-bottom: none;
+      }
+      .search-wrap {
+        width: 100%;
+      }
+    }
+
+    /* Site brand mark (favicon) & 3-column footer */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+      border-radius: 8px;
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+    .brand-mark:hover .brand-logo {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+    .site-footer {
+      margin-top: auto;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.72);
+      border-top: 1px solid var(--border-hairline);
+    }
+    .site-footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .site-footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .site-footer-heading {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .site-footer-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      width: fit-content;
+    }
+    .site-footer-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .site-footer-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 720px) {
+      .site-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 16px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand-mark" aria-label="Account Tracker" title="Account Tracker"><img src="./favicon.svg" alt="Account Tracker" class="brand-logo" width="32" height="32"></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./ladder.html?group=all&amp;view=ladder" class="nav-link-item">Ladder</a>
+        <a href="./profile.html" class="nav-link-item active">Account Profile</a>
+        <a href="./article.html" class="nav-link-item">Articles</a>
+        <a href="./about.html" class="nav-link-item">About</a>
+      </nav>
+      <a href="./ladder.html" class="btn-primary-nav">Browse Ladder</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Breadcrumb + Switcher -->
+    <div class="toolbar-row">
+      <div class="breadcrumb">
+        <a href="./ladder.html">Accounts</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span>Profile</span>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span id="breadcrumbId" class="tabular" style="color: var(--text-primary);">Directory</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="accountLookupInput"
+            class="input-field"
+            placeholder="Jump to SteamID64 or name..."
+            autocomplete="off"
+            aria-label="Jump to SteamID64 or persona name"
+          >
+          <div id="accountSearchResults" class="search-results" role="listbox"></div>
+        </div>
+        <button id="refreshAccountBtn" type="button" class="btn-secondary hidden">
+          Refresh from Steam
+        </button>
+      </div>
+    </div>
+
+    <div id="refreshBanner" class="feedback-banner" role="status">
+      <span id="refreshBannerText"></span>
+      <button type="button" id="dismissBannerBtn" class="btn-secondary btn-sm">Dismiss</button>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <section id="loadingState" class="panel hero-panel hidden" aria-busy="true">
+      <div class="hero-top">
+        <div class="identity-cluster">
+          <div class="skeleton" style="width: 88px; height: 88px; border-radius: 10px;"></div>
+          <div style="flex: 1;">
+            <div class="skeleton" style="width: 240px; height: 28px; margin-bottom: 12px;"></div>
+            <div class="skeleton" style="width: 340px; height: 18px; margin-bottom: 10px;"></div>
+            <div class="skeleton" style="width: 220px; height: 16px;"></div>
+          </div>
+        </div>
+        <div class="skeleton" style="width: 320px; height: 84px;"></div>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi-cell"><div class="skeleton" style="width: 120px; height: 48px;"></div></div>
+        <div class="kpi-cell"><div class="skeleton" style="width: 120px; height: 48px;"></div></div>
+        <div class="kpi-cell"><div class="skeleton" style="width: 120px; height: 48px;"></div></div>
+        <div class="kpi-cell"><div class="skeleton" style="width: 120px; height: 48px;"></div></div>
+      </div>
+    </section>
+
+    <!-- Directory / Empty / Not Found State -->
+    <section id="emptyState" class="panel hidden">
+      <div class="state-panel">
+        <h1 id="emptyTitle" class="state-title">Inspect an Account Profile</h1>
+        <p id="emptyDesc" class="state-copy">
+          Search by SteamID64 or persona name above, or select a featured account below to inspect its chronological region timeline, game count history, and market eligibility.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <a href="./ladder.html" class="btn-primary-nav">Open Ladder</a>
+          <button id="retryLoadBtn" type="button" class="btn-secondary hidden">Retry</button>
+        </div>
+      </div>
+      <div id="featuredDirectory" class="directory-grid"></div>
+    </section>
+
+    <!-- Populated Account View -->
+    <div id="profileContent" class="hidden">
+      <!-- Identity + 4-KPI Strip -->
+      <section class="panel hero-panel">
+        <div class="hero-top">
+          <div class="identity-cluster">
+            <div class="avatar-frame" id="avatarContainer">
+              <div class="avatar-fallback" id="avatarFallback">?</div>
+            </div>
+            <div class="identity-details">
+              <div class="identity-name-row">
+                <h1 class="profile-name" id="personaName">Loading...</h1>
+                <button type="button" id="copySteamIdBtn" class="copy-id-btn tabular" title="Copy SteamID64">
+                  <span id="steamIdLabel"></span>
+                  <span aria-hidden="true">·</span>
+                  <span id="copyFeedback">Copy</span>
+                </button>
+              </div>
+              <div class="meta-line" id="identityMetaLine"></div>
+              <div class="external-links" id="externalLinks"></div>
+            </div>
+          </div>
+
+          <div class="verdict-box" id="verdictBox">
+            <div class="verdict-title" id="verdictTitle"></div>
+            <p class="verdict-desc" id="verdictDesc"></p>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <div class="kpi-label">Owned Games</div>
+            <div class="kpi-value tabular" id="kpiGames">-</div>
+            <div class="kpi-note tabular" id="kpiGamesNote">-</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Recorded Regions</div>
+            <div class="kpi-value tabular" id="kpiRegions">-</div>
+            <div class="kpi-note tabular" id="kpiRegionsNote">-</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Market Standing</div>
+            <div class="kpi-value" id="kpiMarket">-</div>
+            <div class="kpi-note tabular" id="kpiMarketNote">-</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Tracking Span</div>
+            <div class="kpi-value tabular" id="kpiSpan">-</div>
+            <div class="kpi-note tabular" id="kpiSpanNote">-</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytical 2-Column Split -->
+      <section class="split-grid">
+        <div class="stack-col">
+          <!-- Library Growth & Transition Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Library Size Across Snapshots &amp; Live Checks</h2>
+                <p class="panel-subtitle">Game count at each country change plus latest GetOwnedGames sync</p>
+              </div>
+              <span id="chartRangeLabel" class="tabular" style="font-size: 0.8rem; color: var(--text-secondary);"></span>
+            </div>
+            <div class="chart-box">
+              <canvas id="historyChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Full Chronological Timeline Table -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Chronological Region Timeline</h2>
+                <p class="panel-subtitle" id="timelineSubtitle">Complete state history across all merged trackers</p>
+              </div>
+              <button type="button" id="toggleOrderBtn" class="btn-secondary btn-sm">Newest First</button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Recorded Date</th>
+                    <th scope="col">Region</th>
+                    <th scope="col">Transition</th>
+                    <th scope="col" class="num-col">Duration</th>
+                    <th scope="col" class="num-col">Games Snapshot</th>
+                    <th scope="col" class="num-col">Library Delta</th>
+                  </tr>
+                </thead>
+                <tbody id="timelineBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-col">
+          <!-- World Map -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Geographic Footprint</h2>
+                <p class="panel-subtitle" id="mapSubtitle">Countries observed for this account</p>
+              </div>
+            </div>
+            <div class="map-box">
+              <div id="accountMapDiv"></div>
+            </div>
+          </div>
+
+          <!-- Market Eligibility Audit -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Market Eligibility Audit</h2>
+                <p class="panel-subtitle">Steam community market restriction flags &amp; cooldown telemetry</p>
+              </div>
+            </div>
+            <table class="audit-list">
+              <tbody id="eligibilityBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Owned AppIDs Inspector -->
+      <section class="panel" id="appIdsPanel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Archived Owned AppIDs</h2>
+            <p class="panel-subtitle" id="appIdsSubtitle">Loading archived AppID snapshot...</p>
+          </div>
+          <div class="appids-controls">
+            <input
+              type="text"
+              id="appIdFilterInput"
+              class="input-field"
+              style="width: 190px; height: 34px;"
+              placeholder="Filter AppID..."
+              aria-label="Filter owned AppIDs"
+            >
+            <select id="appIdPageSize" class="input-field" style="width: 96px; height: 34px;" aria-label="AppIDs per page">
+              <option value="60" selected>60 / page</option>
+              <option value="120">120 / page</option>
+              <option value="240">240 / page</option>
+            </select>
+            <a id="downloadIdsLink" href="#" download class="btn-secondary btn-sm hidden">Download JSON</a>
+          </div>
+        </div>
+        <div id="appIdsGrid" class="appids-grid"></div>
+        <div class="panel-footer" id="appIdsFooter">
+          <span id="appIdsPageInfo" class="tabular">-</span>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="appIdsPrevBtn" class="btn-secondary btn-sm">Previous</button>
+            <button type="button" id="appIdsNextBtn" class="btn-secondary btn-sm">Next</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" aria-label="Site Footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Discord</h3>
+        <a href="https://discord.gg/GDNXsehQ4" class="site-footer-link" target="_blank" rel="noopener noreferrer">Join Discord -&gt;</a>
+        <p class="site-footer-desc">Community discussion, region alerts, and dataset updates.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Userscript</h3>
+        <a href="./rrgc.user.js" class="site-footer-link">Install rrgc.user.js -&gt;</a>
+        <p class="site-footer-desc">Store-region overlay for Steam-Tracker and SteamDB rankings.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">GitHub Repo</h3>
+        <a href="https://github.com/MalikRemgcRegion/MalikRemgcRegion.github.io" class="site-footer-link" target="_blank" rel="noopener noreferrer">MalikRemgcRegion.github.io -&gt;</a>
+        <p class="site-footer-desc">Public static build and compiled JSON snapshot repository.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/amcharts5/index.js"></script>
+  <script src="./js/amcharts5/map.js"></script>
+  <script src="./js/amcharts5/worldLow.js"></script>
+  <script src="./js/amcharts5/Animated.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+  <script src="./js/dataClient.js"></script>
+
+  <script>
+    (function () {
+      const state = {
+        steamId: '',
+        account: null,
+        newestFirst: true,
+        allAppIds: [],
+        filteredAppIds: [],
+        appIdsLoaded: false,
+        appIdPage: 1,
+        appIdPageSize: 60,
+        chartInstance: null,
+        mapRoot: null,
+        canRefresh: false
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatDate(ts) {
+        const n = Number(ts);
+        if (!n) return 'Unknown';
+        const d = new Date(n * 1000);
+        if (Number.isNaN(d.getTime())) return 'Unknown';
+        return d.toISOString().split('T')[0];
+      }
+
+      function extractSteamIdFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const qId = (params.get('id') || '').trim();
+        if (/^\d{15,20}$/.test(qId)) return qId;
+        const pathMatch = window.location.pathname.match(/\/profile\/(\d{15,20})$/);
+        if (pathMatch) return pathMatch[1];
+        return '';
+      }
+
+      function showSection(sectionName) {
+        $('loadingState').classList.toggle('hidden', sectionName !== 'loading');
+        $('emptyState').classList.toggle('hidden', sectionName !== 'empty');
+        $('profileContent').classList.toggle('hidden', sectionName !== 'content');
+      }
+
+      function showBanner(type, message) {
+        const banner = $('refreshBanner');
+        banner.className = `feedback-banner visible ${type}`;
+        $('refreshBannerText').textContent = message;
+      }
+
+      async function checkRefreshCapability() {
+        try {
+          const info = await window.TrackerAPI.get('api/refresh/status');
+          const isStatic = info.mode === 'static';
+          state.canRefresh = !isStatic && Boolean(info.steam_api_key_configured || info.steam_partner_key_configured);
+          const btn = $('refreshAccountBtn');
+          if (state.steamId) {
+            if (isStatic) {
+              btn.classList.add('hidden');
+            } else {
+              btn.classList.remove('hidden');
+              btn.disabled = !state.canRefresh;
+              btn.title = state.canRefresh
+                ? 'Fetch latest Steam profile, game count, and region'
+                : 'Live refresh is not configured on this server';
+            }
+          }
+        } catch {
+          // Non-critical check
+        }
+      }
+
+      async function loadDirectoryCards() {
+        const container = $('featuredDirectory');
+        container.innerHTML = '';
+        try {
+          const [hoppersRes, collectorsRes] = await Promise.all([
+            window.TrackerAPI.get('api/accounts?sort=changes_desc&limit=3'),
+            window.TrackerAPI.get('api/accounts?sort=games_desc&limit=3')
+          ]);
+          const seen = new Set();
+          const combined = []
+            .concat(hoppersRes.accounts || [], collectorsRes.accounts || [])
+            .filter((acc) => {
+              if (!acc || seen.has(acc.id)) return false;
+              seen.add(acc.id);
+              return true;
+            });
+
+          container.innerHTML = combined
+            .map((acc) => {
+              const name = acc.persona_name && acc.persona_name !== acc.id ? acc.persona_name : acc.id;
+              const regs = Array.isArray(acc.regions) ? acc.regions.map(formatRegionLabel).join(' → ') : 'Unknown';
+              const lk = acc.lock_status || {};
+              const lockTag = lk.is_locked
+                ? ` <span style="color: #f87171; font-weight: 600;">· ${escapeHtml(lk.label)}</span>`
+                : (lk.is_limited
+                  ? ' <span style="color: #fbbf24; font-weight: 600;">· Account Limited</span>'
+                  : (lk.is_not_trusted
+                    ? ' <span style="color: var(--text-primary); font-weight: 600;">· Account Not Trusted</span>'
+                    : ''));
+              return `
+                <a href="./profile.html?id=${encodeURIComponent(acc.id)}" class="directory-item">
+                  <div style="min-width: 0;">
+                    <div class="search-result-name">${escapeHtml(name)}</div>
+                    <div class="search-result-sub tabular">${escapeHtml(acc.id)} · ${escapeHtml(regs)}${lockTag}</div>
+                  </div>
+                  <div class="tabular" style="font-size: 0.85rem; color: var(--accent); white-space: nowrap;">
+                    ${Number(acc.game_count || 0).toLocaleString()} games
+                  </div>
+                </a>
+              `;
+            })
+            .join('');
+        } catch {
+          container.innerHTML = '';
+        }
+      }
+
+      function formatRegionLabel(code) {
+        const cc = String(code || '').trim().toUpperCase();
+        return !cc || cc === 'ZZ' ? 'Unknown' : cc;
+      }
+
+      function renderIdentity(account) {
+        const id = account.id;
+        const displayName = account.persona_name && account.persona_name !== id ? account.persona_name : `Steam User ${id.slice(-6)}`;
+        document.title = `${displayName} (${id}) | Account Tracker`;
+        $('breadcrumbId').textContent = id;
+        $('personaName').textContent = displayName;
+        $('steamIdLabel').textContent = id;
+        $('copyFeedback').textContent = 'Copy';
+
+        // Avatar with safe fallback
+        const initials = displayName.slice(0, 2).toUpperCase();
+        const container = $('avatarContainer');
+        if (account.avatar_url) {
+          const fullUrl = account.avatar_url.replace('_medium.jpg', '_full.jpg');
+          container.innerHTML = `
+            <img
+              src="${escapeHtml(fullUrl)}"
+              alt="${escapeHtml(displayName)} avatar"
+              referrerpolicy="no-referrer"
+              onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'avatar-fallback', textContent: '${escapeHtml(initials)}' }))"
+            >
+          `;
+        } else {
+          container.innerHTML = `<div class="avatar-fallback">${escapeHtml(initials)}</div>`;
+        }
+
+        // Unboxed metadata line
+        const cc = account.current_region || 'ZZ';
+        const ccLower = cc.toLowerCase();
+        const flagHtml = cc !== 'ZZ'
+          ? `<img src="./assets/cc_flags/png_16px/${encodeURIComponent(ccLower)}.png" alt="${escapeHtml(cc)}" class="inline-flag" onerror="this.style.display='none'">`
+          : '';
+        const rankText = account.ladder_rank && account.total_accounts
+          ? `Rank #${Number(account.ladder_rank).toLocaleString()} of ${Number(account.total_accounts).toLocaleString()}`
+          : 'Unified Tracker';
+        const groupsHtml = (account.groups || [])
+          .map((g) => `<a href="./ladder.html?group=${encodeURIComponent(g)}">${escapeHtml(g)}</a>`)
+          .join('<span class="meta-sep"> / </span>');
+
+        const lock = account.lock_status || {};
+        const gmeMeta = account.market_eligibility;
+        const firstCooldownReason = Array.isArray(gmeMeta?.reasons)
+          ? gmeMeta.reasons.map(formatEligibilityLabel).find((r) => r && r !== 'None')
+          : '';
+        const lockSvg = '<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align: -2px; margin-right: 4px;"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>';
+        const lockInlineHtml = lock.is_locked
+          ? `<span class="meta-sep" aria-hidden="true">·</span><span style="color: #f87171; font-weight: 600;">${lockSvg}${escapeHtml(lock.label)}</span>`
+          : (lock.is_limited
+            ? `<span class="meta-sep" aria-hidden="true">·</span><span style="color: #fbbf24; font-weight: 600;">Account Limited</span>`
+            : (lock.is_not_trusted
+              ? `<span class="meta-sep" aria-hidden="true">·</span><span style="color: var(--text-primary); font-weight: 600;">Account Not Trusted</span>`
+              : (gmeMeta && gmeMeta.allowed === false
+                ? `<span class="meta-sep" aria-hidden="true">·</span><span style="color: #fbbf24; font-weight: 600;">${escapeHtml(firstCooldownReason || 'Market Cooldown')}</span>`
+                : '')));
+
+        $('identityMetaLine').innerHTML = `
+          <span>${flagHtml}<span class="tabular" style="color: var(--text-primary); font-weight: 600;">${escapeHtml(formatRegionLabel(cc))}</span></span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span class="tabular">${escapeHtml(rankText)}</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span>Groups: ${groupsHtml || 'Unified'}</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span>Last seen <span class="tabular">${escapeHtml(formatDate(account.last_timestamp))}</span></span>
+          ${lockInlineHtml}
+        `;
+
+        $('externalLinks').innerHTML = `
+          <a href="https://steamcommunity.com/profiles/${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer">Steam Community</a>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <a href="https://steamdb.info/calculator/${encodeURIComponent(id)}/" target="_blank" rel="noopener noreferrer">SteamDB Calculator</a>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <a href="./ladder.html?cc=${encodeURIComponent(cc)}">All ${escapeHtml(formatRegionLabel(cc))} Accounts</a>
+        `;
+
+        // Semantic verdict box
+        const score = account.behaviour?.score ?? 0;
+        const box = $('verdictBox');
+        box.classList.remove('clean', 'warn', 'danger');
+        let baseTitle = '';
+        let baseDesc = '';
+        if (score === 0) {
+          box.classList.add(lock.is_locked ? 'danger' : 'clean');
+          baseTitle = 'No Region Changes Recorded';
+          baseDesc = account.regions[0] === 'ZZ'
+            ? 'Only one real region has been observed after an initial unknown region state.'
+            : 'Account has remained consistently in a single country since tracking began.';
+        } else if (score === 1) {
+          box.classList.add(lock.is_locked ? 'danger' : 'warn');
+          baseTitle = 'Single Region Change (Warning)';
+          baseDesc = 'One country transition detected across tracked snapshots.';
+        } else {
+          box.classList.add('danger');
+          baseTitle = 'Confirmed Region Hopper';
+          baseDesc = `Account switched across ${Math.max(0, (account.regions || []).length - 1)} recorded region transitions.`;
+        }
+        if (lock.is_locked) {
+          $('verdictTitle').innerHTML = `${lockSvg}${escapeHtml(lock.label)} · ${escapeHtml(baseTitle)}`;
+          $('verdictDesc').textContent = `Account Locked Down. ${baseDesc}`;
+        } else {
+          $('verdictTitle').textContent = baseTitle;
+          $('verdictDesc').textContent = baseDesc;
+        }
+      }
+
+      function renderKpis(account) {
+        const regions = Array.isArray(account.regions) ? account.regions : [];
+        const timestamps = Array.isArray(account.timestamps) ? account.timestamps : [];
+        const realCount = regions.filter((r) => r && r !== 'ZZ').length;
+        const hops = Math.max(0, regions.length - 1);
+
+        const hasOwned = account.owned_games_count !== null && account.owned_games_count !== undefined;
+        const primaryGames = hasOwned ? Number(account.owned_games_count) || 0 : Number(account.game_count || 0);
+        const snapGames = Number(account.snapshot_game_count || 0);
+        const delta = primaryGames - snapGames;
+        const deltaLabel = delta > 0 ? `+${delta.toLocaleString()}` : delta.toLocaleString();
+        const ownedDate = account.owned_games_updated_at ? formatDate(account.owned_games_updated_at) : '';
+
+        $('kpiGames').textContent = primaryGames.toLocaleString();
+        const notes = [];
+        if (hasOwned) {
+          notes.push(`GetOwnedGames${ownedDate ? ` (${ownedDate})` : ''}`);
+          notes.push(
+            delta !== 0
+              ? `Region snap: ${snapGames.toLocaleString()} (${deltaLabel})`
+              : `Matches region snap`
+          );
+        } else {
+          notes.push(`Region snapshot: ${snapGames.toLocaleString()}`);
+        }
+        if (account.owned_appids_count) {
+          notes.push(`${Number(account.owned_appids_count).toLocaleString()} archived AppIDs`);
+        }
+        $('kpiGamesNote').textContent = notes.join(' · ');
+
+        $('kpiRegions').textContent = `${regions.length}`;
+        $('kpiRegionsNote').textContent = `${realCount} real country state${realCount === 1 ? '' : 's'} · ${hops} change${hops === 1 ? '' : 's'}`;
+
+        const gme = account.market_eligibility;
+        const lock = account.lock_status || {};
+        const formattedReasons = Array.isArray(gme?.reasons)
+          ? gme.reasons.map(formatEligibilityLabel).filter((r) => r && r !== 'None')
+          : [];
+        if (lock.is_locked) {
+          $('kpiMarket').textContent = lock.label;
+          $('kpiMarket').style.color = '#f87171';
+          $('kpiMarketNote').textContent = (lock.flags || []).map(formatEligibilityLabel).join(' · ') || 'Steam account lock active';
+        } else if (!gme) {
+          $('kpiMarket').textContent = 'No Record';
+          $('kpiMarket').style.color = 'var(--text-secondary)';
+          $('kpiMarketNote').textContent = 'No eligibility check archived';
+        } else if (gme.allowed) {
+          $('kpiMarket').textContent = 'Allowed';
+          $('kpiMarket').style.color = '#4ade80';
+          $('kpiMarketNote').textContent = '0 restrictions active';
+        } else if (lock.is_limited || (gme.reason & 8) !== 0) {
+          $('kpiMarket').textContent = 'Account Limited';
+          $('kpiMarket').style.color = '#fbbf24';
+          $('kpiMarketNote').textContent = formattedReasons.join(' · ') || 'Spend threshold not met';
+        } else if (lock.is_not_trusted || (gme.reason & 32) !== 0) {
+          $('kpiMarket').textContent = 'Not Trusted';
+          $('kpiMarket').style.color = 'var(--text-primary)';
+          $('kpiMarketNote').textContent = formattedReasons.join(' · ') || 'Market eligibility requirements not met';
+        } else {
+          $('kpiMarket').textContent = formattedReasons[0] || 'Market Cooldown';
+          $('kpiMarket').style.color = '#fbbf24';
+          $('kpiMarketNote').textContent = formattedReasons.join(' · ') || 'Temporary cooldown active';
+        }
+
+        const firstTs = timestamps.length ? timestamps[0] : 0;
+        const lastTs = timestamps.length ? timestamps[timestamps.length - 1] : 0;
+        $('kpiSpan').textContent = firstTs ? formatDate(firstTs) : 'Unknown';
+        $('kpiSpanNote').textContent = lastTs && lastTs !== firstTs ? `Latest: ${formatDate(lastTs)}` : 'Single observation';
+      }
+
+      function renderChart(account) {
+        const regions = Array.isArray(account.regions) ? account.regions : [];
+        const timestamps = Array.isArray(account.timestamps) ? account.timestamps : [];
+        const gameCounts = Array.isArray(account.game_counts) ? account.game_counts.slice() : [];
+        const lastSnapTs = timestamps.length ? Number(timestamps[timestamps.length - 1]) || 0 : 0;
+        const snapGames = Number(account.snapshot_game_count || 0);
+        const hasOwned = account.owned_games_count !== null && account.owned_games_count !== undefined;
+        const ownedGamesCount = hasOwned ? Number(account.owned_games_count) || 0 : null;
+        const ownedTs = Number(account.owned_games_updated_at) || 0;
+        const showOwnedPoint = hasOwned && (ownedTs > lastSnapTs || ownedGamesCount !== snapGames);
+
+        const labels = regions.map((r, i) => `${formatRegionLabel(r)} (${formatDate(timestamps[i])})`);
+        const pointColors = regions.map(() => '#38bdf8');
+        const pointRadii = regions.map(() => 4);
+
+        if (showOwnedPoint) {
+          labels.push(`GetOwnedGames (${ownedTs ? formatDate(ownedTs) : 'Latest'})`);
+          gameCounts.push(ownedGamesCount);
+          pointColors.push('#4ade80');
+          pointRadii.push(5);
+        }
+
+        const firstDate = timestamps.length ? formatDate(timestamps[0]) : '';
+        const endTs = showOwnedPoint && ownedTs > lastSnapTs ? ownedTs : lastSnapTs;
+        const lastDate = endTs ? formatDate(endTs) : '';
+        $('chartRangeLabel').textContent = firstDate && lastDate ? `${firstDate} → ${lastDate}` : '';
+
+        if (state.chartInstance) {
+          state.chartInstance.destroy();
+          state.chartInstance = null;
+        }
+
+        const ctx = $('historyChart').getContext('2d');
+        state.chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Games Count',
+                data: gameCounts,
+                fill: true,
+                lineTension: 0.15,
+                backgroundColor: 'rgba(56, 189, 248, 0.12)',
+                borderColor: '#38bdf8',
+                borderWidth: 2,
+                pointBackgroundColor: pointColors,
+                pointBorderColor: '#0b1120',
+                pointRadius: pointRadii,
+                pointHoverRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            legend: { display: false },
+            tooltips: {
+              backgroundColor: '#162032',
+              borderColor: '#314361',
+              borderWidth: 1,
+              titleFontColor: '#f1f5f9',
+              bodyFontColor: '#38bdf8'
+            },
+            scales: {
+              xAxes: [
+                {
+                  gridLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                  ticks: { fontColor: '#94a3b8', maxRotation: 25 }
+                }
+              ],
+              yAxes: [
+                {
+                  gridLines: { color: 'rgba(255, 255, 255, 0.06)' },
+                  ticks: {
+                    fontColor: '#94a3b8',
+                    callback: (val) => Number(val).toLocaleString()
+                  }
+                }
+              ]
+            }
+          }
+        });
+      }
+
+      function renderTimeline(account) {
+        const regions = Array.isArray(account.regions) ? account.regions : [];
+        const timestamps = Array.isArray(account.timestamps) ? account.timestamps : [];
+        const gameCounts = Array.isArray(account.game_counts) ? account.game_counts : [];
+        const lastSnapTs = timestamps.length ? Number(timestamps[timestamps.length - 1]) || 0 : 0;
+        const snapGames = Number(account.snapshot_game_count || 0);
+        const hasOwned = account.owned_games_count !== null && account.owned_games_count !== undefined;
+        const ownedGamesCount = hasOwned ? Number(account.owned_games_count) || 0 : null;
+        const ownedTs = Number(account.owned_games_updated_at) || 0;
+        const showOwnedRow = hasOwned && (ownedTs > lastSnapTs || ownedGamesCount !== snapGames);
+
+        $('timelineSubtitle').textContent = showOwnedRow
+          ? `${regions.length} country snapshot${regions.length === 1 ? '' : 's'} + latest GetOwnedGames sync`
+          : `${regions.length} chronological state${regions.length === 1 ? '' : 's'} merged from backups & live updates`;
+        $('toggleOrderBtn').textContent = state.newestFirst ? 'Newest First' : 'Oldest First';
+
+        function formatDuration(startTs, endTs, isCurrent) {
+          const s = Number(startTs) || 0;
+          const e = Number(endTs) || 0;
+          if (!s || !e || e < s) return isCurrent ? 'Current' : '—';
+          const days = Math.floor((e - s) / 86400);
+          let label = '';
+          if (days < 1) label = '<1d';
+          else if (days < 365) label = `${days.toLocaleString()}d`;
+          else {
+            const yrs = (days / 365.25).toFixed(1).replace(/\.0$/, '');
+            label = `${yrs}y`;
+          }
+          return isCurrent ? `${label} (now)` : label;
+        }
+
+        const nowSec = Math.floor(Date.now() / 1000);
+        const seenRealRegions = new Set();
+
+        const rows = regions.map((reg, idx) => {
+          const prevReg = idx > 0 ? regions[idx - 1] : null;
+          const gc = Number(gameCounts[idx]) || 0;
+          const prevGc = idx > 0 ? Number(gameCounts[idx - 1]) || 0 : gc;
+          const delta = idx > 0 ? gc - prevGc : 0;
+          const thisTs = Number(timestamps[idx]) || 0;
+          const nextTs = idx + 1 < timestamps.length ? Number(timestamps[idx + 1]) || 0 : 0;
+          const isLatestState = idx === regions.length - 1;
+          const duration = isLatestState
+            ? formatDuration(thisTs, ownedTs > thisTs ? ownedTs : nowSec, !showOwnedRow)
+            : formatDuration(thisTs, nextTs, false);
+
+          let tag = '';
+          if (idx === 0) {
+            tag = 'Initial';
+          } else if (reg && reg !== 'ZZ') {
+            if (seenRealRegions.has(reg)) tag = 'Returned';
+            else tag = 'New country';
+          }
+          if (reg && reg !== 'ZZ') seenRealRegions.add(reg);
+
+          const regLabel = formatRegionLabel(reg);
+          const prevLabel = prevReg ? formatRegionLabel(prevReg) : '';
+
+          return {
+            index: idx + 1,
+            date: formatDate(timestamps[idx]),
+            reg,
+            transition: prevReg ? `${prevLabel} → ${regLabel}` : `Initial (${regLabel})`,
+            tag,
+            duration,
+            gc,
+            delta,
+            isFirst: idx === 0,
+            isSync: false,
+            isJump: idx > 0 && Math.abs(delta) >= 100
+          };
+        });
+
+        if (showOwnedRow) {
+          const delta = ownedGamesCount - snapGames;
+          rows.push({
+            index: 'Sync',
+            date: ownedTs ? formatDate(ownedTs) : 'Latest',
+            reg: account.current_region || (regions[regions.length - 1] || 'ZZ'),
+            transition: 'GetOwnedGames Sync (No region change)',
+            tag: '',
+            duration: 'Latest',
+            gc: ownedGamesCount,
+            delta,
+            isFirst: regions.length === 0,
+            isSync: true,
+            isJump: regions.length > 0 && Math.abs(delta) >= 500
+          });
+        }
+
+        if (state.newestFirst) rows.reverse();
+
+        if (rows.length === 0) {
+          $('timelineBody').innerHTML = '<tr><td colspan="7" style="text-align:center; color: var(--text-muted); padding: 24px;">No region transitions recorded.</td></tr>';
+          return;
+        }
+
+        $('timelineBody').innerHTML = rows
+          .map((row) => {
+            const flagImg = row.reg && row.reg !== 'ZZ'
+              ? `<img src="./assets/cc_flags/png_16px/${encodeURIComponent(row.reg.toLowerCase())}.png" alt="${escapeHtml(row.reg)}" class="inline-flag" onerror="this.style.display='none'">`
+              : '';
+            const jumpBadge = row.isJump
+              ? ` <span style="display:inline-block;margin-left:4px;font-size:0.68rem;font-weight:600;color:${row.delta >= 0 ? '#fbbf24' : '#f87171'};text-transform:uppercase;letter-spacing:0.03em;">Jump</span>`
+              : '';
+            let deltaHtml = '<span class="delta-zero tabular">—</span>';
+            if (!row.isFirst) {
+              if (row.delta > 0) deltaHtml = `<span class="delta-pos tabular">+${row.delta.toLocaleString()}</span>${jumpBadge}`;
+              else if (row.delta < 0) deltaHtml = `<span class="delta-neg tabular">${row.delta.toLocaleString()}</span>${jumpBadge}`;
+              else deltaHtml = '<span class="delta-zero tabular">0</span>';
+            }
+            let tagHtml = '';
+            if (row.tag === 'Returned') {
+              tagHtml = ' <span style="font-size:0.72rem;color:#fbbf24;font-weight:500;">· Returned</span>';
+            } else if (row.tag === 'New country') {
+              tagHtml = ' <span style="font-size:0.72rem;color:#38bdf8;font-weight:500;">· New</span>';
+            }
+            const transitionStyle = row.isSync ? 'color: #4ade80; font-weight: 500;' : 'color: var(--text-secondary);';
+            return `
+              <tr>
+                <td class="tabular" style="color: ${row.isSync ? '#4ade80' : 'var(--text-muted)'};">${escapeHtml(row.index)}</td>
+                <td class="tabular">${escapeHtml(row.date)}</td>
+                <td>${flagImg}<span class="tabular" style="font-weight: 600;">${escapeHtml(formatRegionLabel(row.reg))}</span></td>
+                <td class="tabular" style="${transitionStyle}">${escapeHtml(row.transition)}${tagHtml}</td>
+                <td class="num-col tabular" style="color: var(--text-muted); font-size: 0.82rem;">${escapeHtml(row.duration)}</td>
+                <td class="num-col tabular" style="${row.isSync ? 'font-weight: 600; color: var(--text-primary);' : ''}">${row.gc.toLocaleString()}</td>
+                <td class="num-col">${deltaHtml}</td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      function renderMap(account) {
+        if (state.mapRoot) {
+          state.mapRoot.dispose();
+          state.mapRoot = null;
+        }
+
+        const regions = (Array.isArray(account.regions) ? account.regions : []).filter((r) => r && r !== 'ZZ');
+        const counts = {};
+        for (const r of regions) counts[r] = (counts[r] || 0) + 1;
+        const mapData = Object.entries(counts).map(([id, value]) => ({ id, name: id, value }));
+
+        $('mapSubtitle').textContent = mapData.length
+          ? `${mapData.length} distinct countr${mapData.length === 1 ? 'y' : 'ies'}: ${mapData.map((d) => d.id).join(', ')}`
+          : 'No real country code recorded';
+
+        const container = $('accountMapDiv');
+        if (typeof am5 === 'undefined' || typeof am5map === 'undefined') {
+          container.innerHTML = `<div style="padding: 24px; color: var(--text-secondary);">Countries: ${escapeHtml(regions.join(', ') || 'None')}</div>`;
+          return;
+        }
+
+        const root = am5.Root.new('accountMapDiv');
+        state.mapRoot = root;
+        root.setThemes([am5themes_Animated.new(root)]);
+        if (root._logo) root._logo.dispose();
+
+        const chart = root.container.children.push(am5map.MapChart.new(root, {}));
+        const polygonSeries = chart.series.push(
+          am5map.MapPolygonSeries.new(root, {
+            geoJSON: am5geodata_worldLow,
+            exclude: ['AQ']
+          })
+        );
+
+        polygonSeries.mapPolygons.template.setAll({
+          fill: am5.color(0x1e293b),
+          stroke: am5.color(0x0b1120),
+          strokeWidth: 0.75,
+          tooltipText: '{name}'
+        });
+
+        const bubbleSeries = chart.series.push(
+          am5map.MapPointSeries.new(root, {
+            valueField: 'value',
+            calculateAggregates: true,
+            polygonIdField: 'id'
+          })
+        );
+
+        bubbleSeries.bullets.push((r) => {
+          const c = am5.Container.new(r, {});
+          c.children.push(
+            am5.Circle.new(r, {
+              radius: 10,
+              fillOpacity: 0.85,
+              fill: am5.color(0x38bdf8),
+              stroke: am5.color(0x0b1120),
+              strokeWidth: 2,
+              tooltipText: '{name}: [bold]{value}[/] state(s)'
+            })
+          );
+          c.children.push(
+            am5.Label.new(r, {
+              text: '{id}',
+              fill: am5.color(0xf1f5f9),
+              fontSize: 11,
+              fontWeight: '600',
+              dx: 13,
+              centerY: am5.p50,
+              populateText: true
+            })
+          );
+          return am5.Bullet.new(r, { sprite: c, dynamic: true });
+        });
+
+        bubbleSeries.data.setAll(mapData);
+      }
+
+      function formatEligibilityLabel(flagName) {
+        return String(flagName || '')
+          .replace(/SteamGuardOnlyRecentlyEnabled/g, 'Steam Guard Recently Enabled')
+          .replace(/NewPaymentMethodCannotBeVerified/g, 'Payment Method Unverified')
+          .replace(/AccountLockedDown/g, 'Locked From Purchasing')
+          .replace(/([a-z])([A-Z])/g, '$1 $2')
+          .trim();
+      }
+
+      function getEligibilityFlagColor(flagName) {
+        const norm = String(flagName || '').replace(/\s+/g, '').toLowerCase();
+        if (
+          norm === 'accountdisabled' ||
+          norm === 'accountlockeddown' ||
+          norm === 'lockedfrompurchasing' ||
+          norm === 'tradebanned'
+        ) {
+          return '#f87171';
+        }
+        if (norm === 'accountnottrusted' || norm === 'norecentpurchases') {
+          return 'var(--text-primary)';
+        }
+        if (norm === 'none' || norm === 'unlocked' || norm === 'allowed') {
+          return '#4ade80';
+        }
+        return '#fbbf24';
+      }
+
+      function renderEligibility(account) {
+        const gme = account.market_eligibility;
+        const lock = account.lock_status || {};
+        const tbody = $('eligibilityBody');
+        const reasonNum = Number(gme?.reason) || 0;
+        const isLimited = Boolean(lock.is_limited || (reasonNum & 8) !== 0);
+        const isNotTrusted = Boolean(lock.is_not_trusted || (reasonNum & 32) !== 0);
+        const activeFlags = Array.isArray(gme?.reasons)
+          ? gme.reasons.map(formatEligibilityLabel).filter((r) => r && r !== 'None')
+          : [];
+
+        let lockStateColor = '#4ade80';
+        if (lock.is_locked) lockStateColor = '#f87171';
+        else if (isLimited) lockStateColor = '#fbbf24';
+        else if (isNotTrusted) lockStateColor = 'var(--text-primary)';
+        else if (gme && !gme.allowed) lockStateColor = '#fbbf24';
+
+        const lockStateLabel = lock.label
+          ? formatEligibilityLabel(lock.label)
+          : (isLimited ? 'Account Limited' : isNotTrusted ? 'Account Not Trusted' : (activeFlags[0] || (gme && !gme.allowed ? 'Market Cooldown' : 'Unlocked')));
+        const formattedFlags = Array.isArray(lock.flags) ? lock.flags.map(formatEligibilityLabel).filter(Boolean) : [];
+        const lockRow = `
+          <tr>
+            <th>Account Lock State</th>
+            <td style="color: ${lockStateColor}; font-weight: 600;">
+              ${escapeHtml(lockStateLabel)}${formattedFlags.length ? ` (${escapeHtml(formattedFlags.join(', '))})` : ''}
+            </td>
+          </tr>
+        `;
+
+        if (!gme) {
+          tbody.innerHTML = lockRow + `
+            <tr>
+              <th>Eligibility Archive</th>
+              <td style="color: var(--text-muted);">No eligibility snapshot archived for this account</td>
+            </tr>
+          `;
+          return;
+        }
+
+        const marketAllowed = Boolean(gme.allowed);
+        let marketText = 'Allowed';
+        let marketStyle = 'color: #4ade80; font-weight: 600;';
+        if (lock.is_locked && marketAllowed) {
+          marketText = 'Pending Recheck (Allowed in older snapshot)';
+          marketStyle = 'color: #fbbf24; font-weight: 600;';
+        } else if (lock.is_locked) {
+          marketText = `Banned / Locked (${lock.label})`;
+          marketStyle = 'color: #f87171; font-weight: 600;';
+        } else if (!marketAllowed) {
+          if (isLimited) {
+            marketText = 'Account Limited (Requirements Not Met)';
+            marketStyle = 'color: #fbbf24; font-weight: 600;';
+          } else if (isNotTrusted) {
+            marketText = 'Not Trusted (Requirements Not Met)';
+            marketStyle = 'color: var(--text-primary); font-weight: 600;';
+          } else {
+            marketText = activeFlags[0] ? `${activeFlags[0]} (Requirements Not Met)` : 'Cooldown / Requirements Not Met';
+            marketStyle = 'color: #fbbf24; font-weight: 600;';
+          }
+        }
+
+        const flagsRow = activeFlags.length
+          ? `<tr>
+              <th>Active Flags</th>
+              <td class="tabular">${activeFlags.map((f) => `<span style="color: ${getEligibilityFlagColor(f)}; font-weight: 600;">${escapeHtml(f)}</span>`).join(' <span style="color: var(--text-muted);">·</span> ')}</td>
+            </tr>`
+          : '';
+
+        tbody.innerHTML = lockRow + `
+          <tr>
+            <th>Market Access</th>
+            <td style="${marketStyle}">${escapeHtml(marketText)}</td>
+          </tr>
+          ${flagsRow}
+          <tr>
+            <th>SteamGuard Required</th>
+            <td class="tabular">${Number(gme.steamguard_required_days || 0)} days</td>
+          </tr>
+          <tr>
+            <th>New Device Cooldown</th>
+            <td class="tabular">${Number(gme.new_device_cooldown_days || 0)} days</td>
+          </tr>
+          <tr>
+            <th>Allowed At</th>
+            <td class="tabular">${gme.allowed_at_time ? escapeHtml(formatDate(gme.allowed_at_time)) : 'Immediate / N/A'}</td>
+          </tr>
+          <tr>
+            <th>Audit Timestamp</th>
+            <td class="tabular">${escapeHtml(formatDate(gme.updated_at))}</td>
+          </tr>
+        `;
+      }
+
+      function renderAppIdsPage() {
+        const total = state.filteredAppIds.length;
+        const pageSize = state.appIdPageSize;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (state.appIdPage > totalPages) state.appIdPage = totalPages;
+
+        const start = (state.appIdPage - 1) * pageSize;
+        const end = Math.min(start + pageSize, total);
+        const slice = state.filteredAppIds.slice(start, end);
+
+        const grid = $('appIdsGrid');
+        if (!state.appIdsLoaded) {
+          grid.innerHTML = '<div style="grid-column: 1 / -1; color: var(--text-muted); padding: 12px 0;">Loading AppID archive...</div>';
+          return;
+        }
+
+        if (state.allAppIds.length === 0) {
+          grid.innerHTML = '<div style="grid-column: 1 / -1; color: var(--text-muted); padding: 12px 0;">No archived AppID list exists for this account.</div>';
+          $('appIdsPageInfo').textContent = '0 AppIDs';
+          $('appIdsPrevBtn').disabled = true;
+          $('appIdsNextBtn').disabled = true;
+          return;
+        }
+
+        if (slice.length === 0) {
+          grid.innerHTML = '<div style="grid-column: 1 / -1; color: var(--text-muted); padding: 12px 0;">No AppIDs match your filter.</div>';
+          $('appIdsPageInfo').textContent = `0 matching of ${state.allAppIds.length.toLocaleString()} AppIDs`;
+          $('appIdsPrevBtn').disabled = true;
+          $('appIdsNextBtn').disabled = true;
+          return;
+        }
+
+        grid.innerHTML = slice
+          .map((appId) => {
+            const safe = escapeHtml(appId);
+            return `
+              <a href="https://steamdb.info/app/${encodeURIComponent(appId)}/" target="_blank" rel="noopener noreferrer" class="appid-cell tabular" title="Open AppID ${safe} on SteamDB">
+                <span>${safe}</span>
+                <span class="appid-cell-ext">SteamDB</span>
+              </a>
+            `;
+          })
+          .join('');
+
+        $('appIdsPageInfo').textContent = `Showing ${(start + 1).toLocaleString()}–${end.toLocaleString()} of ${total.toLocaleString()} AppIDs`;
+        $('appIdsPrevBtn').disabled = state.appIdPage <= 1;
+        $('appIdsNextBtn').disabled = state.appIdPage >= totalPages;
+      }
+
+      const appIdShardCache = new Map();
+      async function loadAppIds(steamId) {
+        state.appIdsLoaded = false;
+        state.allAppIds = [];
+        state.filteredAppIds = [];
+        state.appIdPage = 1;
+        $('appIdFilterInput').value = '';
+        $('downloadIdsLink').classList.add('hidden');
+        renderAppIdsPage();
+
+        try {
+          const shardKey = String(steamId).slice(10, 14);
+          let shardData = appIdShardCache.get(shardKey);
+          if (!shardData) {
+            const shardUrl = window.TrackerAPI.resolveUrl(`id_shards/${encodeURIComponent(shardKey)}.json`);
+            const res = await fetch(shardUrl);
+            if (!res.ok) {
+              state.appIdsLoaded = true;
+              $('appIdsSubtitle').textContent = 'No local AppID bundle archived';
+              renderAppIdsPage();
+              return;
+            }
+            shardData = await res.json();
+            appIdShardCache.set(shardKey, shardData);
+          }
+
+          const list = shardData && typeof shardData === 'object' ? shardData[String(steamId)] : null;
+          if (Array.isArray(list)) {
+            state.allAppIds = list;
+            state.filteredAppIds = list;
+            $('appIdsSubtitle').textContent = `${list.length.toLocaleString()} unique AppIDs merged from archived library snapshots`;
+            const dl = $('downloadIdsLink');
+            if (dl.dataset.blobUrl) {
+              URL.revokeObjectURL(dl.dataset.blobUrl);
+            }
+            const blob = new Blob([JSON.stringify(list)], { type: 'application/json' });
+            const blobUrl = URL.createObjectURL(blob);
+            dl.dataset.blobUrl = blobUrl;
+            dl.href = blobUrl;
+            dl.setAttribute('download', `${steamId}_appids.json`);
+            dl.classList.remove('hidden');
+          } else {
+            $('appIdsSubtitle').textContent = 'No local AppID file archived';
+          }
+        } catch {
+          $('appIdsSubtitle').textContent = 'Failed to load archived AppIDs';
+        } finally {
+          state.appIdsLoaded = true;
+          renderAppIdsPage();
+        }
+      }
+
+      async function loadAccount(steamId) {
+        state.steamId = steamId;
+        if (!steamId) {
+          document.title = 'Account Directory | Account Tracker';
+          $('breadcrumbId').textContent = 'Directory';
+          $('refreshAccountBtn').classList.add('hidden');
+          $('retryLoadBtn').classList.add('hidden');
+          showSection('empty');
+          await loadDirectoryCards();
+          return;
+        }
+
+        showSection('loading');
+        try {
+          const account = await window.TrackerAPI.get(`api/accounts/${encodeURIComponent(steamId)}`);
+          state.account = account;
+
+          renderIdentity(account);
+          renderKpis(account);
+          showSection('content');
+          renderChart(account);
+          renderTimeline(account);
+          renderMap(account);
+          renderEligibility(account);
+          loadAppIds(steamId);
+          checkRefreshCapability();
+        } catch (err) {
+          $('breadcrumbId').textContent = steamId;
+          $('emptyTitle').textContent = 'Account Not Found';
+          $('emptyDesc').textContent = err.message;
+          $('retryLoadBtn').classList.remove('hidden');
+          $('refreshAccountBtn').classList.add('hidden');
+          showSection('empty');
+          loadDirectoryCards();
+        }
+      }
+
+      // Wire live account lookup search
+      let lookupTimer = null;
+      const lookupInput = $('accountLookupInput');
+      const resultsBox = $('accountSearchResults');
+
+      lookupInput.addEventListener('input', () => {
+        clearTimeout(lookupTimer);
+        const query = lookupInput.value.trim();
+        if (query.length < 2) {
+          resultsBox.classList.remove('open');
+          resultsBox.innerHTML = '';
+          return;
+        }
+        lookupTimer = setTimeout(async () => {
+          try {
+            const payload = await window.TrackerAPI.get(`api/accounts?search=${encodeURIComponent(query)}&limit=8`);
+            const accounts = Array.isArray(payload.accounts) ? payload.accounts : [];
+            if (accounts.length === 0) {
+              resultsBox.innerHTML = '<div style="padding: 12px 14px; font-size: 0.84rem; color: var(--text-muted);">No matching accounts found</div>';
+            } else {
+              resultsBox.innerHTML = accounts
+                .map((acc) => {
+                  const name = acc.persona_name && acc.persona_name !== acc.id ? acc.persona_name : acc.id;
+                  const lk = acc.lock_status || {};
+                  const lockTag = lk.is_locked
+                    ? ` <span style="color: #f87171; font-weight: 600;">· ${escapeHtml(lk.label)}</span>`
+                    : (lk.is_limited
+                      ? ' <span style="color: #fbbf24; font-weight: 600;">· Account Limited</span>'
+                      : (lk.is_not_trusted
+                        ? ' <span style="color: var(--text-primary); font-weight: 600;">· Account Not Trusted</span>'
+                        : ''));
+                  return `
+                    <a href="./profile.html?id=${encodeURIComponent(acc.id)}" class="search-result-item" role="option">
+                      <div style="min-width: 0;">
+                        <div class="search-result-name">${escapeHtml(name)}</div>
+                        <div class="search-result-sub tabular">${escapeHtml(acc.id)} · ${escapeHtml(formatRegionLabel(acc.current_region))}${lockTag}</div>
+                      </div>
+                      <span class="tabular" style="font-size: 0.8rem; color: var(--accent); flex-shrink: 0;">${Number(acc.game_count || 0).toLocaleString()}</span>
+                    </a>
+                  `;
+                })
+                .join('');
+            }
+            resultsBox.classList.add('open');
+          } catch {
+            // Ignore transient lookup error
+          }
+        }, 200);
+      });
+
+      lookupInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const val = lookupInput.value.trim();
+          if (/^\d{15,20}$/.test(val)) {
+            window.location.href = `./profile.html?id=${encodeURIComponent(val)}`;
+          }
+        } else if (e.key === 'Escape') {
+          resultsBox.classList.remove('open');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-wrap')) {
+          resultsBox.classList.remove('open');
+        }
+      });
+
+      // Interactive handlers
+      $('copySteamIdBtn').addEventListener('click', async () => {
+        if (!state.steamId) return;
+        try {
+          await navigator.clipboard.writeText(state.steamId);
+          $('copyFeedback').textContent = 'Copied';
+          setTimeout(() => {
+            $('copyFeedback').textContent = 'Copy';
+          }, 1500);
+        } catch {
+          $('copyFeedback').textContent = 'Select ID';
+        }
+      });
+
+      $('toggleOrderBtn').addEventListener('click', () => {
+        if (!state.account) return;
+        state.newestFirst = !state.newestFirst;
+        renderTimeline(state.account);
+      });
+
+      $('appIdFilterInput').addEventListener('input', () => {
+        const q = $('appIdFilterInput').value.trim();
+        state.filteredAppIds = q
+          ? state.allAppIds.filter((id) => String(id).includes(q))
+          : state.allAppIds;
+        state.appIdPage = 1;
+        renderAppIdsPage();
+      });
+
+      $('appIdPageSize').addEventListener('change', () => {
+        state.appIdPageSize = Number($('appIdPageSize').value) || 60;
+        state.appIdPage = 1;
+        renderAppIdsPage();
+      });
+
+      $('appIdsPrevBtn').addEventListener('click', () => {
+        if (state.appIdPage > 1) {
+          state.appIdPage--;
+          renderAppIdsPage();
+        }
+      });
+
+      $('appIdsNextBtn').addEventListener('click', () => {
+        const totalPages = Math.max(1, Math.ceil(state.filteredAppIds.length / state.appIdPageSize));
+        if (state.appIdPage < totalPages) {
+          state.appIdPage++;
+          renderAppIdsPage();
+        }
+      });
+
+      $('refreshAccountBtn').addEventListener('click', async () => {
+        if (!state.steamId || !state.canRefresh) return;
+        const btn = $('refreshAccountBtn');
+        btn.disabled = true;
+        btn.textContent = 'Refreshing...';
+        try {
+          const data = await window.TrackerAPI.post('api/refresh', {
+            ids: [state.steamId],
+            profiles: true,
+            games: true,
+            regions: true,
+            limit: 1
+          });
+          if (Array.isArray(data.errors) && data.errors.length > 0) {
+            showBanner('error', `Partial refresh completed: ${data.errors[0]}`);
+          } else {
+            showBanner('success', `Synced live Steam data (profiles: ${data.profiles_updated}, games: ${data.games_updated}, regions: ${data.regions_updated}).`);
+          }
+          await loadAccount(state.steamId);
+        } catch (err) {
+          showBanner('error', `Live refresh failed: ${err.message}`);
+        } finally {
+          btn.textContent = 'Refresh from Steam';
+          btn.disabled = !state.canRefresh;
+        }
+      });
+
+      $('dismissBannerBtn').addEventListener('click', () => {
+        $('refreshBanner').classList.remove('visible');
+      });
+
+      $('retryLoadBtn').addEventListener('click', () => {
+        loadAccount(state.steamId);
+      });
+
+      loadAccount(extractSteamIdFromUrl());
+    })();
+  </script>
+  <script src="./js/quickSearch.js"></script>
+</body>
+</html>

@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Ladder | Account Tracker</title>
+  <meta name="description" content="Unified Steam account region ladder, hoppers, suspects, market restricted, and locked account directory.">
+  <link rel="canonical" href="https://malikremgcregion.github.io/ladder.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Account Tracker">
+  <meta property="og:url" content="https://malikremgcregion.github.io/ladder.html">
+  <meta property="og:title" content="Ladder | Account Tracker">
+  <meta property="og:description" content="Filterable Steam account region ladder showing store-region hoppers, suspects, market-restricted accounts, and locked standings across collector groups.">
+  <meta property="og:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ladder | Account Tracker">
+  <meta name="twitter:description" content="Filterable Steam account region ladder showing store-region hoppers, suspects, market-restricted accounts, and locked standings across collector groups.">
+  <meta name="twitter:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta name="twitter:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Ladder | Account Tracker",
+    "url": "https://malikremgcregion.github.io/ladder.html",
+    "description": "Filterable Steam account region ladder showing hoppers, suspects, market restrictions, and lock standings.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Account Tracker",
+      "url": "https://malikremgcregion.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #162032;
+      --bg-hover: #1c2940;
+      --border-hairline: #223047;
+      --border-strong: #314361;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --status-clean: #4ade80;
+      --status-warn: #fbbf24;
+      --status-danger: #f87171;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color var(--transition-fast); }
+    a:hover { color: #7dd3fc; text-decoration: underline; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand-mark { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; flex-shrink: 0; }
+    .brand-mark:hover { color: var(--text-primary); text-decoration: none; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; overflow-x: auto; }
+    .nav-link-item {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-link-item.active, .nav-link-item:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .btn-primary-nav {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b1120;
+      background: var(--accent);
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-primary-nav:hover { background: #7dd3fc; color: #0b1120; text-decoration: none; }
+
+    .workspace { max-width: 1420px; margin: 0 auto; padding: 24px 24px 48px; }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .header-body {
+      padding: 22px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .page-title { margin: 0 0 4px; font-size: 1.45rem; font-weight: 700; color: var(--text-primary); }
+    .page-subtitle { margin: 0; font-size: 0.86rem; color: var(--text-secondary); }
+
+    .segmented-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      padding: 7px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn.active { background: var(--bg-elevated); color: var(--accent); font-weight: 600; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .kpi-cell {
+      padding: 14px 20px;
+      border-right: 1px solid var(--border-hairline);
+    }
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-label { font-size: 0.74rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 4px; }
+    .kpi-val { font-size: 1.35rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+
+    .filters-bar {
+      padding: 16px 24px;
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-field { display: flex; flex-direction: column; gap: 5px; }
+    .filter-field > label, .filter-label { font-size: 0.75rem; font-weight: 500; color: var(--text-secondary); }
+
+    .input-ctrl, .select-ctrl {
+      height: 38px;
+      padding: 0 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }
+    .input-ctrl:focus, .select-ctrl:focus { border-color: var(--accent); background: var(--bg-elevated); }
+
+    .toggle-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-chip {
+      height: 38px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+    .toggle-chip:hover { border-color: var(--accent); color: var(--text-primary); }
+    .toggle-chip.is-active {
+      background: var(--bg-elevated);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .toggle-chip input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .toggle-chip:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-secondary {
+      height: 38px;
+      padding: 0 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--accent); }
+    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .filters-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-status { font-size: 0.8rem; color: var(--text-muted); }
+
+    .table-scroll { width: 100%; overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .data-table th {
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.02);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    .data-table th:hover { color: var(--text-primary); }
+    .data-table th.sort-active { color: var(--accent); }
+    .data-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+    }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+    .data-table tbody tr:hover td { background: var(--bg-hover); }
+
+    .num-col { text-align: right !important; }
+
+    .acct-cell { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+    .acct-avatar { width: 28px; height: 28px; border-radius: 6px; background: var(--bg-elevated); flex-shrink: 0; }
+    .acct-name { font-weight: 600; color: var(--text-primary); display: block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acct-id { font-size: 0.75rem; color: var(--text-muted); }
+
+    .inline-flag { width: 16px; height: 12px; object-fit: cover; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+    .trail-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 280px; }
+    .trail-item { font-size: 0.76rem; color: var(--text-secondary); white-space: nowrap; }
+
+    .status-line { display: flex; flex-direction: column; gap: 3px; }
+    .status-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+    .status-clean { color: var(--status-clean); }
+    .status-warn { color: var(--status-warn); }
+    .status-danger { color: var(--status-danger); }
+
+    .lock-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #fecaca;
+      background: rgba(127, 29, 29, 0.75);
+      border: 1px solid rgba(220, 38, 38, 0.7);
+      border-radius: 5px;
+      padding: 1px 6px;
+      width: fit-content;
+    }
+
+    .groups-inline { font-size: 0.75rem; color: var(--text-secondary); }
+
+    .pager-bar {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pager-buttons { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .page-btn {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--text-primary); }
+    .page-btn.active { background: var(--accent); border-color: var(--accent); color: #0b1120; font-weight: 700; }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    @media (max-width: 980px) {
+      .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .kpi-cell:nth-child(3n) { border-right: none; }
+      .kpi-cell:nth-child(-n+3) { border-bottom: 1px solid var(--border-hairline); }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 12px 16px; gap: 14px; }
+      .nav-links { gap: 14px; flex: 1 1 auto; min-width: 0; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .btn-primary-nav { display: none; }
+      .workspace { padding: 16px 14px 36px; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-cell:nth-child(2n) { border-right: none; }
+      .kpi-cell:nth-child(-n+4) { border-bottom: 1px solid var(--border-hairline); }
+      .kpi-cell:last-child { grid-column: span 2; border-right: none; }
+      .filters-actions { margin-left: 0; width: 100%; }
+    }
+
+    /* Site brand mark (favicon) & 3-column footer */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+      border-radius: 8px;
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+    .brand-mark:hover .brand-logo {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+    .site-footer {
+      margin-top: auto;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.72);
+      border-top: 1px solid var(--border-hairline);
+    }
+    .site-footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .site-footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .site-footer-heading {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .site-footer-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      width: fit-content;
+    }
+    .site-footer-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .site-footer-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 720px) {
+      .site-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 16px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand-mark" aria-label="Account Tracker" title="Account Tracker"><img src="./favicon.svg" alt="Account Tracker" class="brand-logo" width="32" height="32"></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./ladder.html?group=all&amp;view=ladder" class="nav-link-item active">Ladder</a>
+        <a href="./profile.html" class="nav-link-item">Account Profile</a>
+        <a href="./article.html" class="nav-link-item">Articles</a>
+        <a href="./about.html" class="nav-link-item">About</a>
+      </nav>
+      <a href="./profile.html" class="btn-primary-nav">Inspect Profile</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel">
+      <div class="header-body">
+        <div>
+          <h1 class="page-title" id="pageTitle">Steam Region Tracker &amp; Ladder</h1>
+          <p class="page-subtitle">Unified database across Club 7000, RemGC, GamesCollectors, RemGCN, and SteamDB 1000.</p>
+        </div>
+
+        <div class="segmented-bar" id="viewPills" role="tablist" aria-label="Account view filter">
+          <button type="button" class="seg-btn active" data-view="ladder">All Accounts</button>
+          <button type="button" class="seg-btn" data-view="shame">Hoppers (2+)</button>
+          <button type="button" class="seg-btn" data-view="suspects">Suspects (1)</button>
+          <button type="button" class="seg-btn" data-view="locked">Locked</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-label">Total in View</div>
+          <div class="kpi-val tabular" id="statTotal">-</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Hoppers (2+)</div>
+          <div class="kpi-val tabular" id="statHoppers" style="color: var(--status-danger);">-</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Suspects (1)</div>
+          <div class="kpi-val tabular" id="statSuspects" style="color: var(--status-warn);">-</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Clean (No Change)</div>
+          <div class="kpi-val tabular" id="statClean" style="color: var(--status-clean);">-</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Locked / Banned</div>
+          <div class="kpi-val tabular" id="statLocked" style="color: var(--status-danger);">-</div>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-field" style="min-width: 210px;">
+          <label for="groupSelect">Group Filter</label>
+          <select id="groupSelect" class="select-ctrl">
+            <option value="all">All Groups</option>
+            <option value="remgc">RemGC</option>
+            <option value="gamescollectors">GamesCollectors</option>
+            <option value="club7000">Club 7000</option>
+            <option value="remgcn">RemGCN</option>
+            <option value="steamdb1000">SteamDB 1000</option>
+          </select>
+        </div>
+
+        <div class="filter-field" style="width: 118px;">
+          <label for="ccFilter">Country (CC)</label>
+          <input type="text" id="ccFilter" class="input-ctrl tabular" placeholder="US, DE" maxlength="7">
+        </div>
+
+        <div class="filter-field" style="flex: 1 1 220px; max-width: 320px;">
+          <label for="searchInput">Search Account</label>
+          <input type="text" id="searchInput" class="input-ctrl" placeholder="SteamID64 or Persona Name...">
+        </div>
+
+        <div class="filter-field">
+          <span class="filter-label">Exclude Behaviour</span>
+          <div class="toggle-filter-group">
+            <label class="toggle-chip is-active" id="hideSuspectsLabel" for="hideSuspectsToggle">
+              <input type="checkbox" id="hideSuspectsToggle" checked>
+              <span>Hide Suspected</span>
+            </label>
+            <label class="toggle-chip is-active" id="hideHoppersLabel" for="hideHoppersToggle">
+              <input type="checkbox" id="hideHoppersToggle" checked>
+              <span>Hide Hoppers</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filters-actions">
+          <span class="filter-status tabular" id="filterStatus">Loading...</span>
+          <button type="button" id="resetFiltersBtn" class="btn-secondary">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="table-scroll">
+        <table class="data-table" id="mainTable">
+          <thead>
+            <tr>
+              <th scope="col" data-sort="games" style="width: 56px;">#</th>
+              <th scope="col" data-sort="id">Account / SteamID</th>
+              <th scope="col" data-sort="region" style="width: 96px;">Region</th>
+              <th scope="col" data-sort="history">Region Trail</th>
+              <th scope="col" data-sort="games" class="num-col sort-active" style="width: 155px;" title="Latest GetOwnedGames count vs last country-change snapshot">Games (Live / Snap) ↓</th>
+              <th scope="col" data-sort="status" style="width: 185px;">Status &amp; Lock</th>
+              <th scope="col" style="width: 165px;">Groups</th>
+              <th scope="col" data-sort="time" class="num-col" style="width: 115px;">Last Seen</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 36px; color: var(--text-muted);">Loading unified Steam records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pager-bar">
+        <div class="filter-status tabular" id="paginationInfo">Showing 0 of 0 accounts</div>
+        <div class="pager-buttons" id="paginationUl"></div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <label for="pageSizeSelect" style="font-size: 0.78rem; color: var(--text-secondary);">Rows</label>
+          <select id="pageSizeSelect" class="select-ctrl" style="height: 32px; width: 78px;">
+            <option value="50">50</option>
+            <option value="100" selected>100</option>
+            <option value="250">250</option>
+            <option value="500">500</option>
+          </select>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site Footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Discord</h3>
+        <a href="https://discord.gg/GDNXsehQ4" class="site-footer-link" target="_blank" rel="noopener noreferrer">Join Discord -&gt;</a>
+        <p class="site-footer-desc">Community discussion, region alerts, and dataset updates.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Userscript</h3>
+        <a href="./rrgc.user.js" class="site-footer-link">Install rrgc.user.js -&gt;</a>
+        <p class="site-footer-desc">Store-region overlay for Steam-Tracker and SteamDB rankings.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">GitHub Repo</h3>
+        <a href="https://github.com/MalikRemgcRegion/MalikRemgcRegion.github.io" class="site-footer-link" target="_blank" rel="noopener noreferrer">MalikRemgcRegion.github.io -&gt;</a>
+        <p class="site-footer-desc">Public static build and compiled JSON snapshot repository.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/dataClient.js"></script>
+  <script>
+    (function () {
+      const state = {
+        db: [],
+        filteredAccounts: [],
+        view: 'ladder',
+        group: 'all',
+        cc: '',
+        search: '',
+        hideSuspects: true,
+        hideHoppers: true,
+        sortKey: 'games',
+        sortDir: 'desc',
+        page: 1,
+        pageSize: 100
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatDate(ts) {
+        const n = Number(ts);
+        if (!n) return '-';
+        const d = new Date(n * 1000);
+        return Number.isNaN(d.getTime()) ? '-' : d.toISOString().split('T')[0];
+      }
+
+      function formatRegionLabel(code) {
+        const cc = String(code || '').trim().toUpperCase();
+        return !cc || cc === 'ZZ' ? 'Unknown' : cc;
+      }
+
+      function isTruthyParam(val) {
+        return val === '1' || val === 'true';
+      }
+
+      function syncExcludeToggles() {
+        const sus = $('hideSuspectsToggle');
+        const hop = $('hideHoppersToggle');
+        sus.checked = state.hideSuspects;
+        hop.checked = state.hideHoppers;
+        $('hideSuspectsLabel').classList.toggle('is-active', state.hideSuspects);
+        $('hideHoppersLabel').classList.toggle('is-active', state.hideHoppers);
+      }
+
+      function readUrlParams() {
+        const p = new URLSearchParams(window.location.search);
+        const path = window.location.pathname.toLowerCase();
+        if (path.includes('shame')) state.view = 'shame';
+        else if (path.includes('suspects')) state.view = 'suspects';
+        else if (path.includes('restricted')) state.view = 'restricted';
+        else if (path.includes('locked')) state.view = 'locked';
+        else if (p.get('view')) state.view = p.get('view');
+
+        if (path.includes('c7k_')) state.group = 'club7000';
+        else if (path.includes('gc_')) state.group = 'gamescollectors';
+        else if (path.includes('remgcn_')) state.group = 'remgcn';
+        else if (p.get('group')) state.group = p.get('group');
+
+        if (p.get('cc')) {
+          const rawCc = p.get('cc').trim().toUpperCase();
+          state.cc = rawCc === 'UNKNOWN' ? 'ZZ' : rawCc;
+        }
+        if (p.get('search')) state.search = p.get('search').trim();
+        state.hideSuspects = p.has('hide_suspects') ? isTruthyParam(p.get('hide_suspects')) : state.view !== 'suspects';
+        state.hideHoppers = p.has('hide_hoppers') ? isTruthyParam(p.get('hide_hoppers')) : state.view !== 'shame';
+
+        $('groupSelect').value = state.group;
+        $('ccFilter').value = state.cc === 'ZZ' ? 'Unknown' : state.cc;
+        $('searchInput').value = state.search;
+        syncViewButtons();
+        syncExcludeToggles();
+      }
+
+      function syncViewButtons() {
+        document.querySelectorAll('#viewPills .seg-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.view === state.view);
+        });
+      }
+
+      function updateUrl() {
+        const p = new URLSearchParams();
+        if (state.view !== 'ladder') p.set('view', state.view);
+        if (state.group !== 'all') p.set('group', state.group);
+        if (state.cc) p.set('cc', state.cc);
+        if (state.search) p.set('search', state.search);
+        if (!state.hideSuspects && state.view !== 'suspects') p.set('hide_suspects', '0');
+        if (!state.hideHoppers && state.view !== 'shame') p.set('hide_hoppers', '0');
+        const query = p.toString() ? `?${p.toString()}` : window.location.pathname;
+        window.history.replaceState({}, '', query);
+      }
+
+      function updateSortHeaders() {
+        const arrow = state.sortDir === 'asc' ? ' ↑' : ' ↓';
+        document.querySelectorAll('#mainTable th[data-sort]').forEach((th) => {
+          const base = th.textContent.replace(/ [↑↓]$/, '');
+          const active = th.dataset.sort === state.sortKey && th.textContent.trim() !== '#';
+          th.classList.toggle('sort-active', active);
+          th.textContent = active ? `${base}${arrow}` : base;
+        });
+      }
+
+      function computeBehaviour(regions) {
+        const list = Array.isArray(regions) ? regions : [];
+        if ((list.length <= 2 && list[0] === 'ZZ') || (list.length <= 1 && list[0] !== 'ZZ')) {
+          return { score: 0, label: 'Clean', cls: 'status-clean' };
+        }
+        if (list.length > 1 && list.length <= 2 && list[0] !== 'ZZ') {
+          return { score: 1, label: 'Suspect (1 hop)', cls: 'status-warn' };
+        }
+        return { score: 2, label: 'Hopper (2+ hops)', cls: 'status-danger' };
+      }
+
+      async function loadData() {
+        $('filterStatus').textContent = 'Loading...';
+        try {
+          const payload = await window.TrackerAPI.get('api/ladder?limit=10000');
+          const rows = Array.isArray(payload.accounts) ? payload.accounts : [];
+
+          const groupTotals = { all: rows.length, remgc: 0, gamescollectors: 0, club7000: 0, remgcn: 0, steamdb1000: 0 };
+
+          state.db = rows.map((item) => {
+            const id = String(item.id);
+            const regions = Array.isArray(item.regions) ? item.regions : [];
+            const groups = Array.isArray(item.groups) ? item.groups : ['club7000'];
+            for (const g of groups) {
+              if (Object.prototype.hasOwnProperty.call(groupTotals, g)) groupTotals[g]++;
+            }
+
+            const score = item.behaviour?.score ?? computeBehaviour(regions).score;
+            const behaviour = score === 0
+              ? { score: 0, label: 'Clean (No hop)', cls: 'status-clean' }
+              : score === 1
+                ? { score: 1, label: 'Suspect (1 hop)', cls: 'status-warn' }
+                : { score: 2, label: 'Hopper (2+ hops)', cls: 'status-danger' };
+
+            const elig = item.market_eligibility;
+            const isRestricted = Boolean(elig && (elig.allowed === false || (elig.reason > 0 && ((elig.reason & 2) !== 0 || (elig.reason & 4) !== 0))));
+            const lockStatus = item.lock_status || {
+              is_locked: Boolean(elig && elig.reason > 0 && ((elig.reason & 2) !== 0 || (elig.reason & 4) !== 0 || (elig.reason & 16) !== 0)),
+              is_limited: Boolean(elig && (elig.reason & 8) !== 0),
+              is_not_trusted: Boolean(elig && (elig.reason & 32) !== 0),
+              label: 'Unlocked',
+              flags: []
+            };
+
+            return {
+              id,
+              regions,
+              currentRegion: item.current_region || (regions.length > 0 ? regions[regions.length - 1] : 'ZZ'),
+              gameCount: Number(item.game_count) || 0,
+              snapshotGameCount: Number(item.snapshot_game_count) || 0,
+              ownedGamesCount: item.owned_games_count !== null && item.owned_games_count !== undefined ? Number(item.owned_games_count) || 0 : null,
+              ownedGamesUpdatedAt: Number(item.owned_games_updated_at) || 0,
+              gamesDelta: Number(item.games_delta_since_snapshot) || 0,
+              lastTimestamp: Number(item.last_timestamp) || 0,
+              groups,
+              behaviour,
+              isRestricted,
+              marketReasons: Array.isArray(elig?.reasons) ? elig.reasons : [],
+              lockStatus,
+              personaName: item.persona_name && item.persona_name !== id ? item.persona_name : '',
+              avatarUrl: item.avatar_url || ''
+            };
+          });
+
+          const sel = $('groupSelect');
+          sel.querySelector('option[value="all"]').textContent = `All Groups (${groupTotals.all.toLocaleString()})`;
+          sel.querySelector('option[value="remgc"]').textContent = `RemGC (${groupTotals.remgc.toLocaleString()})`;
+          sel.querySelector('option[value="gamescollectors"]').textContent = `GamesCollectors (${groupTotals.gamescollectors.toLocaleString()})`;
+          sel.querySelector('option[value="club7000"]').textContent = `Club 7000 (${groupTotals.club7000.toLocaleString()})`;
+          sel.querySelector('option[value="remgcn"]').textContent = `RemGCN (${groupTotals.remgcn.toLocaleString()})`;
+          sel.querySelector('option[value="steamdb1000"]').textContent = `SteamDB 1000 (${groupTotals.steamdb1000.toLocaleString()})`;
+
+          applyFilters();
+        } catch (err) {
+          $('tableBody').innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--status-danger); padding: 28px;">Failed to load accounts: ${escapeHtml(err.message)}</td></tr>`;
+          $('filterStatus').textContent = 'Load error';
+        }
+      }
+
+      function applyFilters() {
+        let list = state.db.slice();
+
+        if (state.group !== 'all') {
+          list = list.filter((acc) => acc.groups.includes(state.group));
+        }
+
+        if (state.view === 'shame') list = list.filter((acc) => acc.behaviour.score === 2);
+        else if (state.view === 'suspects') list = list.filter((acc) => acc.behaviour.score === 1);
+        else if (state.view === 'restricted') list = list.filter((acc) => acc.isRestricted);
+        else if (state.view === 'locked') list = list.filter((acc) => acc.lockStatus?.is_locked);
+
+        if (state.hideSuspects) {
+          list = list.filter((acc) => acc.behaviour.score !== 1);
+        }
+        if (state.hideHoppers) {
+          list = list.filter((acc) => acc.behaviour.score !== 2);
+        }
+
+        if (state.cc && /^[A-Z]{2}$/.test(state.cc)) {
+          list = list.filter((acc) => acc.currentRegion === state.cc || acc.regions.includes(state.cc));
+        }
+
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          list = list.filter((acc) =>
+            acc.id.includes(q) ||
+            acc.personaName.toLowerCase().includes(q) ||
+            acc.currentRegion.toLowerCase().includes(q) ||
+            ((!acc.currentRegion || acc.currentRegion === 'ZZ') && 'unknown'.includes(q))
+          );
+        }
+
+        list.sort((a, b) => {
+          let cmp = 0;
+          if (state.sortKey === 'games') cmp = b.gameCount - a.gameCount;
+          else if (state.sortKey === 'id') cmp = a.id.localeCompare(b.id);
+          else if (state.sortKey === 'region') cmp = a.currentRegion.localeCompare(b.currentRegion);
+          else if (state.sortKey === 'history') cmp = b.regions.length - a.regions.length;
+          else if (state.sortKey === 'status') cmp = b.behaviour.score - a.behaviour.score || (b.lockStatus?.is_locked ? 1 : 0) - (a.lockStatus?.is_locked ? 1 : 0);
+          else if (state.sortKey === 'time') cmp = b.lastTimestamp - a.lastTimestamp;
+          return state.sortDir === 'asc' ? -cmp : cmp;
+        });
+
+        state.filteredAccounts = list;
+        state.page = 1;
+
+        $('statTotal').textContent = list.length.toLocaleString();
+        $('statHoppers').textContent = list.filter((a) => a.behaviour.score === 2).length.toLocaleString();
+        $('statSuspects').textContent = list.filter((a) => a.behaviour.score === 1).length.toLocaleString();
+        $('statClean').textContent = list.filter((a) => a.behaviour.score === 0).length.toLocaleString();
+        $('statLocked').textContent = list.filter((a) => a.lockStatus?.is_locked).length.toLocaleString();
+        $('filterStatus').textContent = `${list.length.toLocaleString()} matching`;
+
+        updateSortHeaders();
+        renderTable();
+        updateUrl();
+      }
+
+      function renderLockSvg() {
+        return '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+      }
+
+      function renderTable() {
+        const tbody = $('tableBody');
+        const start = (state.page - 1) * state.pageSize;
+        const end = start + state.pageSize;
+        const slice = state.filteredAccounts.slice(start, end);
+
+        if (slice.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 32px; color: var(--text-muted);">No accounts match the current filters.</td></tr>';
+          $('paginationInfo').textContent = 'Showing 0 of 0 accounts';
+          $('paginationUl').innerHTML = '';
+          return;
+        }
+
+        tbody.innerHTML = slice.map((acc, idx) => {
+          const rank = start + idx + 1;
+          const safeReg = escapeHtml(formatRegionLabel(acc.currentRegion));
+          const regFlag = acc.currentRegion !== 'ZZ'
+            ? `<img src="./assets/cc_flags/png_16px/${encodeURIComponent(acc.currentRegion.toLowerCase())}.png" alt="${safeReg}" class="inline-flag" onerror="this.style.display='none'">`
+            : '';
+
+          const displayRegions = acc.regions.length > 7 ? ['…', ...acc.regions.slice(-6)] : acc.regions;
+          const trail = displayRegions.map((r) => {
+            if (r === '…') return '<span class="trail-item" style="color: var(--text-muted);">…</span>';
+            const sr = escapeHtml(formatRegionLabel(r));
+            const fl = r !== 'ZZ'
+              ? `<img src="./assets/cc_flags/png_16px/${encodeURIComponent(r.toLowerCase())}.png" alt="" class="inline-flag" style="width:13px;height:10px;margin-right:2px;" onerror="this.style.display='none'">`
+              : '';
+            return `<span class="trail-item tabular">${fl}${sr}</span>`;
+          }).join('<span style="color: var(--text-muted); font-size: 0.72rem;">→</span>');
+
+          const formatReason = (r) => String(r || '')
+            .replace(/SteamGuardOnlyRecentlyEnabled/g, 'Steam Guard Recently Enabled')
+            .replace(/NewPaymentMethodCannotBeVerified/g, 'Payment Method Unverified')
+            .replace(/AccountLockedDown/g, 'Locked From Purchasing')
+            .replace(/([a-z])([A-Z])/g, '$1 $2')
+            .trim();
+          const formattedReasons = (acc.marketReasons || []).map(formatReason).filter((r) => r && r !== 'None');
+
+          let lockHtml = '';
+          if (acc.lockStatus?.is_locked) {
+            const title = escapeHtml((acc.lockStatus.flags || []).join(', ') || acc.lockStatus.label);
+            lockHtml = `<span class="lock-callout" title="${title}">${renderLockSvg()} ${escapeHtml(acc.lockStatus.label)}</span>`;
+          } else if (acc.lockStatus?.is_limited) {
+            const title = escapeHtml(formattedReasons.join(', ') || 'Account Limited');
+            lockHtml = `<span class="status-tag status-warn" style="font-size: 0.74rem;" title="${title}">Account Limited</span>`;
+          } else if (acc.lockStatus?.is_not_trusted) {
+            const title = escapeHtml(formattedReasons.join(', ') || 'Account Not Trusted');
+            lockHtml = `<span class="status-tag" style="font-size: 0.74rem; color: var(--text-primary);" title="${title}">Account Not Trusted</span>`;
+          } else if (acc.isRestricted) {
+            const primary = formattedReasons[0] || formatReason(acc.lockStatus?.label) || 'Market Cooldown';
+            const title = escapeHtml(formattedReasons.join(', ') || primary);
+            lockHtml = `<span class="status-tag status-warn" style="font-size: 0.74rem;" title="${title}">${escapeHtml(primary)}</span>`;
+          }
+
+          const displayName = acc.personaName || acc.id;
+          const subId = acc.personaName ? `<span class="acct-id tabular">${escapeHtml(acc.id)}</span>` : '';
+
+          let gamesSubHtml = '';
+          if (acc.ownedGamesCount !== null) {
+            const syncDate = acc.ownedGamesUpdatedAt ? formatDate(acc.ownedGamesUpdatedAt) : '';
+            if (acc.snapshotGameCount !== acc.gameCount) {
+              const delta = acc.gameCount - acc.snapshotGameCount;
+              const deltaText = delta > 0 ? `+${delta.toLocaleString()}` : delta.toLocaleString();
+              const deltaColor = delta > 0 ? 'var(--status-clean)' : 'var(--status-warn)';
+              gamesSubHtml = `<div class="tabular" style="font-size: 0.72rem; color: var(--text-muted);" title="GetOwnedGames updated ${escapeHtml(syncDate || 'recently')} vs region snapshot">Snap ${acc.snapshotGameCount.toLocaleString()} (<span style="color: ${deltaColor};">${deltaText}</span>)</div>`;
+            } else if (syncDate) {
+              gamesSubHtml = `<div class="tabular" style="font-size: 0.72rem; color: var(--text-muted);">Synced ${escapeHtml(syncDate)}</div>`;
+            }
+          }
+
+          return `
+            <tr>
+              <td class="tabular" style="color: var(--text-muted);">${rank}</td>
+              <td>
+                <a href="./profile.html?id=${encodeURIComponent(acc.id)}" class="acct-cell" style="text-decoration: none;">
+                  ${acc.avatarUrl ? `<img src="${escapeHtml(acc.avatarUrl)}" alt="" class="acct-avatar" loading="lazy">` : ''}
+                  <div style="min-width: 0;">
+                    <span class="acct-name">${escapeHtml(displayName)}</span>
+                    ${subId}
+                  </div>
+                </a>
+              </td>
+              <td>
+                <a href="?cc=${encodeURIComponent(acc.currentRegion)}&amp;view=${encodeURIComponent(state.view)}&amp;group=${encodeURIComponent(state.group)}${!state.hideSuspects && state.view !== 'suspects' ? '&amp;hide_suspects=0' : ''}${!state.hideHoppers && state.view !== 'shame' ? '&amp;hide_hoppers=0' : ''}" class="tabular" style="color: var(--text-primary); font-weight: 600;">
+                  ${regFlag}${safeReg}
+                </a>
+              </td>
+              <td><div class="trail-wrap">${trail}</div></td>
+              <td class="num-col tabular">
+                <div style="font-weight: 600; color: var(--accent);">${acc.gameCount.toLocaleString()}</div>
+                ${gamesSubHtml}
+              </td>
+              <td>
+                <div class="status-line">
+                  <span class="status-tag ${acc.behaviour.cls}">${escapeHtml(acc.behaviour.label)}</span>
+                  ${lockHtml}
+                </div>
+              </td>
+              <td class="groups-inline">${escapeHtml(acc.groups.join(', '))}</td>
+              <td class="num-col tabular" style="color: var(--text-secondary);">${formatDate(acc.lastTimestamp)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const totalPages = Math.ceil(state.filteredAccounts.length / state.pageSize);
+        $('paginationInfo').textContent = `Showing ${start + 1}–${Math.min(end, state.filteredAccounts.length)} of ${state.filteredAccounts.length.toLocaleString()}`;
+
+        const pager = $('paginationUl');
+        if (totalPages <= 1) {
+          pager.innerHTML = '';
+          return;
+        }
+        const btns = [];
+        btns.push(`<button type="button" class="page-btn" data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''}>Prev</button>`);
+        const pStart = Math.max(1, state.page - 2);
+        const pEnd = Math.min(totalPages, state.page + 2);
+        if (pStart > 1) btns.push('<button type="button" class="page-btn" data-page="1">1</button>');
+        if (pStart > 2) btns.push('<span style="color: var(--text-muted); padding: 0 4px;">…</span>');
+        for (let p = pStart; p <= pEnd; p++) {
+          btns.push(`<button type="button" class="page-btn ${p === state.page ? 'active' : ''}" data-page="${p}">${p}</button>`);
+        }
+        if (pEnd < totalPages - 1) btns.push('<span style="color: var(--text-muted); padding: 0 4px;">…</span>');
+        if (pEnd < totalPages) btns.push(`<button type="button" class="page-btn" data-page="${totalPages}">${totalPages}</button>`);
+        btns.push(`<button type="button" class="page-btn" data-page="${state.page + 1}" ${state.page === totalPages ? 'disabled' : ''}>Next</button>`);
+        pager.innerHTML = btns.join('');
+      }
+
+      // Wire events
+      readUrlParams();
+      loadData();
+
+      $('viewPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-view]');
+        if (!btn) return;
+        state.view = btn.dataset.view;
+        if (state.view === 'shame' && state.hideHoppers) {
+          state.hideHoppers = false;
+          syncExcludeToggles();
+        } else if (state.view === 'suspects' && state.hideSuspects) {
+          state.hideSuspects = false;
+          syncExcludeToggles();
+        }
+        syncViewButtons();
+        applyFilters();
+      });
+
+      $('groupSelect').addEventListener('change', (e) => {
+        state.group = e.target.value;
+        applyFilters();
+      });
+
+      let filterTimer = null;
+      $('ccFilter').addEventListener('input', (e) => {
+        clearTimeout(filterTimer);
+        filterTimer = setTimeout(() => {
+          const raw = e.target.value.trim().toUpperCase();
+          state.cc = raw === 'UNKNOWN' ? 'ZZ' : raw;
+          applyFilters();
+        }, 180);
+      });
+
+      $('searchInput').addEventListener('input', (e) => {
+        clearTimeout(filterTimer);
+        filterTimer = setTimeout(() => {
+          state.search = e.target.value.trim();
+          applyFilters();
+        }, 180);
+      });
+
+      $('hideSuspectsToggle').addEventListener('change', (e) => {
+        state.hideSuspects = Boolean(e.target.checked);
+        syncExcludeToggles();
+        applyFilters();
+      });
+
+      $('hideHoppersToggle').addEventListener('change', (e) => {
+        state.hideHoppers = Boolean(e.target.checked);
+        syncExcludeToggles();
+        applyFilters();
+      });
+
+      $('resetFiltersBtn').addEventListener('click', () => {
+        state.view = 'ladder';
+        state.group = 'all';
+        state.cc = '';
+        state.search = '';
+        state.hideSuspects = true;
+        state.hideHoppers = true;
+        state.sortKey = 'games';
+        state.sortDir = 'desc';
+        $('groupSelect').value = 'all';
+        $('ccFilter').value = '';
+        $('searchInput').value = '';
+        syncViewButtons();
+        syncExcludeToggles();
+        applyFilters();
+      });
+
+      document.querySelector('#mainTable thead').addEventListener('click', (e) => {
+        const th = e.target.closest('th[data-sort]');
+        if (!th) return;
+        const key = th.dataset.sort;
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === 'id' || key === 'region' ? 'asc' : 'desc';
+        }
+        applyFilters();
+      });
+
+      $('paginationUl').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-page]');
+        if (!btn || btn.disabled) return;
+        state.page = Number(btn.dataset.page);
+        renderTable();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      $('pageSizeSelect').addEventListener('change', (e) => {
+        state.pageSize = Number(e.target.value) || 100;
+        state.page = 1;
+        renderTable();
+      });
+    })();
+  </script>
+  <script src="./js/quickSearch.js"></script>
+</body>
+</html>

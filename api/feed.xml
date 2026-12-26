@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Account Tracker — Region &amp; Standing Updates</title>
+    <link>https://malikremgcregion.github.io/</link>
+    <description>Latest Steam store-region switches and account standing changes across tracked collector groups.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 26 Dec 2026 09:57:59 GMT</lastBuildDate>
+    <atom:link href="https://malikremgcregion.github.io/api/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Standing change: Shoppa (76561198034125788) (Unlocked → Locked From Purchasing)</title>
+      <link>https://malikremgcregion.github.io/profile.html?id=76561198034125788</link>
+      <guid isPermaLink="false">lock:76561198034125788:Unlocked:Locked From Purchasing:1798277821</guid>
+      <pubDate>Sat, 26 Dec 2026 09:37:01 GMT</pubDate>
+      <category>Lock Update</category>
+      <description>Shoppa (76561198034125788) status changed from Unlocked to Locked From Purchasing (Region: NL, Games: 8,687).</description>
+    </item>
+    <item>
+      <title>Standing change: ... (76561198113812717) (Unlocked → Account Disabled)</title>
+      <link>https://malikremgcregion.github.io/profile.html?id=76561198113812717</link>
+      <guid isPermaLink="false">lock:76561198113812717:Unlocked:Account Disabled:1798277821</guid>
+      <pubDate>Sat, 26 Dec 2026 09:37:01 GMT</pubDate>
+      <category>Lock Update</category>
+      <description>... (76561198113812717) status changed from Unlocked to Account Disabled (Region: ZZ, Games: 1,572).</description>
+    </item>
+    <item>
+      <title>Standing change: 54unit (76561198176877854) (Unlocked → Locked From Purchasing)</title>
+      <link>https://malikremgcregion.github.io/profile.html?id=76561198176877854</link>
+      <guid isPermaLink="false">lock:76561198176877854:Unlocked:Locked From Purchasing:1798277821</guid>
+      <pubDate>Sat, 26 Dec 2026 09:37:01 GMT</pubDate>
+      <category>Lock Update</category>
+      <description>54unit (76561198176877854) status changed from Unlocked to Locked From Purchasing (Region: ZZ, Games: 1,108).</description>
+    </item>
+    <item>
+      <title>Standing change: Macadham / Racine (76561198041536053) (Unlocked → Locked From Purchasing)</title>
+      <link>https://malikremgcregion.github.io/profile.html?id=76561198041536053</link>
+      <guid isPermaLink="false">lock:76561198041536053:Unlocked:Locked From Purchasing:1798277821</guid>
+      <pubDate>Sat, 26 Dec 2026 09:37:01 GMT</pubDate>
+      <category>Lock Update</category>
+      <description>Macadham / Racine (76561198041536053) status changed from Unlocked to Locked From Purchasing (Region: ZZ, Games: 753).</description>
+    </item>
+    <item>
+      <title>Standing change: jiékè (76561198865755809) (Unlocked → Locked From Purchasing)</title>
+      <link>https://malikremgcregion.github.io/profile.html?id=76561198865755809</link>
+      <guid isPermaLink="false">lock:76561198865755809:Unlocked:Locked From Purchasing:1798277821</guid>
+      <pubDate>Sat, 26 Dec 2026 09:37:01 GMT</pubDate>
+      <category>Lock Update</category>
+      <description>jiékè (76561198865755809) status changed from Unlocked to Locked From Purchasing (Region: ZZ, Games: 1).</description>
+    </item>
+    <item>
+      <title>Standing change: See ya soon (76561198158556577) (Unlocked → Locked From Purchasing)</title>
+      <link>https://malikremgcregion.github.io/profile.html?id=76561198158556577</link>
+      <guid isPermaLink="false">lock:76561198158556577:Unlocked:Locked From Purchasing:1798277821</guid>
+      <pubDate>Sat, 26 Dec 2026 09:37:01 GMT</pubDate>
+      <category>Lock Update</category>
+      <description>See ya soon (76561198158556577) status changed from Unlocked to Locked From Purchasing (Region: ZZ, Games: 1).</description>
+    </item>
+  </channel>
+</rss>

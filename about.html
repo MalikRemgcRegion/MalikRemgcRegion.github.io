@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>About &amp; Methodology | Account Tracker</title>
+  <meta name="description" content="Methodology, classification rules, lock flag reference, and GitHub Actions automation behind Account Tracker.">
+  <link rel="canonical" href="https://malikremgcregion.github.io/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Account Tracker">
+  <meta property="og:url" content="https://malikremgcregion.github.io/about.html">
+  <meta property="og:title" content="About &amp; Methodology | Account Tracker">
+  <meta property="og:description" content="Methodology, classification rules, account lock definitions, and automated GitHub Actions pipeline behind Account Tracker.">
+  <meta property="og:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About &amp; Methodology | Account Tracker">
+  <meta name="twitter:description" content="Methodology, classification rules, account lock definitions, and automated GitHub Actions pipeline behind Account Tracker.">
+  <meta name="twitter:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta name="twitter:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About & Methodology | Account Tracker",
+    "url": "https://malikremgcregion.github.io/about.html",
+    "description": "Methodology, classification rules, lock flag reference, and GitHub Actions automation behind Account Tracker.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Account Tracker",
+      "url": "https://malikremgcregion.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #162032;
+      --bg-hover: #1c2940;
+      --border-hairline: #223047;
+      --border-strong: #314361;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --status-clean: #4ade80;
+      --status-warn: #fbbf24;
+      --status-danger: #f87171;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #7dd3fc; text-decoration: underline; }
+    .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand-mark { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; flex-shrink: 0; }
+    .brand-mark:hover { color: var(--text-primary); text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 22px; overflow-x: auto; }
+    .nav-link-item {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-link-item.active, .nav-link-item:hover { color: var(--text-primary); text-decoration: none; border-bottom-color: var(--accent); }
+
+    .btn-primary-nav {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b1120;
+      background: var(--accent);
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-primary-nav:hover { background: #7dd3fc; color: #0b1120; text-decoration: none; }
+
+    .workspace { max-width: 1280px; margin: 0 auto; padding: 28px 24px 52px; display: flex; flex-direction: column; gap: 24px; }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .panel-title { margin: 0; font-size: 1.05rem; font-weight: 600; }
+    .panel-subtitle { margin: 3px 0 0; font-size: 0.84rem; color: var(--text-secondary); }
+    .panel-body { padding: 24px; }
+
+    .hero-title { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.15; }
+    .quote-box {
+      margin: 18px 0 0;
+      padding: 16px 20px;
+      background: var(--bg-canvas);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .example-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .data-table th {
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .data-table td {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    .code-inline {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 960px) {
+      .examples-grid, .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 12px 16px; gap: 14px; }
+      .nav-links { gap: 14px; flex: 1 1 auto; min-width: 0; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .btn-primary-nav { display: none; }
+      .workspace { padding: 16px 14px 36px; }
+    }
+
+    /* Site brand mark (favicon) & 3-column footer */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+      border-radius: 8px;
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+    .brand-mark:hover .brand-logo {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+    .site-footer {
+      margin-top: auto;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.72);
+      border-top: 1px solid var(--border-hairline);
+    }
+    .site-footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .site-footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .site-footer-heading {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .site-footer-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      width: fit-content;
+    }
+    .site-footer-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .site-footer-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 720px) {
+      .site-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 16px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand-mark" aria-label="Account Tracker" title="Account Tracker"><img src="./favicon.svg" alt="Account Tracker" class="brand-logo" width="32" height="32"></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./ladder.html?group=all&amp;view=ladder" class="nav-link-item">Ladder</a>
+        <a href="./profile.html" class="nav-link-item">Account Profile</a>
+        <a href="./article.html" class="nav-link-item">Articles</a>
+        <a href="./about.html" class="nav-link-item active">About</a>
+      </nav>
+      <a href="./ladder.html" class="btn-primary-nav">Browse Ladder</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel">
+      <div class="panel-body">
+        <h1 class="hero-title">Methodology &amp; Data Sources</h1>
+        <p style="margin: 0; color: var(--text-secondary); max-width: 780px;">
+          Account Tracker merges chronological store-region snapshots, owned game counts, market eligibility audits, and account lock statuses across Club 7000, RemGC, GamesCollectors, RemGCN, and SteamDB 1000.
+        </p>
+        <blockquote class="quote-box" cite="https://store.steampowered.com/subscriber_agreement/">
+          <strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">Steam Subscriber Agreement §3A — Payment Authorization</strong>
+          You agree that you will not use IP proxying or other methods to disguise the place of your residence, whether to circumvent geographical restrictions on game content, to order or purchase at pricing not applicable to your geography, or for any other purpose. If you do this, Valve may terminate your access to your Account.
+        </blockquote>
+        <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem;">
+          <a href="https://store.steampowered.com/subscriber_agreement/" target="_blank" rel="noopener noreferrer">Steam Subscriber Agreement</a>
+          <a href="https://partner.steamgames.com/doc/store/pricing#5" target="_blank" rel="noopener noreferrer">Steamworks Regional Pricing Docs</a>
+          <a href="https://partner.steamgames.com/doc/store/pricing/currencies" target="_blank" rel="noopener noreferrer">Supported Currencies</a>
+          <a href="./valve_recommended_pricing.html">Valve Recommended Pricing Matrix</a>
+        </div>
+        <p style="margin: 14px 0 0; color: var(--text-secondary); font-size: 0.86rem; max-width: 780px;">
+          <strong style="color: var(--text-primary);">Why we include the pricing matrix:</strong> We keep Valve's recommended regional pricing dataset because it can be used to estimate how much has been spent in a given store region.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Behaviour Classification Examples</h2>
+        <p class="panel-subtitle">Reference accounts illustrating clean history, a single region change, and repeated region hopping</p>
+      </div>
+      <div class="panel-body">
+        <div class="examples-grid" id="examplesGrid">
+          <div style="color: var(--text-muted); font-size: 0.86rem;">Loading reference examples...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Account Lock &amp; Restriction Detection</h2>
+          <p class="panel-subtitle">Account lock, trade ban, and market standing statuses shown across the app</p>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Flag / Status</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tabular" style="color: var(--status-danger); font-weight: 600;">Account Disabled</td>
+              <td>Account disabled via Steam eligibility or account status check.</td>
+            </tr>
+            <tr>
+              <td class="tabular" style="color: var(--status-danger); font-weight: 600;">Locked From Purchasing</td>
+              <td>Account locked down from purchasing.</td>
+            </tr>
+            <tr>
+              <td class="tabular" style="color: var(--status-danger); font-weight: 600;">Trade Banned</td>
+              <td>Active Steam trade ban restricting market and trading access.</td>
+            </tr>
+            <tr>
+              <td class="tabular" style="color: var(--status-warn); font-weight: 600;">Account Limited</td>
+              <td>Limited Steam user account (spend threshold not met; market access pending requirements).</td>
+            </tr>
+            <tr>
+              <td class="tabular" style="color: var(--status-warn); font-weight: 600;">Recent Password Reset · Steam Guard · Payment · Wallet Gift</td>
+              <td>Temporary Steam market cooldowns (e.g. Recent Password Reset, Steam Guard Recently Enabled, New Payment Method, Accepted Wallet Gift).</td>
+            </tr>
+            <tr>
+              <td class="tabular" style="color: var(--text-primary); font-weight: 600;">Account Not Trusted · No Recent Purchases</td>
+              <td>Flagged as untrusted or missing recent purchases by market eligibility audit (requirements not met, not a lock/ban).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Automated GitHub Actions Pipeline</h2>
+          <p class="panel-subtitle">Runs entirely in the cloud without keeping a local PC online</p>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Workflow</th>
+              <th>Schedule / Trigger</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color: var(--text-primary); font-weight: 600;">Refresh Steam Data</td>
+              <td class="tabular">Daily 03:00 UTC + manual</td>
+              <td>Refreshes profiles, game counts, store regions, and lock statuses in rotating checkpointed batches.</td>
+            </tr>
+            <tr>
+              <td style="color: var(--text-primary); font-weight: 600;">Deploy GitHub Pages</td>
+              <td class="tabular">On push + after refresh</td>
+              <td>Runs <span class="code-inline">npm run build:static</span> to export static HTML, assets, and precomputed JSON API snapshots to GitHub Pages.</td>
+            </tr>
+            <tr>
+              <td style="color: var(--text-primary); font-weight: 600;">CI Verify</td>
+              <td class="tabular">Push &amp; pull requests</td>
+              <td>Checks JS syntax, build, lint, and validates core JSON datasets.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site Footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Discord</h3>
+        <a href="https://discord.gg/GDNXsehQ4" class="site-footer-link" target="_blank" rel="noopener noreferrer">Join Discord -&gt;</a>
+        <p class="site-footer-desc">Community discussion, region alerts, and dataset updates.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Userscript</h3>
+        <a href="./rrgc.user.js" class="site-footer-link">Install rrgc.user.js -&gt;</a>
+        <p class="site-footer-desc">Store-region overlay for Steam-Tracker and SteamDB rankings.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">GitHub Repo</h3>
+        <a href="https://github.com/MalikRemgcRegion/MalikRemgcRegion.github.io" class="site-footer-link" target="_blank" rel="noopener noreferrer">MalikRemgcRegion.github.io -&gt;</a>
+        <p class="site-footer-desc">Public static build and compiled JSON snapshot repository.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/dataClient.js"></script>
+  <script>
+    (function () {
+      const EXAMPLE_IDS = [
+        '76561198034957967',
+        '76561198192399786',
+        '76561198355625888'
+      ];
+
+      const grid = document.getElementById('examplesGrid');
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatDate(ts) {
+        const n = Number(ts);
+        if (!n) return '-';
+        const d = new Date(n * 1000);
+        return Number.isNaN(d.getTime()) ? '-' : d.toISOString().split('T')[0];
+      }
+
+      async function loadExamples() {
+        try {
+          const accounts = await Promise.all(
+            EXAMPLE_IDS.map((id) => window.TrackerAPI.get(`api/accounts/${id}`).catch(() => null))
+          );
+          const valid = accounts.filter(Boolean);
+          if (valid.length === 0) {
+            grid.innerHTML = '<div style="color: var(--text-muted);">No example accounts found in dataset.</div>';
+            return;
+          }
+
+          grid.innerHTML = valid.map((acc) => {
+            const score = acc.behaviour?.score ?? 0;
+            const accent = score === 0 ? 'var(--status-clean)' : score === 1 ? 'var(--status-warn)' : 'var(--status-danger)';
+            const label = score === 0 ? 'Clean (No Region Change)' : score === 1 ? 'Warning (1 Region Change)' : 'Confirmed Region Hopper';
+            const lockLine = acc.lock_status?.is_locked
+              ? `<div style="color: var(--status-danger); font-size: 0.8rem; font-weight: 600;">Lock status: ${escapeHtml(acc.lock_status.label)} (${escapeHtml((acc.lock_status.flags || []).join(', '))})</div>`
+              : '';
+            const regions = Array.isArray(acc.regions)
+              ? acc.regions.map((r) => (!r || r === 'ZZ' ? 'Unknown' : r)).join(' → ')
+              : 'Unknown';
+            const summary = score === 0
+              ? 'Remained in a single tracked store region since tracking began.'
+              : `Recorded ${acc.regions.length} chronological region entries across tracked snapshots.`;
+
+            return `
+              <article class="example-card" style="border-top-color: ${accent};">
+                <div style="font-size: 0.78rem; font-weight: 600; color: ${accent};">${escapeHtml(label)}</div>
+                <a href="./profile.html?id=${encodeURIComponent(acc.id)}" style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">
+                  ${escapeHtml(acc.persona_name && acc.persona_name !== acc.id ? acc.persona_name : acc.id)}
+                </a>
+                <div class="tabular" style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(acc.id)} · Last seen ${formatDate(acc.last_timestamp)}</div>
+                <div class="tabular" style="font-size: 0.82rem; color: var(--text-primary);">${escapeHtml(regions)}</div>
+                ${lockLine}
+                <p style="margin: 4px 0 0; font-size: 0.84rem; color: var(--text-secondary);">${summary}</p>
+              </article>
+            `;
+          }).join('');
+        } catch (err) {
+          grid.innerHTML = `<div style="color: var(--status-danger);">Failed to load examples: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      loadExamples();
+    })();
+  </script>
+  <script src="./js/quickSearch.js"></script>
+</body>
+</html>

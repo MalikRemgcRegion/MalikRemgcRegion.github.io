@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Valve Recommended Pricing Matrix | Account Tracker</title>
+  <meta name="description" content="Valve Steamworks supported currencies and recommended regional pricing tiers formatted from repository datasets.">
+  <link rel="canonical" href="https://malikremgcregion.github.io/valve_recommended_pricing.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Account Tracker">
+  <meta property="og:url" content="https://malikremgcregion.github.io/valve_recommended_pricing.html">
+  <meta property="og:title" content="Valve Recommended Pricing Matrix | Account Tracker">
+  <meta property="og:description" content="Explore Valve Steamworks supported currencies and recommended regional pricing tiers formatted directly from repository pricing datasets.">
+  <meta property="og:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Valve Recommended Pricing Matrix | Account Tracker">
+  <meta name="twitter:description" content="Explore Valve Steamworks supported currencies and recommended regional pricing tiers formatted directly from repository pricing datasets.">
+  <meta name="twitter:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta name="twitter:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Valve Recommended Pricing Matrix | Account Tracker",
+    "url": "https://malikremgcregion.github.io/valve_recommended_pricing.html",
+    "description": "Valve Steamworks supported currencies and recommended regional pricing tiers formatted from repository datasets.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Account Tracker",
+      "url": "https://malikremgcregion.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #162032;
+      --bg-hover: #1c2940;
+      --border-hairline: #223047;
+      --border-strong: #314361;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #7dd3fc; text-decoration: underline; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand-mark { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; flex-shrink: 0; }
+    .brand-mark:hover { color: var(--text-primary); text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 22px; overflow-x: auto; }
+    .nav-link-item {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-link-item.active, .nav-link-item:hover { color: var(--text-primary); text-decoration: none; border-bottom-color: var(--accent); }
+
+    .btn-primary-nav {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b1120;
+      background: var(--accent);
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-primary-nav:hover { background: #7dd3fc; color: #0b1120; text-decoration: none; }
+
+    .workspace { max-width: 1420px; margin: 0 auto; padding: 24px 24px 48px; display: flex; flex-direction: column; gap: 24px; }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title { margin: 0; font-size: 1.08rem; font-weight: 600; color: var(--text-primary); }
+    .panel-subtitle { margin: 2px 0 0; font-size: 0.84rem; color: var(--text-secondary); }
+
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .input-ctrl, .select-ctrl {
+      height: 36px;
+      padding: 0 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+    .input-ctrl:focus, .select-ctrl:focus { border-color: var(--accent); background: var(--bg-elevated); outline: none; }
+
+    .seg-bar {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      padding: 5px 11px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn.active { background: var(--bg-elevated); color: var(--accent); font-weight: 600; }
+
+    .subtoolbar {
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.015);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .quick-tier-btn {
+      padding: 5px 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+    }
+    .quick-tier-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+    .quick-tier-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* 4-Column Hairline Explorer Grid (no nested card shadows or wide horizontal scroll) */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--border-hairline);
+      gap: 1px;
+    }
+
+    .matrix-cell {
+      background: var(--bg-surface);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      transition: background var(--transition-fast);
+    }
+    .matrix-cell:hover { background: var(--bg-hover); }
+    .matrix-cell.is-anchor { background: rgba(56, 189, 248, 0.05); }
+    .matrix-cell.is-anchor:hover { background: rgba(56, 189, 248, 0.1); }
+    .matrix-cell-spacer {
+      background: var(--bg-surface);
+      pointer-events: none;
+    }
+
+    .cell-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .cell-code-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .cell-code {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .cell-meta-id {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .cell-name {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cell-right {
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+    .cell-price {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .matrix-cell.is-anchor .cell-price { color: var(--accent); }
+    .cell-subprice {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .inline-flag {
+      width: 16px;
+      height: 12px;
+      object-fit: cover;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .zone-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .panel-foot-note {
+      padding: 10px 24px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* Compact Comparison Grid & Metadata Table */
+    .table-scroll { width: 100%; overflow-x: auto; max-height: 580px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    .data-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      text-align: right;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      white-space: nowrap;
+    }
+    .data-table th:first-child, .data-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      text-align: left;
+      background: var(--bg-elevated);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .data-table th:first-child { z-index: 4; }
+    .data-table td {
+      text-align: right;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .data-table tbody tr:hover td { background: var(--bg-hover); }
+    .data-table tbody tr:hover td:first-child { background: var(--bg-hover); }
+    .data-table tr.clickable-row { cursor: pointer; }
+    .th-btn {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      padding: 0;
+      cursor: pointer;
+    }
+    .th-btn:hover { color: var(--accent); }
+
+    @media (max-width: 1180px) {
+      .matrix-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 840px) {
+      .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 12px 16px; gap: 14px; }
+      .nav-links { gap: 14px; flex: 1 1 auto; min-width: 0; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .btn-primary-nav { display: none; }
+      .workspace { padding: 16px 14px 36px; }
+      .panel-header, .subtoolbar, .panel-foot-note { padding-left: 16px; padding-right: 16px; }
+      .matrix-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Site brand mark (favicon) & 3-column footer */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+      border-radius: 8px;
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+    .brand-mark:hover .brand-logo {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+    .site-footer {
+      margin-top: auto;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.72);
+      border-top: 1px solid var(--border-hairline);
+    }
+    .site-footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .site-footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .site-footer-heading {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .site-footer-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      width: fit-content;
+    }
+    .site-footer-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .site-footer-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 720px) {
+      .site-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 16px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand-mark" aria-label="Account Tracker" title="Account Tracker"><img src="./favicon.svg" alt="Account Tracker" class="brand-logo" width="32" height="32"></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./ladder.html?group=all&amp;view=ladder" class="nav-link-item">Ladder</a>
+        <a href="./profile.html" class="nav-link-item">Account Profile</a>
+        <a href="./article.html" class="nav-link-item">Articles</a>
+        <a href="./about.html" class="nav-link-item">About</a>
+      </nav>
+      <a href="./ladder.html" class="btn-primary-nav">Browse Ladder</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Valve Recommended Regional Pricing Matrix</h1>
+          <p class="panel-subtitle" id="pricingSubtitle">Loading pricing tiers from repository datasets...</p>
+        </div>
+        <div class="controls">
+          <input type="text" id="currencySearch" class="input-ctrl" placeholder="Filter currency or region (USD, JPY, LATAM)..." style="width: 265px;" aria-label="Filter currencies or regions">
+          <div class="seg-bar" id="viewModeToggle" role="tablist" aria-label="Pricing explorer layout">
+            <button type="button" class="seg-btn active" data-view="by_tier" role="tab" aria-selected="true">By USD Tier</button>
+            <button type="button" class="seg-btn" data-view="by_currency" role="tab" aria-selected="false">By Currency</button>
+            <button type="button" class="seg-btn" data-view="matrix" role="tab" aria-selected="false">Comparison Grid</button>
+          </div>
+          <div class="seg-bar" id="formatToggle" role="group" aria-label="Price format">
+            <button type="button" class="seg-btn active" data-mode="formatted">Formatted</button>
+            <button type="button" class="seg-btn" data-mode="raw">Raw Units</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="subtoolbar" id="explorerToolbar"></div>
+
+      <div id="explorerBody">
+        <div class="empty-state">Loading pricing matrix...</div>
+      </div>
+
+      <div class="panel-foot-note" id="explorerFootNote">
+        <span id="explorerFootLeft">Select any currency card to inspect its complete 41-tier price ladder.</span>
+        <span class="tabular" id="explorerFootRight">-</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Supported Steam Currency Metadata</h2>
+          <p class="panel-subtitle">Formatting rules used to convert Valve minor-unit values into display prices</p>
+        </div>
+      </div>
+      <div class="table-scroll" style="max-height: 420px;">
+        <table class="data-table" id="currencyTable">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th style="text-align: left;">eCurrencyCode</th>
+              <th style="text-align: left;">Symbol</th>
+              <th style="text-align: left;">Prefix</th>
+              <th style="text-align: left;">Whole Units</th>
+              <th style="text-align: left;">Decimal</th>
+              <th style="text-align: left;">Thousands</th>
+            </tr>
+          </thead>
+          <tbody id="currencyBody">
+            <tr><td colspan="7" style="text-align: center; padding: 24px; color: var(--text-muted);">Loading currencies...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site Footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Discord</h3>
+        <a href="https://discord.gg/GDNXsehQ4" class="site-footer-link" target="_blank" rel="noopener noreferrer">Join Discord -&gt;</a>
+        <p class="site-footer-desc">Community discussion, region alerts, and dataset updates.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Userscript</h3>
+        <a href="./rrgc.user.js" class="site-footer-link">Install rrgc.user.js -&gt;</a>
+        <p class="site-footer-desc">Store-region overlay for Steam-Tracker and SteamDB rankings.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">GitHub Repo</h3>
+        <a href="https://github.com/MalikRemgcRegion/MalikRemgcRegion.github.io" class="site-footer-link" target="_blank" rel="noopener noreferrer">MalikRemgcRegion.github.io -&gt;</a>
+        <p class="site-footer-desc">Public static build and compiled JSON snapshot repository.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/dataClient.js"></script>
+  <script>
+    (function () {
+      const CURRENCY_INFO = {
+        'input-base_1':  { code: 'USD', name: 'US Dollar', flag: 'us', region: 'americas' },
+        'input-base_2':  { code: 'GBP', name: 'British Pound', flag: 'gb', region: 'europe' },
+        'input-base_3':  { code: 'EUR', name: 'Eurozone', badge: 'EU', region: 'europe' },
+        'input-base_4':  { code: 'CHF', name: 'Swiss Franc', flag: 'ch', region: 'europe' },
+        'input-base_5':  { code: 'RUB', name: 'Russian Ruble', flag: 'ru', region: 'mea_cis' },
+        'input-base_6':  { code: 'PLN', name: 'Polish Zloty', flag: 'pl', region: 'europe' },
+        'input-base_7':  { code: 'BRL', name: 'Brazilian Real', flag: 'br', region: 'americas' },
+        'input-base_8':  { code: 'JPY', name: 'Japanese Yen', flag: 'jp', region: 'apac' },
+        'input-base_9':  { code: 'NOK', name: 'Norwegian Krone', flag: 'no', region: 'europe' },
+        'input-base_10': { code: 'IDR', name: 'Indonesian Rupiah', flag: 'id', region: 'apac' },
+        'input-base_11': { code: 'MYR', name: 'Malaysian Ringgit', flag: 'my', region: 'apac' },
+        'input-base_12': { code: 'PHP', name: 'Philippine Peso', flag: 'ph', region: 'apac' },
+        'input-base_13': { code: 'SGD', name: 'Singapore Dollar', flag: 'sg', region: 'apac' },
+        'input-base_14': { code: 'THB', name: 'Thai Baht', flag: 'th', region: 'apac' },
+        'input-base_15': { code: 'VND', name: 'Vietnamese Dong', flag: 'vn', region: 'apac' },
+        'input-base_16': { code: 'KRW', name: 'South Korean Won', flag: 'kr', region: 'apac' },
+        'input-base_18': { code: 'UAH', name: 'Ukrainian Hryvnia', flag: 'ua', region: 'europe' },
+        'input-base_19': { code: 'MXN', name: 'Mexican Peso', flag: 'mx', region: 'americas' },
+        'input-base_20': { code: 'CAD', name: 'Canadian Dollar', flag: 'ca', region: 'americas' },
+        'input-base_21': { code: 'AUD', name: 'Australian Dollar', flag: 'au', region: 'apac' },
+        'input-base_22': { code: 'NZD', name: 'New Zealand Dollar', flag: 'nz', region: 'apac' },
+        'input-base_23': { code: 'CNY', name: 'Chinese Yuan', flag: 'cn', region: 'apac' },
+        'input-base_24': { code: 'INR', name: 'Indian Rupee', flag: 'in', region: 'apac' },
+        'input-base_25': { code: 'CLP', name: 'Chilean Peso', flag: 'cl', region: 'americas' },
+        'input-base_26': { code: 'PEN', name: 'Peruvian Sol', flag: 'pe', region: 'americas' },
+        'input-base_27': { code: 'COP', name: 'Colombian Peso', flag: 'co', region: 'americas' },
+        'input-base_28': { code: 'ZAR', name: 'South African Rand', flag: 'za', region: 'mea_cis' },
+        'input-base_29': { code: 'HKD', name: 'Hong Kong Dollar', flag: 'hk', region: 'apac' },
+        'input-base_30': { code: 'TWD', name: 'New Taiwan Dollar', flag: 'tw', region: 'apac' },
+        'input-base_31': { code: 'SAR', name: 'Saudi Riyal', flag: 'sa', region: 'mea_cis' },
+        'input-base_32': { code: 'AED', name: 'UAE Dirham', flag: 'ae', region: 'mea_cis' },
+        'input-base_35': { code: 'ILS', name: 'Israeli New Shekel', flag: 'il', region: 'mea_cis' },
+        'input-base_37': { code: 'KZT', name: 'Kazakhstani Tenge', flag: 'kz', region: 'mea_cis' },
+        'input-base_38': { code: 'KWD', name: 'Kuwaiti Dinar', flag: 'kw', region: 'mea_cis' },
+        'input-base_39': { code: 'QAR', name: 'Qatari Riyal', flag: 'qa', region: 'mea_cis' },
+        'input-base_40': { code: 'CRC', name: 'Costa Rican Colon', flag: 'cr', region: 'americas' },
+        'input-base_41': { code: 'UYU', name: 'Uruguayan Peso', flag: 'uy', region: 'americas' },
+        'input-CIS_1':   { code: 'CIS-USD', name: 'CIS Region (USD)', badge: 'CS', region: 'mea_cis' },
+        'input-SASIA_1': { code: 'SASIA-USD', name: 'South Asia (USD)', badge: 'SA', region: 'apac' },
+        'input-LATAM_1': { code: 'LATAM-USD', name: 'Latin America (USD)', badge: 'LA', region: 'americas' },
+        'input-MENA_1':  { code: 'MENA-USD', name: 'Middle East & North Africa (USD)', badge: 'MN', region: 'mea_cis' }
+      };
+
+      const QUICK_TIERS = ['usd1', 'usd5', 'usd10', 'usd15', 'usd20', 'usd30', 'usd40', 'usd50', 'usd60', 'usd70', 'usd100', 'usd120', 'usd150', 'usd200'];
+      const REGION_GROUPS = [
+        { key: 'all', label: 'All Regions' },
+        { key: 'americas', label: 'Americas' },
+        { key: 'europe', label: 'Europe' },
+        { key: 'apac', label: 'Asia-Pacific' },
+        { key: 'mea_cis', label: 'MEA & CIS' }
+      ];
+
+      const state = {
+        currencies: {},
+        byCodeId: {},
+        pricing: {},
+        tierKeys: [],
+        colKeys: [],
+        view: 'by_tier',
+        mode: 'formatted',
+        selectedTier: 'usd20',
+        selectedCol: 'input-base_1',
+        regionGroup: 'all',
+        matrixDensity: 'key',
+        filter: ''
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function getColInfo(key) {
+        if (CURRENCY_INFO[key]) return CURRENCY_INFO[key];
+        const idMatch = key.match(/^input-base_(\d+)$/);
+        const meta = idMatch ? state.byCodeId[Number(idMatch[1])] : null;
+        return {
+          code: meta ? meta.strCode : key.replace(/^input-/, ''),
+          name: meta ? meta.strCode : key.replace(/^input-/, ''),
+          badge: '--',
+          region: 'all'
+        };
+      }
+
+      function getCurrencyMeta(key) {
+        const idMatch = key.match(/^input-base_(\d+)$/);
+        if (idMatch && state.byCodeId[Number(idMatch[1])]) {
+          return state.byCodeId[Number(idMatch[1])];
+        }
+        if (/^input-(CIS|SASIA|LATAM|MENA)_1$/.test(key)) {
+          return state.byCodeId[1] || null; // USD-denominated regional zones
+        }
+        return null;
+      }
+
+      function formatFormattedPrice(rawVal, key) {
+        if (typeof rawVal !== 'number') return String(rawVal ?? '-');
+        const meta = getCurrencyMeta(key);
+        if (!meta) return (rawVal / 100).toFixed(2);
+        const amount = rawVal / 100;
+        const decimals = meta.bWholeUnitsOnly ? 0 : 2;
+        const parts = amount.toFixed(decimals).split('.');
+        const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, meta.strThousandsSeparator || ',');
+        const numStr = decimals > 0 ? `${intPart}${meta.strDecimalSymbol || '.'}${parts[1]}` : intPart;
+        const sep = meta.strSymbolAndNumberSeparator || '';
+        return meta.bSymbolIsPrefix ? `${meta.strSymbol}${sep}${numStr}` : `${numStr}${sep}${meta.strSymbol}`;
+      }
+
+      function formatDisplayValue(rawVal, key) {
+        if (state.mode === 'raw') {
+          return typeof rawVal === 'number' ? rawVal.toLocaleString('en-US') : String(rawVal ?? '-');
+        }
+        return formatFormattedPrice(rawVal, key);
+      }
+
+      function formatSecondaryValue(rawVal, key) {
+        if (typeof rawVal !== 'number') return '';
+        if (state.mode === 'raw') {
+          return formatFormattedPrice(rawVal, key);
+        }
+        return `${rawVal.toLocaleString('en-US')} units`;
+      }
+
+      function formatTierPriceLabel(tierKey) {
+        const row = state.pricing[tierKey];
+        if (row && typeof row['input-base_1'] === 'number') {
+          return formatFormattedPrice(row['input-base_1'], 'input-base_1');
+        }
+        return tierKey.replace(/^usd/i, '$');
+      }
+
+      function badgeHtml(info) {
+        if (info.flag) {
+          return `<img src="./assets/cc_flags/png_16px/${encodeURIComponent(info.flag)}.png" alt="" class="inline-flag" onerror="this.style.display='none'">`;
+        }
+        return `<span class="zone-mark">${escapeHtml(info.badge || info.code.slice(0, 2))}</span>`;
+      }
+
+      function filteredColKeys() {
+        const q = state.filter.trim().toLowerCase();
+        return state.colKeys.filter((k) => {
+          const info = getColInfo(k);
+          if (state.regionGroup !== 'all' && info.region !== state.regionGroup) return false;
+          if (!q) return true;
+          return (
+            info.code.toLowerCase().includes(q) ||
+            info.name.toLowerCase().includes(q) ||
+            k.toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function getGridColsCount() {
+        const w = window.innerWidth;
+        if (w <= 680) return 1;
+        if (w <= 840) return 2;
+        if (w <= 1180) return 3;
+        return 4;
+      }
+
+      function renderByTier() {
+        const tier = state.pricing[state.selectedTier] ? state.selectedTier : state.tierKeys[0];
+        if (!tier) return;
+        const vals = state.pricing[tier] || {};
+        const cols = filteredColKeys();
+
+        const tierBtnsHtml = state.tierKeys
+          .map((t) => `<button type="button" class="quick-tier-btn ${t === tier ? 'active' : ''}" data-tier="${escapeHtml(t)}">${escapeHtml(formatTierPriceLabel(t))}</button>`)
+          .join('');
+
+        const regionBtns = REGION_GROUPS
+          .map((rg) => `<button type="button" class="seg-btn ${state.regionGroup === rg.key ? 'active' : ''}" data-rgroup="${escapeHtml(rg.key)}">${escapeHtml(rg.label)}</button>`)
+          .join('');
+
+        $('explorerToolbar').innerHTML = `
+          <div class="toolbar-group" style="flex: 1 1 680px;">
+            <span class="toolbar-label">USD Tier</span>
+            ${tierBtnsHtml}
+          </div>
+          <div class="seg-bar" id="regionGroupBar" role="group" aria-label="Filter by region">${regionBtns}</div>
+        `;
+
+        if (!cols.length) {
+          $('explorerBody').innerHTML = '<div class="empty-state">No currencies match the active filter.</div>';
+          $('explorerFootRight').textContent = '0 currencies shown';
+          return;
+        }
+
+        const gridCols = getGridColsCount();
+        const remainder = cols.length % gridCols;
+        const spacers = remainder === 0 ? 0 : gridCols - remainder;
+
+        const cellsHtml = cols.map((k) => {
+          const info = getColInfo(k);
+          const idMatch = k.match(/^input-base_(\d+)$/);
+          const codeTag = idMatch ? `#${idMatch[1]}` : 'USD zone';
+          const rawVal = vals[k];
+          const primary = formatDisplayValue(rawVal, k);
+          const secondary = formatSecondaryValue(rawVal, k);
+          const anchorCls = k === 'input-base_1' ? ' is-anchor' : '';
+          return `
+            <button type="button" class="matrix-cell${anchorCls}" data-col="${escapeHtml(k)}" title="Inspect all 41 tiers for ${escapeHtml(info.code)}">
+              <div class="cell-left">
+                <div class="cell-code-row">
+                  ${badgeHtml(info)}
+                  <span class="cell-code">${escapeHtml(info.code)}</span>
+                  <span class="cell-meta-id">${escapeHtml(codeTag)}</span>
+                </div>
+                <span class="cell-name">${escapeHtml(info.name)}</span>
+              </div>
+              <div class="cell-right">
+                <span class="cell-price">${escapeHtml(primary)}</span>
+                <span class="cell-subprice">${escapeHtml(secondary)}</span>
+              </div>
+            </button>
+          `;
+        }).join('') + '<div class="matrix-cell-spacer" aria-hidden="true"></div>'.repeat(spacers);
+
+        $('explorerBody').innerHTML = `<div class="matrix-grid">${cellsHtml}</div>`;
+        $('explorerFootLeft').textContent = `Showing ${formatTierPriceLabel(tier)} base tier recommendations · Click any currency to inspect its full 41-tier ladder.`;
+        $('explorerFootRight').textContent = `${cols.length} of ${state.colKeys.length} currencies`;
+      }
+
+      function renderByCurrency() {
+        const col = state.colKeys.includes(state.selectedCol) ? state.selectedCol : state.colKeys[0];
+        if (!col) return;
+        const info = getColInfo(col);
+        const meta = getCurrencyMeta(col);
+
+        const currencyBtnsHtml = state.colKeys
+          .map((c) => {
+            const ci = getColInfo(c);
+            const shortLbl = ci.code.replace('-USD', '');
+            return `<button type="button" class="quick-tier-btn ${c === col ? 'active' : ''}" data-pick-col="${escapeHtml(c)}" title="${escapeHtml(ci.name)}">${escapeHtml(shortLbl)}</button>`;
+          })
+          .join('');
+
+        const ruleText = meta
+          ? `${meta.bWholeUnitsOnly ? 'Whole units only' : '2 decimals'} · Symbol ${meta.strSymbol} (${meta.bSymbolIsPrefix ? 'prefix' : 'suffix'})`
+          : 'Regional USD pricing';
+
+        $('explorerToolbar').innerHTML = `
+          <div class="toolbar-group" style="flex: 1 1 680px;">
+            <span class="toolbar-label">Currency</span>
+            ${currencyBtnsHtml}
+          </div>
+          <span class="tabular" style="font-size: 0.78rem; color: var(--text-secondary);">${escapeHtml(info.name)} · ${escapeHtml(ruleText)}</span>
+        `;
+
+        const q = state.filter.trim().toLowerCase();
+        const tiers = q
+          ? state.tierKeys.filter((t) => formatTierPriceLabel(t).toLowerCase().includes(q) || t.toLowerCase().includes(q))
+          : state.tierKeys;
+
+        if (!tiers.length) {
+          $('explorerBody').innerHTML = '<div class="empty-state">No USD tiers match the active filter.</div>';
+          $('explorerFootRight').textContent = '0 tiers shown';
+          return;
+        }
+
+        const gridCols = getGridColsCount();
+        const remainder = tiers.length % gridCols;
+        const spacers = remainder === 0 ? 0 : gridCols - remainder;
+
+        const cellsHtml = tiers.map((t) => {
+          const usdPrice = formatTierPriceLabel(t);
+          const rawVal = (state.pricing[t] || {})[col];
+          const primary = formatDisplayValue(rawVal, col);
+          const secondary = formatSecondaryValue(rawVal, col);
+          const anchorCls = t === state.selectedTier ? ' is-anchor' : '';
+          return `
+            <button type="button" class="matrix-cell${anchorCls}" data-jump-tier="${escapeHtml(t)}" title="Compare all 41 currencies at ${escapeHtml(usdPrice)}">
+              <div class="cell-left">
+                <div class="cell-code-row">
+                  <span class="cell-code">${escapeHtml(usdPrice)}</span>
+                  <span class="cell-meta-id">${escapeHtml(t.toUpperCase())}</span>
+                </div>
+                <span class="cell-name">${escapeHtml(info.code)} recommended</span>
+              </div>
+              <div class="cell-right">
+                <span class="cell-price">${escapeHtml(primary)}</span>
+                <span class="cell-subprice">${escapeHtml(secondary)}</span>
+              </div>
+            </button>
+          `;
+        }).join('') + '<div class="matrix-cell-spacer" aria-hidden="true"></div>'.repeat(spacers);
+
+        $('explorerBody').innerHTML = `<div class="matrix-grid">${cellsHtml}</div>`;
+        $('explorerFootLeft').textContent = `Showing all ${tiers.length} USD tiers for ${info.code} (${info.name}) · Click any tier to compare all currencies at that price point.`;
+        $('explorerFootRight').textContent = `${tiers.length} of ${state.tierKeys.length} tiers`;
+      }
+
+      function renderComparisonGrid() {
+        const cols = filteredColKeys();
+        const tiers = state.matrixDensity === 'all'
+          ? state.tierKeys
+          : QUICK_TIERS.filter((t) => state.pricing[t]);
+
+        const regionBtns = REGION_GROUPS
+          .map((rg) => `<button type="button" class="seg-btn ${state.regionGroup === rg.key ? 'active' : ''}" data-rgroup="${escapeHtml(rg.key)}">${escapeHtml(rg.label)}</button>`)
+          .join('');
+
+        $('explorerToolbar').innerHTML = `
+          <div class="seg-bar" id="regionGroupBar" role="group" aria-label="Filter by region">${regionBtns}</div>
+          <div class="toolbar-group">
+            <span class="toolbar-label">Tier Columns</span>
+            <div class="seg-bar" id="densityToggle">
+              <button type="button" class="seg-btn ${state.matrixDensity === 'key' ? 'active' : ''}" data-density="key">Key Tiers (${QUICK_TIERS.length})</button>
+              <button type="button" class="seg-btn ${state.matrixDensity === 'all' ? 'active' : ''}" data-density="all">All Tiers (${state.tierKeys.length})</button>
+            </div>
+          </div>
+        `;
+
+        if (!cols.length) {
+          $('explorerBody').innerHTML = '<div class="empty-state">No currencies match the active filter.</div>';
+          $('explorerFootRight').textContent = '0 currencies shown';
+          return;
+        }
+
+        const theadHtml = `<tr><th>Currency / Region</th>${tiers.map((t) => `<th><button type="button" class="th-btn tabular" data-jump-tier="${escapeHtml(t)}" title="Open ${escapeHtml(formatTierPriceLabel(t))} tier view">${escapeHtml(formatTierPriceLabel(t))}</button></th>`).join('')}</tr>`;
+        const tbodyHtml = cols.map((c) => {
+          const info = getColInfo(c);
+          return `<tr class="clickable-row" data-col="${escapeHtml(c)}">
+            <td>
+              <div style="display:flex;align-items:center;gap:8px;">
+                ${badgeHtml(info)}
+                <span class="tabular">${escapeHtml(info.code)}</span>
+                <span style="font-weight:400;font-size:0.75rem;color:var(--text-muted);">${escapeHtml(info.name)}</span>
+              </div>
+            </td>
+            ${tiers.map((t) => {
+              const rawVal = (state.pricing[t] || {})[c];
+              return `<td class="tabular">${escapeHtml(formatDisplayValue(rawVal, c))}</td>`;
+            }).join('')}
+          </tr>`;
+        }).join('');
+
+        $('explorerBody').innerHTML = `
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>${theadHtml}</thead>
+              <tbody>${tbodyHtml}</tbody>
+            </table>
+          </div>
+        `;
+        $('explorerFootLeft').textContent = 'Click any currency row to inspect all 41 tiers, or click a USD tier header to view it in By USD Tier mode.';
+        $('explorerFootRight').textContent = `${cols.length} currencies × ${tiers.length} tiers`;
+      }
+
+      function renderExplorer() {
+        if (!state.tierKeys.length || !state.colKeys.length) return;
+        if (state.view === 'by_currency') renderByCurrency();
+        else if (state.view === 'matrix') renderComparisonGrid();
+        else renderByTier();
+      }
+
+      function renderCurrencyTable() {
+        const q = state.filter.trim().toLowerCase();
+        const entries = Object.values(state.currencies).filter((c) => {
+          if (!q) return true;
+          const info = CURRENCY_INFO[`input-base_${c.eCurrencyCode}`];
+          return (
+            String(c.strCode).toLowerCase().includes(q) ||
+            String(c.strSymbol).toLowerCase().includes(q) ||
+            (info && info.name.toLowerCase().includes(q))
+          );
+        });
+        $('currencyBody').innerHTML = entries.length
+          ? entries.map((c) => `
+              <tr>
+                <td class="tabular">${escapeHtml(c.strCode)}</td>
+                <td class="tabular" style="text-align: left;">${escapeHtml(c.eCurrencyCode)}</td>
+                <td style="text-align: left;">${escapeHtml(c.strSymbol)}</td>
+                <td style="text-align: left;">${c.bSymbolIsPrefix ? 'Yes' : 'No'}</td>
+                <td style="text-align: left;">${c.bWholeUnitsOnly ? 'Yes' : 'No'}</td>
+                <td class="tabular" style="text-align: left;">${escapeHtml(c.strDecimalSymbol || '-')}</td>
+                <td class="tabular" style="text-align: left;">${escapeHtml(c.strThousandsSeparator || '-')}</td>
+              </tr>
+            `).join('')
+          : '<tr><td colspan="7" style="text-align: center; padding: 24px; color: var(--text-muted);">No currencies match the active filter.</td></tr>';
+      }
+
+      async function init() {
+        try {
+          const [currencies, pricing] = await Promise.all([
+            window.TrackerAPI.loadJson('db/ecurrencycodes.json'),
+            window.TrackerAPI.loadJson('db/pricing.json')
+          ]);
+          state.currencies = currencies || {};
+          state.pricing = pricing || {};
+          for (const meta of Object.values(state.currencies)) {
+            if (meta && typeof meta.eCurrencyCode === 'number') {
+              state.byCodeId[meta.eCurrencyCode] = meta;
+            }
+          }
+          state.tierKeys = Object.keys(state.pricing).filter((k) => k !== 'timestamp');
+          state.colKeys = state.tierKeys.length ? Object.keys(state.pricing[state.tierKeys[0]] || {}) : [];
+          if (!state.pricing[state.selectedTier] && state.tierKeys.length) {
+            state.selectedTier = state.tierKeys[0];
+          }
+
+          const tsNum = Number(pricing?.timestamp);
+          const ts = tsNum && !Number.isNaN(tsNum) && tsNum > 0 ? new Date(tsNum * 1000).toISOString().split('T')[0] : null;
+          $('pricingSubtitle').textContent = `${state.tierKeys.length} USD base tiers across ${state.colKeys.length} Steam currencies & USD regions${ts ? ` · Snapshot ${ts}` : ''}`;
+
+          renderExplorer();
+          renderCurrencyTable();
+        } catch (err) {
+          $('pricingSubtitle').textContent = `Failed to load pricing datasets: ${err.message}`;
+          $('explorerBody').innerHTML = `<div class="empty-state" style="color: #f87171;">Failed to load pricing datasets: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      $('viewModeToggle').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-view]');
+        if (!btn) return;
+        state.view = btn.dataset.view;
+        document.querySelectorAll('#viewModeToggle .seg-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderExplorer();
+      });
+
+      $('formatToggle').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-mode]');
+        if (!btn) return;
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('#formatToggle .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderExplorer();
+      });
+
+      $('currencySearch').addEventListener('input', (e) => {
+        state.filter = e.target.value;
+        renderExplorer();
+        renderCurrencyTable();
+      });
+
+      $('explorerToolbar').addEventListener('click', (e) => {
+        const tierBtn = e.target.closest('button[data-tier]');
+        if (tierBtn) {
+          state.selectedTier = tierBtn.dataset.tier;
+          renderExplorer();
+          return;
+        }
+        const colBtn = e.target.closest('button[data-pick-col]');
+        if (colBtn) {
+          state.selectedCol = colBtn.dataset.pickCol;
+          renderExplorer();
+          return;
+        }
+        const rgBtn = e.target.closest('button[data-rgroup]');
+        if (rgBtn) {
+          state.regionGroup = rgBtn.dataset.rgroup;
+          renderExplorer();
+          return;
+        }
+        const densBtn = e.target.closest('button[data-density]');
+        if (densBtn) {
+          state.matrixDensity = densBtn.dataset.density;
+          renderExplorer();
+        }
+      });
+
+      $('explorerBody').addEventListener('click', (e) => {
+        const tierBtn = e.target.closest('[data-jump-tier]');
+        if (tierBtn) {
+          state.selectedTier = tierBtn.dataset.jumpTier;
+          state.view = 'by_tier';
+          document.querySelectorAll('#viewModeToggle .seg-btn').forEach((b) => {
+            const active = b.dataset.view === 'by_tier';
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderExplorer();
+          return;
+        }
+        const colTarget = e.target.closest('[data-col]');
+        if (colTarget) {
+          state.selectedCol = colTarget.dataset.col;
+          state.view = 'by_currency';
+          document.querySelectorAll('#viewModeToggle .seg-btn').forEach((b) => {
+            const active = b.dataset.view === 'by_currency';
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderExplorer();
+        }
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        if (state.view === 'matrix') return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderExplorer, 120);
+      });
+
+      init();
+    })();
+  </script>
+  <script src="./js/quickSearch.js"></script>
+</body>
+</html>
