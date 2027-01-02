@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>1,274 Region Hops, 2 Locks | Account Tracker</title>
+  <meta name="description" content="What four years of Steam collector data reveals about region hopping, developer revenue loss, and missing enforcement on Steam.">
+  <link rel="canonical" href="https://malikremgcregion.github.io/region-hops-and-locks.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Account Tracker">
+  <meta property="og:url" content="https://malikremgcregion.github.io/region-hops-and-locks.html">
+  <meta property="og:title" content="1,274 Region Hops, 2 Locks | Account Tracker">
+  <meta property="og:description" content="Tracking 8,989 Steam collector accounts from 2022 to 2026 shows 99.42% of confirmed repeat region hoppers remain unlocked.">
+  <meta property="og:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="1,274 Region Hops, 2 Locks | Account Tracker">
+  <meta name="twitter:description" content="Tracking 8,989 Steam collector accounts from 2022 to 2026 shows 99.42% of confirmed repeat region hoppers remain unlocked.">
+  <meta name="twitter:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta name="twitter:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "1,274 Region Hops, 2 Locks",
+    "description": "What four years of Steam collector data reveals about region hopping, developer revenue loss, and missing enforcement on Steam.",
+    "url": "https://malikremgcregion.github.io/region-hops-and-locks.html",
+    "mainEntityOfPage": "https://malikremgcregion.github.io/region-hops-and-locks.html",
+    "image": "https://malikremgcregion.github.io/assets/og-card.jpg",
+    "dateModified": "2026-12-24",
+    "author": {
+      "@type": "Organization",
+      "name": "Account Tracker",
+      "url": "https://malikremgcregion.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Account Tracker",
+      "url": "https://malikremgcregion.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #162032;
+      --bg-hover: #1c2940;
+      --border-hairline: #223047;
+      --border-strong: #314361;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --status-clean: #4ade80;
+      --status-warn: #fbbf24;
+      --status-danger: #f87171;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color var(--transition-fast); }
+    a:hover { color: #7dd3fc; text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand-mark { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; flex-shrink: 0; }
+    .brand-mark:hover { color: var(--text-primary); text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 22px; overflow-x: auto; }
+    .nav-link-item {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-link-item:hover, .nav-link-item.active { color: var(--text-primary); text-decoration: none; border-bottom-color: var(--accent); }
+
+    .btn-primary-nav {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b1120;
+      background: var(--accent);
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-primary-nav:hover { background: #7dd3fc; color: #0b1120; text-decoration: none; }
+
+    .article-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .article-header {
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 28px;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .article-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      color: var(--text-primary);
+    }
+
+    .article-lead {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 72ch;
+    }
+
+    .prose {
+      max-width: 74ch;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .prose h2 {
+      margin: 18px 0 2px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .prose p {
+      margin: 0;
+      color: #cbd5e1;
+    }
+
+    .prose strong { color: var(--text-primary); font-weight: 600; }
+
+    .prose ul, .prose ol {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .code-inline {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--text-primary);
+    }
+
+    /* Data Snapshot / Screenshot Panels */
+    .figure-panel {
+      margin: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .figure-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .figure-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .figure-link {
+      font-size: 0.78rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .figure-body {
+      padding: 20px;
+    }
+
+    .figure-caption {
+      padding: 10px 20px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--border-hairline);
+      gap: 1px;
+    }
+
+    .kpi-cell {
+      background: var(--bg-surface);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .kpi-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Horizontal Bar Rows */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 120px;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.84rem;
+    }
+
+    .bar-label {
+      color: var(--text-primary);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .bar-fill.warn { background: var(--status-warn); }
+    .bar-fill.danger { background: var(--status-danger); }
+    .bar-fill.clean { background: var(--status-clean); }
+
+    .bar-val {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* Data Table */
+    .table-scroll { width: 100%; overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .data-table th {
+      text-align: left;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.02);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+    .num-col { text-align: right !important; }
+
+    /* Stacked Enforcement Bar */
+    .enforce-stack-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .enforce-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .enforce-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+
+    .enforce-track {
+      height: 14px;
+      background: var(--bg-canvas);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .enforce-unlocked { background: #334155; height: 100%; }
+    .enforce-locked { background: var(--status-danger); height: 100%; min-width: 3px; }
+
+    /* Yearly Column Chart */
+    .year-chart {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      align-items: end;
+      height: 220px;
+      padding: 16px 8px 0;
+    }
+
+    .year-col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .year-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .year-bar-wrap {
+      width: 100%;
+      max-width: 72px;
+      height: 148px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .year-bar {
+      width: 100%;
+      background: var(--accent);
+      border-radius: 4px 4px 0 0;
+    }
+
+    .year-bar.peak { background: var(--status-warn); }
+
+    .year-label {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Two-column Data Snapshot */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .inline-flag {
+      width: 16px;
+      height: 12px;
+      object-fit: cover;
+      border-radius: 2px;
+      vertical-align: -1px;
+      margin-right: 5px;
+    }
+
+    /* Live Region Distribution Grid */
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .region-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+    .region-tile:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+      text-decoration: none;
+    }
+
+    .region-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .region-tile-code {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .region-tile-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .region-tile-bar {
+      height: 6px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .region-tile-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .map-fallback {
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 900px) {
+      .region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .callout-box {
+      padding: 18px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .article-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 120px 1fr 96px; gap: 10px; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 12px 16px; gap: 14px; }
+      .nav-links { gap: 14px; flex: 1 1 auto; min-width: 0; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .btn-primary-nav { display: none; }
+      .article-shell { padding: 28px 16px 48px; }
+      .year-chart { gap: 8px; height: 190px; }
+    }
+
+    /* Site brand mark (favicon) & 3-column footer */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+      border-radius: 8px;
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+    .brand-mark:hover .brand-logo {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+    .site-footer {
+      margin-top: auto;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.72);
+      border-top: 1px solid var(--border-hairline);
+    }
+    .site-footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .site-footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .site-footer-heading {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .site-footer-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      width: fit-content;
+    }
+    .site-footer-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .site-footer-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 720px) {
+      .site-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 16px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand-mark" aria-label="Account Tracker" title="Account Tracker"><img src="./favicon.svg" alt="Account Tracker" class="brand-logo" width="32" height="32"></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./ladder.html?group=all&amp;view=ladder" class="nav-link-item">Ladder</a>
+        <a href="./profile.html" class="nav-link-item">Account Profile</a>
+        <a href="./article.html" class="nav-link-item active">Articles</a>
+        <a href="./about.html" class="nav-link-item">About</a>
+      </nav>
+      <a href="./ladder.html" class="btn-primary-nav">Browse Ladder</a>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <header class="article-header">
+      <div style="margin-bottom: 14px; font-size: 0.84rem;"><a href="./article.html">&lt;- All Articles</a></div>
+      <div class="article-meta">
+        <span>Data Report</span>
+        <span aria-hidden="true">/</span>
+        <span>2022 to 2026 Dataset</span>
+        <span aria-hidden="true">/</span>
+        <span>8,989 Tracked Steam Accounts</span>
+      </div>
+      <h1 class="article-title">1,274 Region Hops, 2 Locks: What Four Years of Steam Collector Data Reveals About Valve's Missing Enforcement</h1>
+      <p class="article-lead">
+        Valve's Steam Subscriber Agreement explicitly forbids disguising your residence to buy games at cheaper regional prices. Four years of public snapshot data across five major collector communities shows that repeat region hopping happens openly, at scale, and almost never leads to an account lock.
+      </p>
+    </header>
+
+    <div class="prose">
+      <p>
+        Valve's Steam Subscriber Agreement is explicit. Under <strong>Section 3A (Payment Authorization)</strong>, users agree not to use IP proxying or other methods to disguise their place of residence or purchase games at pricing not applicable to their geography, and Valve explicitly warns that doing so may result in account termination.
+      </p>
+      <p>
+        On paper, the rule is zero-tolerance. In practice, tracking <strong>8,989 Steam collector accounts</strong> across five major library-collecting communities (<span class="code-inline">GamesCollectors</span>, <span class="code-inline">RemGC</span>, <span class="code-inline">SteamDB 1000</span>, <span class="code-inline">RemGCN</span>, and <span class="code-inline">Club 7000</span>) from 2022 through late 2026 paints a very different picture: <strong>repeat store-region hopping happens openly, at scale, and almost never triggers a purchasing lock or ban.</strong>
+      </p>
+    </div>
+
+    <figure class="figure-panel">
+      <div class="figure-head">
+        <h2 class="figure-title">Dataset Snapshot: Tracker Overview (2022 to 2026)</h2>
+        <a href="./" class="figure-link">Open Live Dashboard</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-cell">
+          <span class="kpi-label">Tracked Accounts</span>
+          <span class="kpi-value">8,989</span>
+          <span class="kpi-note">97 distinct store regions</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">Recorded Region Switches</span>
+          <span class="kpi-value" style="color: var(--accent);">1,274</span>
+          <span class="kpi-note">1,698 multi-region accounts</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">Confirmed Repeat Hoppers</span>
+          <span class="kpi-value" style="color: var(--status-warn);">344</span>
+          <span class="kpi-note">2 or more store-region switches</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">Hoppers Still Unlocked</span>
+          <span class="kpi-value" style="color: var(--status-danger);">99.42%</span>
+          <span class="kpi-note">342 unlocked, 2 locked</span>
+        </div>
+      </div>
+      <figcaption class="figure-caption">
+        Figure 1. Aggregate summary across unified collector snapshots as of December 2026.
+      </figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>The Scale of Region Hopping Among High-Library Accounts</h2>
+      <p>
+        Across the <strong>8,989</strong> tracked accounts spanning <strong>97 distinct store regions</strong>:
+      </p>
+      <ul>
+        <li><strong>1,698 accounts (18.9%)</strong> carry multi-region histories.</li>
+        <li><strong>344 accounts</strong> are confirmed repeat hoppers (two or more recorded store-region switches), alongside <strong>163</strong> single-switch suspected accounts.</li>
+        <li><strong>1,274 chronological region transitions</strong> have been recorded since 2022.</li>
+        <li>In the highest-density collector cohorts, multi-region histories are closer to the norm than the exception: <strong>45.2%</strong> of <span class="code-inline">RemGC</span> accounts, <strong>43.3%</strong> of <span class="code-inline">Club 7000</span>, <strong>42.0%</strong> of <span class="code-inline">RemGCN</span>, and <strong>34.3%</strong> of <span class="code-inline">SteamDB 1000</span> (where the median library sits at <strong>14,821 games</strong>) show multiple regions, compared to <strong>16.2%</strong> in the broader <span class="code-inline">GamesCollectors</span> group.</li>
+      </ul>
+      <p>
+        Individual outliers push the boundaries even further. The dataset includes accounts with <strong>15 to 21 recorded store regions</strong> while maintaining active libraries exceeding <strong>23,000 to 52,000 games</strong>, and remaining completely unrestricted on the store.
+      </p>
+    </div>
+
+    <figure class="figure-panel">
+      <div class="figure-head">
+        <h2 class="figure-title">Multi-Region History Rate by Collector Cohort</h2>
+        <a href="./ladder.html" class="figure-link">Inspect Account Ladder</a>
+      </div>
+      <div class="figure-body">
+        <div class="bar-list">
+          <div class="bar-row">
+            <span class="bar-label">RemGC <span style="font-weight:400;color:var(--text-muted);font-size:0.75rem;">(2,159)</span></span>
+            <div class="bar-track"><div class="bar-fill danger" style="width: 45.2%;"></div></div>
+            <span class="bar-val">45.2% (6,675 med)</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Club 7000 <span style="font-weight:400;color:var(--text-muted);font-size:0.75rem;">(180)</span></span>
+            <div class="bar-track"><div class="bar-fill danger" style="width: 43.3%;"></div></div>
+            <span class="bar-val">43.3% (7,169 med)</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">RemGCN <span style="font-weight:400;color:var(--text-muted);font-size:0.75rem;">(388)</span></span>
+            <div class="bar-track"><div class="bar-fill danger" style="width: 42.0%;"></div></div>
+            <span class="bar-val">42.0% (4,851 med)</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">SteamDB 1000 <span style="font-weight:400;color:var(--text-muted);font-size:0.75rem;">(999)</span></span>
+            <div class="bar-track"><div class="bar-fill warn" style="width: 34.3%;"></div></div>
+            <span class="bar-val">34.3% (14,821 med)</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">GamesCollectors <span style="font-weight:400;color:var(--text-muted);font-size:0.75rem;">(7,309)</span></span>
+            <div class="bar-track"><div class="bar-fill" style="width: 16.2%;"></div></div>
+            <span class="bar-val">16.2% (2,123 med)</span>
+          </div>
+        </div>
+      </div>
+      <figcaption class="figure-caption">
+        Figure 2. Share of accounts with more than one recorded store region inside each tracked collector group, paired with each group's median game count.
+      </figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>Why the Data Shows Valve Looking the Other Way</h2>
+      <p>
+        When comparing region-hopping behavior against Steam's live <strong>account lock and market-eligibility signals</strong>, the enforcement gap is stark:
+      </p>
+    </div>
+
+    <figure class="figure-panel">
+      <div class="figure-head">
+        <h2 class="figure-title">Enforcement Gap: Account Lock Status by Behaviour Tier</h2>
+        <a href="./ladder.html?view=shame&amp;hide_hoppers=0" class="figure-link">View Hoppers on Ladder</a>
+      </div>
+      <div class="figure-body">
+        <div class="enforce-stack-wrap">
+          <div class="enforce-row">
+            <div class="enforce-meta">
+              <span style="color:var(--text-primary);font-weight:600;">Confirmed Hoppers (2+ switches)</span>
+              <span class="tabular" style="color:var(--text-secondary);">342 unlocked / 2 locked (<strong style="color:var(--status-danger);">99.42%</strong> unlocked)</span>
+            </div>
+            <div class="enforce-track">
+              <div class="enforce-unlocked" style="width: 99.42%;"></div>
+              <div class="enforce-locked" style="width: 0.58%;"></div>
+            </div>
+          </div>
+          <div class="enforce-row">
+            <div class="enforce-meta">
+              <span style="color:var(--text-primary);font-weight:600;">Suspected (1 switch)</span>
+              <span class="tabular" style="color:var(--text-secondary);">160 unlocked / 3 locked (<strong style="color:var(--status-warn);">98.16%</strong> unlocked)</span>
+            </div>
+            <div class="enforce-track">
+              <div class="enforce-unlocked" style="width: 98.16%;"></div>
+              <div class="enforce-locked" style="width: 1.84%;"></div>
+            </div>
+          </div>
+          <div class="enforce-row">
+            <div class="enforce-meta">
+              <span style="color:var(--text-primary);font-weight:600;">Clean / Single Known History</span>
+              <span class="tabular" style="color:var(--text-secondary);">8,441 unlocked / 41 locked (99.52% unlocked)</span>
+            </div>
+            <div class="enforce-track">
+              <div class="enforce-unlocked" style="width: 99.52%;"></div>
+              <div class="enforce-locked" style="width: 0.48%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Behaviour Tier</th>
+                <th class="num-col">Tracked Accounts</th>
+                <th class="num-col">Locked Accounts</th>
+                <th class="num-col">Unlocked Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--text-primary);font-weight:600;">Confirmed Hoppers (2+ switches)</td>
+                <td class="num-col tabular">344</td>
+                <td class="num-col tabular" style="color:var(--status-danger);font-weight:600;">2</td>
+                <td class="num-col tabular" style="color:var(--text-primary);font-weight:600;">99.42%</td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-primary);font-weight:600;">Suspected (1 switch)</td>
+                <td class="num-col tabular">163</td>
+                <td class="num-col tabular" style="color:var(--status-warn);font-weight:600;">3</td>
+                <td class="num-col tabular" style="color:var(--text-primary);font-weight:600;">98.16%</td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-primary);font-weight:600;">Clean / Single Known History</td>
+                <td class="num-col tabular">8,482</td>
+                <td class="num-col tabular">41</td>
+                <td class="num-col tabular">99.52%</td>
+              </tr>
+              <tr>
+                <td style="color:var(--text-primary);font-weight:700;">All Tracked Accounts</td>
+                <td class="num-col tabular" style="color:var(--text-primary);font-weight:700;">8,989</td>
+                <td class="num-col tabular" style="color:var(--text-primary);font-weight:700;">46</td>
+                <td class="num-col tabular" style="color:var(--text-primary);font-weight:700;">99.49%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption class="figure-caption">
+        Figure 3. Red segments represent accounts flagged as Account Disabled or Locked From Purchasing. Out of 344 confirmed repeat hoppers, 342 remain unlocked.
+      </figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>
+        Out of <strong>344 confirmed repeat region hoppers</strong>, only <strong>2 accounts</strong> carry an active account lock (<span class="code-inline">Account Disabled</span> or <span class="code-inline">Locked From Purchasing</span>). <strong>342 out of 344 remain unlocked.</strong> Across the entire 8,989-account dataset, only <strong>46 accounts (0.51%)</strong> are locked (<strong>42</strong> locked from purchasing, <strong>10</strong> disabled, and <strong>0</strong> trade-banned), and nearly all of those (<strong>41 of 46</strong>) appear in the non-hopper bucket rather than among serial hoppers.
+      </p>
+      <p>
+        Instead of policing accounts individually through purchasing bans, Valve has largely responded with <strong>macroeconomic workarounds</strong>:
+      </p>
+      <ol>
+        <li><strong>Cooldowns over bans:</strong> Automated checks tend to trigger temporary market cooldowns (<strong>481</strong> market-restricted accounts across the dataset due to new payment methods, Steam Guard resets, or accepted wallet gifts) rather than permanent region-abuse enforcement.</li>
+        <li><strong>Soft store-region reverts without locks:</strong> Six months before retiring TRY and ARS, Steam pushed a wave of forced store-country changes during <strong>May 26 to June 1, 2023</strong>. Across our tracked cohort, <strong>55 accounts exited AR or TR</strong> in a single week (<strong>0 exited RU</strong>), yet <strong>0 of the 55</strong> are locked today. Instead, <strong>12 moved again within 7 days</strong>, <strong>20 eventually returned to AR or TR</strong>, and <strong>45 moved to another region overall</strong> (<a href="./may-2023-reset.html">see the full May 2023 reset breakdown</a>).</li>
+        <li><strong>Converting cheap local currencies to USD zones:</strong> Rather than banning accounts jumping into Turkey or Argentina, Valve eliminated the Turkish Lira (<span class="code-inline">TRY</span>) and Argentine Peso (<span class="code-inline">ARS</span>) storefronts altogether in late 2023 and folded them into <strong>LATAM-USD</strong> and <strong>MENA-USD</strong>. That shift is mirrored directly in the data, where switches peaked at <strong>440 in 2023</strong>, dropped to <strong>298 in 2024</strong> and <strong>232 in 2025</strong>, and then rebounded to <strong>263 in 2026</strong>.</li>
+        <li><strong>Price-tier pressure shifts, not stops, the traffic:</strong> When one cheap currency closes or re-prices, hoppers simply rotate to the next favorable corridor.</li>
+      </ol>
+    </div>
+
+    <figure class="figure-panel">
+      <div class="figure-head">
+        <h2 class="figure-title">Recorded Store-Region Switches by Year (2022 to 2026)</h2>
+        <a href="./activity.html" class="figure-link">Open Activity Log</a>
+      </div>
+      <div class="figure-body">
+        <div class="year-chart" aria-label="Yearly store-region switches chart">
+          <div class="year-col">
+            <span class="year-count">41</span>
+            <div class="year-bar-wrap"><div class="year-bar" style="height: 9.3%;"></div></div>
+            <span class="year-label">2022</span>
+          </div>
+          <div class="year-col">
+            <span class="year-count" style="color: var(--status-warn);">440</span>
+            <div class="year-bar-wrap"><div class="year-bar peak" style="height: 100%;"></div></div>
+            <span class="year-label">2023</span>
+          </div>
+          <div class="year-col">
+            <span class="year-count">298</span>
+            <div class="year-bar-wrap"><div class="year-bar" style="height: 67.7%;"></div></div>
+            <span class="year-label">2024</span>
+          </div>
+          <div class="year-col">
+            <span class="year-count">232</span>
+            <div class="year-bar-wrap"><div class="year-bar" style="height: 52.7%;"></div></div>
+            <span class="year-label">2025</span>
+          </div>
+          <div class="year-col">
+            <span class="year-count">263</span>
+            <div class="year-bar-wrap"><div class="year-bar" style="height: 59.8%;"></div></div>
+            <span class="year-label">2026</span>
+          </div>
+        </div>
+      </div>
+      <figcaption class="figure-caption">
+        Figure 4. Annual count of recorded transitions. Activity peaked in 2023 just before Valve retired TRY and ARS in favor of MENA-USD and LATAM-USD, dipped in 2024 and 2025, and rebounded in 2026.
+      </figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>Following the Corridors: Where Accounts Actually Move</h2>
+      <p>
+        The directional flow of those <strong>1,274 switches</strong> closely reflects Steam pricing disparities and regional currency restructurings:
+      </p>
+    </div>
+
+    <div class="two-col">
+      <figure class="figure-panel">
+        <div class="figure-head">
+          <h3 class="figure-title">Top Recorded Switch Corridors</h3>
+          <span class="tabular" style="font-size:0.75rem;color:var(--text-muted);">Count and avg game gain</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Corridor</th>
+                <th class="num-col">Switches</th>
+                <th class="num-col">Avg Delta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tabular" style="color:var(--text-primary);font-weight:600;"><img class="inline-flag" src="./assets/cc_flags/png_16px/ru.png" alt="">RU to <img class="inline-flag" src="./assets/cc_flags/png_16px/kz.png" alt="">KZ</td>
+                <td class="num-col tabular">45</td>
+                <td class="num-col tabular" style="color:var(--status-clean);">+2,423</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="color:var(--text-primary);font-weight:600;"><img class="inline-flag" src="./assets/cc_flags/png_16px/tr.png" alt="">TR to <img class="inline-flag" src="./assets/cc_flags/png_16px/cn.png" alt="">CN</td>
+                <td class="num-col tabular">37</td>
+                <td class="num-col tabular" style="color:var(--status-clean);">+1,115</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="color:var(--text-primary);font-weight:600;"><img class="inline-flag" src="./assets/cc_flags/png_16px/cn.png" alt="">CN to <img class="inline-flag" src="./assets/cc_flags/png_16px/ua.png" alt="">UA</td>
+                <td class="num-col tabular">32</td>
+                <td class="num-col tabular" style="color:var(--status-clean);">+931</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="color:var(--text-primary);font-weight:600;"><img class="inline-flag" src="./assets/cc_flags/png_16px/cn.png" alt="">CN to <img class="inline-flag" src="./assets/cc_flags/png_16px/us.png" alt="">US</td>
+                <td class="num-col tabular">25</td>
+                <td class="num-col tabular" style="color:var(--status-clean);">+2,917</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="color:var(--text-primary);font-weight:600;"><img class="inline-flag" src="./assets/cc_flags/png_16px/ar.png" alt="">AR to <img class="inline-flag" src="./assets/cc_flags/png_16px/cn.png" alt="">CN</td>
+                <td class="num-col tabular">24</td>
+                <td class="num-col tabular" style="color:var(--status-clean);">+1,911</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="color:var(--text-primary);font-weight:600;"><img class="inline-flag" src="./assets/cc_flags/png_16px/tr.png" alt="">TR to <img class="inline-flag" src="./assets/cc_flags/png_16px/ru.png" alt="">RU</td>
+                <td class="num-col tabular">22</td>
+                <td class="num-col tabular" style="color:var(--status-clean);">+1,882</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="color:var(--text-primary);font-weight:600;"><img class="inline-flag" src="./assets/cc_flags/png_16px/us.png" alt="">US to <img class="inline-flag" src="./assets/cc_flags/png_16px/cn.png" alt="">CN</td>
+                <td class="num-col tabular">21</td>
+                <td class="num-col tabular" style="color:var(--status-clean);">+1,266</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="color:var(--text-primary);font-weight:600;"><img class="inline-flag" src="./assets/cc_flags/png_16px/ru.png" alt="">RU to <img class="inline-flag" src="./assets/cc_flags/png_16px/ua.png" alt="">UA</td>
+                <td class="num-col tabular">19</td>
+                <td class="num-col tabular" style="color:var(--status-clean);">+8,209</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="color:var(--text-primary);font-weight:600;"><img class="inline-flag" src="./assets/cc_flags/png_16px/tr.png" alt="">TR to <img class="inline-flag" src="./assets/cc_flags/png_16px/ua.png" alt="">UA</td>
+                <td class="num-col tabular">19</td>
+                <td class="num-col tabular" style="color:var(--status-clean);">+1,543</td>
+              </tr>
+              <tr>
+                <td class="tabular" style="color:var(--text-primary);font-weight:600;"><img class="inline-flag" src="./assets/cc_flags/png_16px/cn.png" alt="">CN to <img class="inline-flag" src="./assets/cc_flags/png_16px/pk.png" alt="">PK</td>
+                <td class="num-col tabular">18</td>
+                <td class="num-col tabular" style="color:var(--status-clean);">+998</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="figure-caption">
+          Figure 5A. Highest-volume country-to-country transitions and average game count added per hop.
+        </figcaption>
+      </figure>
+
+      <figure class="figure-panel">
+        <div class="figure-head">
+          <h3 class="figure-title">Clean History Share (10+ Accounts)</h3>
+          <span class="tabular" style="font-size:0.75rem;color:var(--text-muted);">Bottom 8 vs 100% clean</span>
+        </div>
+        <div class="figure-body">
+          <div class="bar-list">
+            <div class="bar-row" style="grid-template-columns: 112px 1fr 78px;">
+              <span class="bar-label"><img class="inline-flag" src="./assets/cc_flags/png_16px/pk.png" alt="">PK (23)</span>
+              <div class="bar-track"><div class="bar-fill danger" style="width: 0%;"></div></div>
+              <span class="bar-val" style="color:var(--status-danger);">0.0%</span>
+            </div>
+            <div class="bar-row" style="grid-template-columns: 112px 1fr 78px;">
+              <span class="bar-label"><img class="inline-flag" src="./assets/cc_flags/png_16px/np.png" alt="">NP (11)</span>
+              <div class="bar-track"><div class="bar-fill danger" style="width: 0%;"></div></div>
+              <span class="bar-val" style="color:var(--status-danger);">0.0%</span>
+            </div>
+            <div class="bar-row" style="grid-template-columns: 112px 1fr 78px;">
+              <span class="bar-label"><img class="inline-flag" src="./assets/cc_flags/png_16px/kz.png" alt="">KZ (126)</span>
+              <div class="bar-track"><div class="bar-fill danger" style="width: 24.6%;"></div></div>
+              <span class="bar-val">24.6%</span>
+            </div>
+            <div class="bar-row" style="grid-template-columns: 112px 1fr 78px;">
+              <span class="bar-label"><img class="inline-flag" src="./assets/cc_flags/png_16px/tr.png" alt="">TR (257)</span>
+              <div class="bar-track"><div class="bar-fill warn" style="width: 33.9%;"></div></div>
+              <span class="bar-val">33.9%</span>
+            </div>
+            <div class="bar-row" style="grid-template-columns: 112px 1fr 78px;">
+              <span class="bar-label"><img class="inline-flag" src="./assets/cc_flags/png_16px/ar.png" alt="">AR (216)</span>
+              <div class="bar-track"><div class="bar-fill warn" style="width: 36.6%;"></div></div>
+              <span class="bar-val">36.6%</span>
+            </div>
+            <div class="bar-row" style="grid-template-columns: 112px 1fr 78px;">
+              <span class="bar-label"><img class="inline-flag" src="./assets/cc_flags/png_16px/in.png" alt="">IN (61)</span>
+              <div class="bar-track"><div class="bar-fill warn" style="width: 37.7%;"></div></div>
+              <span class="bar-val">37.7%</span>
+            </div>
+            <div class="bar-row" style="grid-template-columns: 112px 1fr 78px;">
+              <span class="bar-label"><img class="inline-flag" src="./assets/cc_flags/png_16px/by.png" alt="">BY (18)</span>
+              <div class="bar-track"><div class="bar-fill warn" style="width: 38.9%;"></div></div>
+              <span class="bar-val">38.9%</span>
+            </div>
+            <div class="bar-row" style="grid-template-columns: 112px 1fr 78px;">
+              <span class="bar-label"><img class="inline-flag" src="./assets/cc_flags/png_16px/ua.png" alt="">UA (235)</span>
+              <div class="bar-track"><div class="bar-fill warn" style="width: 43.8%;"></div></div>
+              <span class="bar-val">43.8%</span>
+            </div>
+            <div style="border-top:1px solid var(--border-hairline);margin:2px 0;"></div>
+            <div class="bar-row" style="grid-template-columns: 112px 1fr 78px;">
+              <span class="bar-label"><img class="inline-flag" src="./assets/cc_flags/png_16px/hu.png" alt="">HU (44)</span>
+              <div class="bar-track"><div class="bar-fill clean" style="width: 100%;"></div></div>
+              <span class="bar-val" style="color:var(--status-clean);">100.0%</span>
+            </div>
+            <div class="bar-row" style="grid-template-columns: 112px 1fr 78px;">
+              <span class="bar-label"><img class="inline-flag" src="./assets/cc_flags/png_16px/dk.png" alt="">DK (25)</span>
+              <div class="bar-track"><div class="bar-fill clean" style="width: 100%;"></div></div>
+              <span class="bar-val" style="color:var(--status-clean);">100.0%</span>
+            </div>
+          </div>
+        </div>
+        <figcaption class="figure-caption">
+          Figure 5B. Clean-history percentage for regions touched by at least 10 tracked accounts, contrasted with Hungary and Denmark at 100% clean.
+        </figcaption>
+      </figure>
+    </div>
+
+    <figure class="figure-panel">
+      <div class="figure-head">
+        <h2 class="figure-title">Live Tracker Snapshot: Top Tracked Store Regions</h2>
+        <a href="./" class="figure-link">Explore Full Dashboard</a>
+      </div>
+      <div class="figure-body">
+        <div id="articleRegionsGrid">
+          <div class="map-fallback">Loading regional account distribution...</div>
+        </div>
+      </div>
+      <figcaption class="figure-caption">
+        Figure 6. Top 16 known store regions across the live tracker snapshot (excluding unknown region entries). Click any region to filter the account ladder.
+      </figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>What This Actually Means: Developers Pay the Price While Valve Looks Away</h2>
+      <p>
+        It is easy to dismiss region-hopping as harmless bargain-hunting, especially inside gaming communities that treat cheap regional keys as a perk. In reality, when buyers from wealthy economies systematically exploit pricing built for lower-income countries, <strong>it functions as a form of revenue extraction, and in moral, if not legal, terms, theft from the people who actually made the games.</strong>
+      </p>
+      <p>
+        Regional pricing is not a discount coupon for anyone with a VPN or a foreign payment trick. It is an agreement based on good faith: developers and publishers voluntarily accept a fraction of their standard USD or EUR price so players in places like Ukraine, Argentina, Turkey, or Pakistan can still afford to buy games legally instead of turning to piracy. Every time an account that belongs in a high-income region buys thousands of games at a steep regional discount, <strong>two things happen immediately</strong>:
+      </p>
+      <ol>
+        <li><strong>Developers and publishers don't get paid what their work is worth.</strong> For large publishers, regional leakage erodes margins. For small and independent studios relying on Steam as their primary storefront, losing 40% to 70% of the intended price on thousands of copies directly cuts into funding for updates, support, and their next game.</li>
+        <li><strong>Legitimate players in lower-income regions take the fallout.</strong> When studios see suspiciously high sales volume coming from a cheap region, they stop honoring Valve's recommended regional tiers and hike local prices closer to USD, or stop adjusting prices for purchasing power altogether. The exact players Valve claims regional pricing protects end up priced out because outsiders abused the system.</li>
+      </ol>
+      <p>
+        And this is where Valve's inaction stops looking like oversight and starts looking like complicity.
+      </p>
+      <p>
+        Valve controls <strong>every lever</strong> required to enforce Section 3A: payment method provenance, billing history, IP and device continuity, store-country change frequency, and the authority to lock or terminate accounts. Yet across <strong>344 confirmed repeat hoppers</strong>, including accounts switching regions <strong>15 to 21 times</strong> while accumulating tens of thousands of games, <strong>99.42% remain completely unlocked</strong>.
+      </p>
+      <p>
+        Why? Because the financial incentives are lopsided:
+      </p>
+      <ul>
+        <li><strong>Valve still collects its cut on every transaction.</strong> A game bought at a steep regional discount still pays Valve its standard percentage fee, with zero inventory cost and zero risk of a banned whale stopping their spending altogether.</li>
+        <li><strong>Developers absorb the trust and enforcement burden.</strong> When Valve declines to police obvious serial region-hopping at the account level, the financial damage falls primarily on the studios whose pricing tables are being gamed, not on the storefront operator hosting the transactions.</li>
+        <li><strong>Currency resets shift the blame instead of fixing the behavior.</strong> Eliminating local currencies like the Turkish Lira and Argentine Peso made headlines as a response to volatility and abuse, while leaving the accounts that profited from hopping for years largely untouched.</li>
+      </ul>
+
+      <div class="callout-box">
+        Writing in a Subscriber Agreement that disguising your residence for cheaper pricing is prohibited, and then leaving <strong style="color:var(--text-primary);">342 of 344 confirmed repeat offenders</strong> free to keep buying, gives Valve legal cover while delivering practically zero deterrence.
+      </div>
+
+      <h2>The Takeaway</h2>
+      <p>
+        Valve's own Subscriber Agreement frames region-hopping as a bannable offense, and its Regional Pricing Matrix exists to balance purchasing power across global markets so players in lower-income regions aren't priced out. Yet the public telemetry tells a blunt story: <strong>when 99.42% of confirmed serial region hoppers remain unlocked, with some cycling through 15+ regions while adding tens of thousands of games, Section 3A reads less like an enforced policy and more like an honor system.</strong>
+      </p>
+      <p>
+        By refusing to enforce the rules it wrote on accounts that repeatedly abuse regional pricing, Valve effectively allows developers and publishers to be shortchanged on its own platform while still taking its share of the revenue. Until regional abuse carries predictable account-level consequences, the data suggests collectors will continue treating store regions as interchangeable price tiers, and both indie studios and legitimate local players will keep paying the bill.
+      </p>
+    </div>
+
+    <div class="prose">
+      <p>
+        For the full 55-account reset log, bounce timing, and direct public sources behind Steam's late-May 2023 revert wave, read the earlier report: <a href="./may-2023-reset.html">The May 2023 Reset</a>.
+      </p>
+    </div>
+
+    <footer class="article-footer">
+      <span>Source data: Unified Account Tracker snapshot (8,989 accounts across 5 collector groups).</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="./article.html">All Articles</a>
+        <a href="./may-2023-reset.html">The May 2023 Reset</a>
+        <a href="./about.html">Methodology and Sources</a>
+        <a href="./valve_recommended_pricing.html">Pricing Matrix</a>
+        <a href="./ladder.html">Browse Ladder</a>
+      </div>
+    </footer>
+  </main>
+
+  <footer class="site-footer" aria-label="Site Footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Discord</h3>
+        <a href="https://discord.gg/GDNXsehQ4" class="site-footer-link" target="_blank" rel="noopener noreferrer">Join Discord -&gt;</a>
+        <p class="site-footer-desc">Community discussion, region alerts, and dataset updates.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Userscript</h3>
+        <a href="./rrgc.user.js" class="site-footer-link">Install rrgc.user.js -&gt;</a>
+        <p class="site-footer-desc">Store-region overlay for Steam-Tracker and SteamDB rankings.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">GitHub Repo</h3>
+        <a href="https://github.com/MalikRemgcRegion/MalikRemgcRegion.github.io" class="site-footer-link" target="_blank" rel="noopener noreferrer">MalikRemgcRegion.github.io -&gt;</a>
+        <p class="site-footer-desc">Public static build and compiled JSON snapshot repository.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/dataClient.js"></script>
+  <script>
+    (function () {
+      const container = document.getElementById('articleRegionsGrid');
+      if (!container) return;
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      async function loadArticleRegions() {
+        try {
+          const payload = await window.TrackerAPI.get('api/regions');
+          const rows = Array.isArray(payload.regions) ? payload.regions : [];
+          const top = rows
+            .filter((r) => r && /^[A-Z]{2}$/.test(String(r.code || '').toUpperCase()) && r.code !== 'ZZ')
+            .sort((a, b) => (Number(b.count) || 0) - (Number(a.count) || 0))
+            .slice(0, 16);
+
+          if (!top.length) {
+            container.innerHTML = '<div class="map-fallback">Regional distribution data is currently unavailable.</div>';
+            return;
+          }
+
+          const maxCount = Math.max(...top.map((r) => Number(r.count) || 0), 1);
+          const flagBase = './assets/cc_flags/png_16px/';
+          const tiles = top.map((r) => {
+            const cc = String(r.code).toUpperCase();
+            const count = Number(r.count) || 0;
+            const pct = Math.max(4, Math.round((count / maxCount) * 100));
+            const flagSrc = flagBase + encodeURIComponent(cc.toLowerCase()) + '.png';
+            return (
+              '<a class="region-tile" href="./ladder.html?cc=' + encodeURIComponent(cc) + '">' +
+                '<div class="region-tile-top">' +
+                  '<span class="region-tile-code">' +
+                    '<img class="inline-flag" src="' + flagSrc + '" alt="" onerror="this.style.display=\'none\'">' +
+                    esc(cc) +
+                  '</span>' +
+                  '<span class="region-tile-count">' + count.toLocaleString('en-US') + '</span>' +
+                '</div>' +
+                '<div class="region-tile-bar"><div class="region-tile-fill" style="width:' + pct + '%;"></div></div>' +
+              '</a>'
+            );
+          }).join('');
+
+          container.innerHTML = '<div class="region-grid">' + tiles + '</div>';
+        } catch (err) {
+          container.innerHTML = '<div class="map-fallback">Could not load regional distribution data.</div>';
+        }
+      }
+
+      loadArticleRegions();
+    })();
+  </script>
+  <script src="./js/quickSearch.js"></script>
+</body>
+</html>

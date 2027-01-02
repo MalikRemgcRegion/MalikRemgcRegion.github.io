@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /id_shards/
+Disallow: /db/
+
+Sitemap: https://malikremgcregion.github.io/sitemap.xml

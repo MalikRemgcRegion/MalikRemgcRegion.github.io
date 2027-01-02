@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Account Tracker | Steam Region &amp; Ladder Intelligence</title>
+  <meta name="description" content="Unified Steam account region tracker monitoring regional store changes across Club 7000, RemGC, GamesCollectors, RemGCN, and SteamDB 1000.">
+  <link rel="canonical" href="https://malikremgcregion.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Account Tracker">
+  <meta property="og:url" content="https://malikremgcregion.github.io/">
+  <meta property="og:title" content="Account Tracker | Steam Region &amp; Ladder Intelligence">
+  <meta property="og:description" content="Unified Steam account region tracker monitoring store-region changes, game counts, market eligibility, and lock statuses across collector communities.">
+  <meta property="og:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Account Tracker | Steam Region &amp; Ladder Intelligence">
+  <meta name="twitter:description" content="Unified Steam account region tracker monitoring store-region changes, game counts, market eligibility, and lock statuses across collector communities.">
+  <meta name="twitter:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta name="twitter:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Account Tracker",
+        "url": "https://malikremgcregion.github.io/",
+        "description": "Monitors Steam collector accounts across major communities, logging store-region changes, owned game counts, market eligibility, and lock statuses over time."
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Account Tracker",
+        "url": "https://malikremgcregion.github.io/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "description": "Unified Steam account region tracker with a filterable ladder, profile timelines, world heatmap, regional pricing matrix, data reports, and browser userscript.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Account Tracker Feed" href="./api/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #162032;
+      --bg-hover: #1c2940;
+      --border-hairline: #223047;
+      --border-strong: #314361;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --status-clean: #4ade80;
+      --status-warn: #fbbf24;
+      --status-danger: #f87171;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    a:hover {
+      color: #7dd3fc;
+      text-decoration: underline;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Bar Contract: 3 zones */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand-mark {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+    }
+
+    .nav-link-item {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link-item.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-link-item:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .btn-primary-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b1120;
+      background: var(--accent);
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+
+    .btn-primary-nav:hover {
+      background: #7dd3fc;
+      color: #0b1120;
+      text-decoration: none;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+
+    /* Single-Elevation Panel */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .panel-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin: 2px 0 0;
+    }
+
+    /* Overview Hero Panel */
+    .hero-panel {
+      margin-bottom: 24px;
+    }
+
+    .hero-body {
+      padding: 28px 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 0 1 460px;
+      justify-content: flex-end;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      min-width: 240px;
+    }
+
+    .input-field {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      z-index: 50;
+      max-height: 320px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .search-results.open {
+      display: block;
+    }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      transition: background var(--transition-fast);
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover {
+      background: var(--bg-hover);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+    }
+
+    /* 4-Column Metric Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .kpi-cell {
+      padding: 18px 24px;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .kpi-cell:last-child {
+      border-right: none;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .kpi-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Map & Country Split */
+    .map-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+      align-items: stretch;
+    }
+
+    .map-wrap {
+      padding: 16px;
+      height: 410px;
+      position: relative;
+    }
+
+    #accountsHeatmap {
+      width: 100%;
+      height: 100%;
+    }
+
+    .regions-scroll {
+      max-height: 410px;
+      overflow-y: auto;
+    }
+
+    /* Segmented Filter Controls */
+    .toolbar-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .segmented-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* 2-Column Hopper & Recent Tables */
+    .activity-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .data-table th {
+      text-align: left;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.015);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+      color: var(--text-primary);
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover td {
+      background: var(--bg-hover);
+    }
+
+    .num-col {
+      text-align: right !important;
+    }
+
+    .inline-flag {
+      width: 16px;
+      height: 12px;
+      object-fit: cover;
+      border-radius: 2px;
+      vertical-align: -1px;
+      margin-right: 4px;
+    }
+
+    .account-cell-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      display: block;
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .account-cell-id {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .share-bar-track {
+      width: 72px;
+      height: 5px;
+      background: var(--bg-elevated);
+      border-radius: 3px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    .share-bar-fill {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* Group Coverage Strip */
+    .groups-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .group-cell {
+      padding: 18px 20px;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--text-primary);
+      transition: background var(--transition-fast);
+    }
+
+    .group-cell:last-child {
+      border-right: none;
+    }
+
+    .group-cell:hover {
+      background: var(--bg-hover);
+      text-decoration: none;
+    }
+
+    .group-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .group-count {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .group-link-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .feedback-banner {
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      font-size: 0.875rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feedback-banner.visible {
+      display: flex;
+    }
+
+    .feedback-banner.success {
+      border-color: rgba(74, 222, 128, 0.4);
+      background: rgba(22, 163, 74, 0.14);
+    }
+
+    .feedback-banner.error {
+      border-color: rgba(248, 113, 113, 0.4);
+      background: rgba(220, 38, 38, 0.14);
+    }
+
+    @media (max-width: 1120px) {
+      .map-split, .activity-split {
+        grid-template-columns: 1fr;
+      }
+      .groups-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .group-cell {
+        border-bottom: 1px solid var(--border-hairline);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-cell:nth-child(2n) {
+        border-right: none;
+      }
+      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-hairline);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner {
+        padding: 12px 16px;
+        gap: 16px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 14px;
+        flex: 1 1 auto;
+        min-width: 0;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .btn-primary-nav {
+        display: none;
+      }
+      .workspace {
+        padding: 16px 16px 36px;
+      }
+      .kpi-strip, .groups-strip {
+        grid-template-columns: 1fr;
+      }
+      .kpi-cell, .group-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .kpi-cell:last-child, .group-cell:last-child {
+        border-bottom: none;
+      }
+      .hero-controls {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    .trends-section {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .trends-three-col {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 24px;
+    }
+
+    .trends-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .trend-panel-body {
+      padding: 18px 24px;
+    }
+
+    .trend-bar-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 56px;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0;
+    }
+
+    .trend-bar-track {
+      height: 10px;
+      background: var(--bg-canvas);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .trend-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-radius: 999px;
+    }
+
+    .trend-bar-fill.warn {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+
+    .trend-bar-fill.danger {
+      background: linear-gradient(90deg, #dc2626, #f87171);
+    }
+
+    .feed-scroll {
+      overflow-x: auto;
+    }
+
+    .trend-cc {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .trend-flag {
+      width: 16px;
+      height: 12px;
+      border-radius: 2px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .trend-empty {
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .delta-up { color: var(--status-clean); font-weight: 600; }
+    .delta-down { color: var(--status-danger); font-weight: 600; }
+    .lock-bad { color: var(--status-danger); font-weight: 600; }
+    .hop-warn { color: var(--status-warn); font-weight: 600; }
+
+    .integrity-bar-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .integrity-bar-track {
+      width: 68px;
+      height: 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .integrity-bar-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+    }
+    .integrity-bar-fill.honest { background: linear-gradient(90deg, #16a34a, #4ade80); }
+    .integrity-bar-fill.hopped { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+    .trends-two-col .feed-scroll .data-table th,
+    .trends-two-col .feed-scroll .data-table td {
+      padding: 9px 14px;
+    }
+
+    @media (max-width: 1120px) {
+      .trends-three-col, .trends-two-col { grid-template-columns: 1fr; }
+    }
+
+    /* Site brand mark (favicon) & 3-column footer */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+      border-radius: 8px;
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+    .brand-mark:hover .brand-logo {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+    .site-footer {
+      margin-top: auto;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.72);
+      border-top: 1px solid var(--border-hairline);
+    }
+    .site-footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .site-footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .site-footer-heading {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .site-footer-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      width: fit-content;
+    }
+    .site-footer-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .site-footer-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 720px) {
+      .site-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 16px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand-mark" aria-label="Account Tracker" title="Account Tracker"><img src="./favicon.svg" alt="Account Tracker" class="brand-logo" width="32" height="32"></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./ladder.html?group=all&amp;view=ladder" class="nav-link-item">Ladder</a>
+        <a href="./profile.html" class="nav-link-item">Account Profile</a>
+        <a href="./article.html" class="nav-link-item">Articles</a>
+        <a href="./about.html" class="nav-link-item">About</a>
+      </nav>
+      <a href="./ladder.html" class="btn-primary-nav">Browse Ladder</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="syncBanner" class="feedback-banner" role="status">
+      <span id="syncBannerText"></span>
+      <button type="button" id="dismissSyncBanner" class="btn-secondary btn-sm">Dismiss</button>
+    </div>
+
+    <!-- Hero Summary + Lookup Panel -->
+    <section class="panel hero-panel">
+      <div class="hero-body">
+        <div class="hero-copy">
+          <h1 class="hero-title">Steam Account Region &amp; Ladder Intelligence</h1>
+          <p class="hero-lead">
+            Chronological store-region tracking, market eligibility audits, and library snapshots unified across Club 7000, RemGC, GamesCollectors, RemGCN, and SteamDB 1000.
+          </p>
+          <div class="hero-meta">
+            <a href="https://store.steampowered.com/subscriber_agreement/" target="_blank" rel="noopener noreferrer">Steam Subscriber Agreement §3A</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://partner.steamgames.com/doc/store/pricing#5" target="_blank" rel="noopener noreferrer">Steamworks Regional Pricing</a>
+            <span aria-hidden="true">·</span>
+            <a href="./about.html">Methodology &amp; Examples</a>
+            <span id="lastRefreshNote" style="display: none;"></span>
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <div class="search-wrap">
+            <input
+              type="text"
+              id="homeLookupInput"
+              class="input-field"
+              placeholder="Search SteamID64, name, or country..."
+              autocomplete="off"
+              aria-label="Search tracked Steam accounts"
+            >
+            <div id="homeLookupResults" class="search-results" role="listbox"></div>
+          </div>
+          <button type="button" id="syncBatchBtn" class="btn-secondary">Sync Live Batch</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-label">Unified Accounts</div>
+          <div class="kpi-value tabular" id="statTotalAccounts">-</div>
+          <div class="kpi-note tabular" id="statTotalNote">Loading datasets...</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Consistent Region</div>
+          <div class="kpi-value tabular" id="statCleanAccounts" style="color: var(--status-clean);">-</div>
+          <div class="kpi-note tabular" id="statCleanNote">-</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Region Hoppers</div>
+          <div class="kpi-value tabular" id="statHoppers" style="color: var(--status-danger);">-</div>
+          <div class="kpi-note tabular" id="statHoppersNote">-</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Locked / Banned</div>
+          <div class="kpi-value tabular" id="statRestricted" style="color: var(--status-danger);">-</div>
+          <div class="kpi-note tabular" id="statMarketNote">-</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map + Country Breakdown Split -->
+    <section class="map-split">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Global Region Distribution</h2>
+            <p class="panel-subtitle">Click any country marker to filter the unified ladder by store region</p>
+          </div>
+          <a href="./ladder.html" style="font-size: 0.84rem; font-weight: 500;">Open Full Ladder</a>
+        </div>
+        <div class="map-wrap">
+          <div id="accountsHeatmap"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Leading Store Countries</h2>
+            <p class="panel-subtitle" id="regionsCountNote">Distribution by current country code</p>
+          </div>
+          <button type="button" id="toggleRegionsBtn" class="btn-secondary btn-sm">Show All</button>
+        </div>
+        <div class="regions-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Country</th>
+                <th scope="col">Share</th>
+                <th scope="col" class="num-col">Accounts</th>
+              </tr>
+            </thead>
+            <tbody id="topRegionsBody">
+              <tr>
+                <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 24px;">Loading region breakdown...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regional Honesty & Non-Hopping Rankings -->
+    <div class="toolbar-between">
+      <div>
+        <h2 class="section-heading">Regional Integrity &amp; Non-Hopping Countries</h2>
+        <p class="panel-subtitle" id="regionHonestySummary" style="margin-top: 2px;">Loading country honesty statistics...</p>
+      </div>
+      <div class="segmented-bar" id="honestyMinBar" role="tablist" aria-label="Minimum accounts per region threshold">
+        <button type="button" class="seg-btn active" data-min="5">5+ accts</button>
+        <button type="button" class="seg-btn" data-min="15">15+ accts</button>
+        <button type="button" class="seg-btn" data-min="1">All regions</button>
+      </div>
+    </div>
+
+    <section class="activity-split">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">Most Honest Regions</h3>
+            <p class="panel-subtitle">Highest share of accounts with zero suspected or confirmed hops</p>
+          </div>
+          <span class="tabular" id="zeroHopBadge" style="font-size: 0.78rem; color: var(--status-clean); font-weight: 600;">-</span>
+        </div>
+        <div class="feed-scroll" style="max-height: 380px; overflow-y: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Country</th>
+                <th scope="col" class="num-col">Clean / Total</th>
+                <th scope="col" class="num-col" title="Suspect (1 hop) · Confirmed Hopper (2+ hops)">Susp · Hop</th>
+                <th scope="col" class="num-col">Clean %</th>
+              </tr>
+            </thead>
+            <tbody id="honestRegionsBody">
+              <tr>
+                <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 24px;">Loading region integrity...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">Highest Region-Hopping Countries</h3>
+            <p class="panel-subtitle">Countries with the largest share of suspected or confirmed hoppers</p>
+          </div>
+          <span class="tabular" id="hopHeavyNote" style="font-size: 0.78rem; color: var(--text-muted);">-</span>
+        </div>
+        <div class="feed-scroll" style="max-height: 380px; overflow-y: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Country</th>
+                <th scope="col" class="num-col">Clean / Total</th>
+                <th scope="col" class="num-col" title="Suspect (1 hop) · Confirmed Hopper (2+ hops)">Susp · Hop</th>
+                <th scope="col" class="num-col">Hopped %</th>
+              </tr>
+            </thead>
+            <tbody id="hoppyRegionsBody">
+              <tr>
+                <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 24px;">Loading region integrity...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Activity Section -->
+    <div class="toolbar-between">
+      <h2 class="section-heading">Notable Account Activity</h2>
+      <div class="segmented-bar" id="groupFilterBar" role="tablist" aria-label="Filter leaderboards by tracker group">
+        <button type="button" class="seg-btn active" data-group="all">All Groups</button>
+        <button type="button" class="seg-btn" data-group="remgc">RemGC</button>
+        <button type="button" class="seg-btn" data-group="gamescollectors">GamesCollectors</button>
+        <button type="button" class="seg-btn" data-group="club7000">Club 7000</button>
+        <button type="button" class="seg-btn" data-group="remgcn">RemGCN</button>
+        <button type="button" class="seg-btn" data-group="steamdb1000">SteamDB 1000</button>
+      </div>
+    </div>
+
+    <section class="activity-split">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">Top Region Hoppers</h3>
+            <p class="panel-subtitle">Accounts with the highest number of recorded region transitions</p>
+          </div>
+          <a href="./ladder.html?view=shame" style="font-size: 0.83rem;">View Shame List</a>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Account</th>
+              <th scope="col">Trail</th>
+              <th scope="col" class="num-col">Games</th>
+            </tr>
+          </thead>
+          <tbody id="topHoppersBody">
+            <tr>
+              <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 24px;">Loading top hoppers...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">Recent Region Changes</h3>
+            <p class="panel-subtitle">Most recently observed country transitions among confirmed hoppers</p>
+          </div>
+          <a href="./ladder.html?view=suspects" style="font-size: 0.83rem;">View Suspects</a>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Account</th>
+              <th scope="col">Latest Change</th>
+              <th scope="col" class="num-col">Date</th>
+            </tr>
+          </thead>
+          <tbody id="recentHoppersBody">
+            <tr>
+              <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 24px;">Loading recent changes...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tracked Groups Directory Strip -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Unified Tracker Collections</h2>
+          <p class="panel-subtitle">Merged Steam collector groups contributing to the database</p>
+        </div>
+        <a href="./profile.html" style="font-size: 0.84rem;">Open Profile Inspector</a>
+      </div>
+      <div class="groups-strip">
+        <a href="./ladder.html?group=remgc" class="group-cell">
+          <span class="group-name">RemGC</span>
+          <span class="group-count tabular" id="grpRemgc">-</span>
+          <span class="group-link-note">Open RemGC ladder</span>
+        </a>
+        <a href="./ladder.html?group=gamescollectors" class="group-cell">
+          <span class="group-name">GamesCollectors</span>
+          <span class="group-count tabular" id="grpGc">-</span>
+          <span class="group-link-note">Open GC ladder</span>
+        </a>
+        <a href="./ladder.html?group=club7000" class="group-cell">
+          <span class="group-name">Club 7000</span>
+          <span class="group-count tabular" id="grpC7k">-</span>
+          <span class="group-link-note">Open C7K ladder</span>
+        </a>
+        <a href="./ladder.html?group=remgcn" class="group-cell">
+          <span class="group-name">RemGCN</span>
+          <span class="group-count tabular" id="grpRemgcn">-</span>
+          <span class="group-link-note">Open RemGCN ladder</span>
+        </a>
+        <a href="./ladder.html?group=steamdb1000" class="group-cell">
+          <span class="group-name">SteamDB 1000</span>
+          <span class="group-count tabular" id="grpSteamdb">-</span>
+          <span class="group-link-note">Open SteamDB 1000 ladder</span>
+        </a>
+      </div>
+      <div style="overflow-x: auto; border-top: 1px solid var(--border-hairline);">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Collection</th>
+              <th scope="col" class="num-col">Accounts</th>
+              <th scope="col" class="num-col">Median Games</th>
+              <th scope="col" class="num-col">Multi-Region</th>
+              <th scope="col" class="num-col">Locked / Banned</th>
+            </tr>
+          </thead>
+          <tbody id="groupStatsBody">
+            <tr>
+              <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 18px;">Loading group statistics...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <!-- Live Sync Feeds & Region Trends (all feeds shown without tabs) -->
+    <div class="trends-section">
+      <div class="toolbar-between" style="margin-bottom: 0;">
+        <h2 class="section-heading">Latest Sync Feeds &amp; Trends</h2>
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+          <span style="font-size: 0.82rem; color: var(--text-muted);" id="trendsSummaryNote">Loading latest activity...</span>
+          <a href="./activity.html" style="font-size: 0.82rem; font-weight: 500; color: var(--accent);">View All Activity</a>
+          <a href="./api/feed.xml" target="_blank" rel="noopener noreferrer" style="font-size: 0.82rem; font-weight: 500; color: var(--accent);">RSS Feed</a>
+        </div>
+      </div>
+
+      <div class="trends-two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Latest Sync Region Changes</h3>
+              <p class="panel-subtitle">Store-region switches detected in the most recent refresh cycle</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+              <span class="tabular" style="font-size: 0.8rem; color: var(--text-muted);" id="feedRegionsCount">-</span>
+              <a href="./activity.html#regions" style="font-size: 0.8rem; font-weight: 600;">See all</a>
+            </div>
+          </div>
+          <div class="feed-scroll" id="feedRegionsWrap">
+            <div class="trend-empty">Loading region changes...</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Latest Sync Lock Updates</h3>
+              <p class="panel-subtitle">Account locks, disables, trade bans, and standing changes detected in the latest cycle</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+              <span class="tabular" style="font-size: 0.8rem; color: var(--text-muted);" id="feedLocksCount">-</span>
+              <a href="./activity.html#locks" style="font-size: 0.8rem; font-weight: 600;">See all</a>
+            </div>
+          </div>
+          <div class="feed-scroll" id="feedLocksWrap">
+            <div class="trend-empty">Loading lock updates...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trends-two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Notable Library Jumps</h3>
+              <p class="panel-subtitle">Largest owned game count swings observed in the latest cycle</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+              <span class="tabular" style="font-size: 0.8rem; color: var(--text-muted);" id="feedGamesCount">-</span>
+              <a href="./activity.html#games" style="font-size: 0.8rem; font-weight: 600;">See all</a>
+            </div>
+          </div>
+          <div class="feed-scroll" id="feedGamesWrap">
+            <div class="trend-empty">Loading library jumps...</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">New IDs Added</h3>
+              <p class="panel-subtitle">Most recently added SteamID64 accounts by first tracked date</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+              <span class="tabular" style="font-size: 0.8rem; color: var(--text-muted);" id="feedNewIdsCount">-</span>
+              <a href="./activity.html#new_ids" style="font-size: 0.8rem; font-weight: 600;">See all</a>
+            </div>
+          </div>
+          <div class="feed-scroll" id="feedNewIdsWrap">
+            <div class="trend-empty">Loading newly added IDs...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trends-three-col">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Top Hop Corridors</h3>
+              <p class="panel-subtitle">Most common country-to-country switches recorded</p>
+            </div>
+          </div>
+          <div class="feed-scroll" style="max-height: none;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Corridor</th>
+                  <th scope="col" class="num-col">Switches</th>
+                  <th scope="col" class="num-col">Avg. Delta</th>
+                </tr>
+              </thead>
+              <tbody id="homeCorridorsBody">
+                <tr><td colspan="3" class="trend-empty">Loading corridors...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Top Origin Countries</h3>
+              <p class="panel-subtitle">Countries accounts switched away from</p>
+            </div>
+          </div>
+          <div class="trend-panel-body" id="homeOriginsChart">
+            <div class="trend-empty">Loading...</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Top Destination Countries</h3>
+              <p class="panel-subtitle">Countries accounts switched into</p>
+            </div>
+          </div>
+          <div class="trend-panel-body" id="homeDestinationsChart">
+            <div class="trend-empty">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trends-two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Region Switches by Year</h3>
+              <p class="panel-subtitle">Historical volume of recorded country transitions</p>
+            </div>
+          </div>
+          <div class="trend-panel-body" id="homeYearlyChart">
+            <div class="trend-empty">Loading...</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Recent Monthly Activity</h3>
+              <p class="panel-subtitle">Latest 18 active months with recorded switches</p>
+            </div>
+          </div>
+          <div class="trend-panel-body" id="homeMonthlyChart">
+            <div class="trend-empty">Loading...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" aria-label="Site Footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Discord</h3>
+        <a href="https://discord.gg/GDNXsehQ4" class="site-footer-link" target="_blank" rel="noopener noreferrer">Join Discord -&gt;</a>
+        <p class="site-footer-desc">Community discussion, region alerts, and dataset updates.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Userscript</h3>
+        <a href="./rrgc.user.js" class="site-footer-link">Install rrgc.user.js -&gt;</a>
+        <p class="site-footer-desc">Store-region overlay for Steam-Tracker and SteamDB rankings.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">GitHub Repo</h3>
+        <a href="https://github.com/MalikRemgcRegion/MalikRemgcRegion.github.io" class="site-footer-link" target="_blank" rel="noopener noreferrer">MalikRemgcRegion.github.io -&gt;</a>
+        <p class="site-footer-desc">Public static build and compiled JSON snapshot repository.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/worldHeatmap.js"></script>
+  <script src="./js/dataClient.js"></script>
+  <script src="./js/getUser.js"></script>
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function fmtDate(ts) {
+        const n = Number(ts);
+        if (!n || Number.isNaN(n)) return '—';
+        const d = new Date(n * 1000);
+        return Number.isNaN(d.getTime()) ? '—' : d.toISOString().split('T')[0];
+      }
+
+      function fmtNum(n) {
+        return Number.isFinite(Number(n)) ? Number(n).toLocaleString('en-US') : '—';
+      }
+
+      function flagHtml(code) {
+        const cc = String(code || '').trim().toUpperCase();
+        if (!cc || cc === 'ZZ') {
+          return '<span class="trend-cc">Unknown</span>';
+        }
+        if (!/^[A-Z]{2}$/.test(cc)) {
+          return `<span class="trend-cc">${esc(cc)}</span>`;
+        }
+        return `<span class="trend-cc"><img class="trend-flag" src="https://flagcdn.com/w20/${cc.toLowerCase()}.png" alt="${esc(cc)}" loading="lazy">${esc(cc)}</span>`;
+      }
+
+      function renderBars(elId, items, labelKey, barCls, isCountry) {
+        const el = $(elId);
+        if (!Array.isArray(items) || !items.length) {
+          el.innerHTML = '<div class="trend-empty">No data available yet.</div>';
+          return;
+        }
+        const max = Math.max(...items.map((x) => Number(x.count) || 0), 1);
+        el.innerHTML = items.map((item) => {
+          const val = Number(item.count) || 0;
+          const pct = Math.max(2, Math.round((val / max) * 100));
+          const lbl = isCountry
+            ? flagHtml(item[labelKey])
+            : `<span class="tabular" style="font-size:0.8rem;color:var(--text-primary);">${esc(item[labelKey])}</span>`;
+          return `
+            <div class="trend-bar-row">
+              <div>${lbl}</div>
+              <div class="trend-bar-track"><div class="trend-bar-fill ${barCls}" style="width:${pct}%;"></div></div>
+              <div class="tabular" style="text-align:right;font-size:0.82rem;color:var(--text-secondary);">${fmtNum(val)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function loadActivityAndTrends() {
+        try {
+          const data = await window.TrackerAPI.get('api/activity');
+          const totals = data.totals || {};
+          const changes = data.recent_changes || {};
+          const refreshDate = data.last_refresh_at ? window.TrackerAPI.formatRelativeUpdate(data.last_refresh_at) : '';
+          const avgTxt = totals.avg_hop_delta !== null && totals.avg_hop_delta !== undefined ? ` · Avg +${fmtNum(totals.avg_hop_delta)} games/hop` : '';
+          $('trendsSummaryNote').textContent = `${fmtNum(totals.total_region_hops)} total hops${avgTxt}${refreshDate ? ` · Synced ${refreshDate}` : ''}`;
+
+          const MAX_SYNC_PREVIEW = 7;
+
+          const regRows = changes.region_changes || [];
+          const regShown = regRows.slice(0, MAX_SYNC_PREVIEW);
+          $('feedRegionsCount').textContent = regRows.length > MAX_SYNC_PREVIEW
+            ? `Showing ${MAX_SYNC_PREVIEW} of ${fmtNum(regRows.length)}`
+            : `${fmtNum(regRows.length)} entries`;
+          $('feedRegionsWrap').innerHTML = regShown.length
+            ? `<table class="data-table">
+                <thead><tr><th>Date</th><th>Account</th><th>Transition</th><th class="num-col">Games</th><th class="num-col">Regions</th></tr></thead>
+                <tbody>${regShown.map((ev) => {
+                  const name = ev.persona_name && ev.persona_name !== ev.id ? ev.persona_name : ev.id;
+                  return `<tr>
+                    <td class="tabular">${esc(fmtDate(ev.timestamp))}</td>
+                    <td><a href="./profile.html?id=${encodeURIComponent(ev.id)}" style="font-weight:600;color:var(--text-primary);">${esc(name)}</a><div class="tabular" style="font-size:0.74rem;color:var(--text-muted);">${esc(ev.id)}</div></td>
+                    <td>${flagHtml(ev.from_region)} <span style="color:var(--text-muted);margin:0 4px;">→</span> ${flagHtml(ev.to_region)}</td>
+                    <td class="num-col tabular">${fmtNum(ev.owned_games_count ?? ev.game_count)}</td>
+                    <td class="num-col tabular hop-warn">${fmtNum(ev.hop_count || 2)}</td>
+                  </tr>`;
+                }).join('')}</tbody>
+              </table>`
+            : '<div class="trend-empty">No region changes recorded in the latest refresh.</div>';
+
+          const lockRows = changes.lock_changes || [];
+          const lockShown = lockRows.slice(0, MAX_SYNC_PREVIEW);
+          $('feedLocksCount').textContent = lockRows.length > MAX_SYNC_PREVIEW
+            ? `Showing ${MAX_SYNC_PREVIEW} of ${fmtNum(lockRows.length)}`
+            : `${fmtNum(lockRows.length)} entries`;
+          $('feedLocksWrap').innerHTML = lockShown.length
+            ? `<table class="data-table">
+                <thead><tr><th>Date</th><th>Account</th><th>Status Change</th><th>Region</th><th class="num-col">Games</th></tr></thead>
+                <tbody>${lockShown.map((ev) => {
+                  const name = ev.persona_name && ev.persona_name !== ev.id ? ev.persona_name : ev.id;
+                  const cls = ev.is_lock ? 'lock-bad' : 'delta-up';
+                  return `<tr>
+                    <td class="tabular">${esc(fmtDate(ev.timestamp))}</td>
+                    <td><a href="./profile.html?id=${encodeURIComponent(ev.id)}" style="font-weight:600;color:var(--text-primary);">${esc(name)}</a><div class="tabular" style="font-size:0.74rem;color:var(--text-muted);">${esc(ev.id)}</div></td>
+                    <td><span style="color:var(--text-muted);">${esc(ev.prev_status || 'Unlocked')}</span> → <span class="${cls}">${esc(ev.next_status || 'Unlocked')}</span></td>
+                    <td>${flagHtml(ev.current_region)}</td>
+                    <td class="num-col tabular">${fmtNum(ev.game_count)}</td>
+                  </tr>`;
+                }).join('')}</tbody>
+              </table>`
+            : '<div class="trend-empty">No account lock updates recorded in the latest refresh.</div>';
+
+          const gameRows = changes.notable_game_changes || [];
+          const gameShown = gameRows.slice(0, MAX_SYNC_PREVIEW);
+          $('feedGamesCount').textContent = gameRows.length > MAX_SYNC_PREVIEW
+            ? `Showing ${MAX_SYNC_PREVIEW} of ${fmtNum(gameRows.length)}`
+            : `${fmtNum(gameRows.length)} entries`;
+          $('feedGamesWrap').innerHTML = gameShown.length
+            ? `<table class="data-table">
+                <thead><tr><th>Date</th><th>Account</th><th>Region</th><th class="num-col">Previous</th><th class="num-col">Current</th><th class="num-col">Delta</th></tr></thead>
+                <tbody>${gameShown.map((ev) => {
+                  const name = ev.persona_name && ev.persona_name !== ev.id ? ev.persona_name : ev.id;
+                  const d = Number(ev.delta) || 0;
+                  const cls = d >= 0 ? 'delta-up' : 'delta-down';
+                  return `<tr>
+                    <td class="tabular">${esc(fmtDate(ev.timestamp))}</td>
+                    <td><a href="./profile.html?id=${encodeURIComponent(ev.id)}" style="font-weight:600;color:var(--text-primary);">${esc(name)}</a><div class="tabular" style="font-size:0.74rem;color:var(--text-muted);">${esc(ev.id)}</div></td>
+                    <td>${flagHtml(ev.current_region)}</td>
+                    <td class="num-col tabular">${fmtNum(ev.prev_games)}</td>
+                    <td class="num-col tabular">${fmtNum(ev.new_games)}</td>
+                    <td class="num-col tabular ${cls}">${d > 0 ? `+${fmtNum(d)}` : fmtNum(d)}</td>
+                  </tr>`;
+                }).join('')}</tbody>
+              </table>`
+            : '<div class="trend-empty">No notable library jumps recorded in the latest refresh.</div>';
+
+          let newIdRows = Array.isArray(changes.new_accounts) ? changes.new_accounts : [];
+          if (!newIdRows.length) {
+            try {
+              const accPayload = await window.TrackerAPI.get('api/accounts?limit=10000');
+              const rows = Array.isArray(accPayload.accounts) ? accPayload.accounts : [];
+              newIdRows = rows
+                .map((a) => ({
+                  id: String(a.id),
+                  persona_name: a.persona_name || String(a.id),
+                  current_region: a.current_region || 'ZZ',
+                  game_count: Number(a.game_count) || 0,
+                  owned_games_count: a.owned_games_count ?? null,
+                  groups: Array.isArray(a.groups) ? a.groups : [],
+                  timestamp: Array.isArray(a.timestamps) && a.timestamps.length ? Number(a.timestamps[0]) || 0 : 0
+                }))
+                .filter((a) => a.timestamp > 0)
+                .sort((a, b) => b.timestamp - a.timestamp || a.id.localeCompare(b.id))
+                .slice(0, 50);
+            } catch {
+              // ignore fallback error
+            }
+          }
+          const newIdShown = newIdRows.slice(0, MAX_SYNC_PREVIEW);
+          const groupLabels = {
+            remgc: 'RemGC',
+            gamescollectors: 'GamesCollectors',
+            club7000: 'Club 7000',
+            remgcn: 'RemGCN',
+            steamdb1000: 'SteamDB 1000'
+          };
+          $('feedNewIdsCount').textContent = newIdRows.length > MAX_SYNC_PREVIEW
+            ? `Showing ${MAX_SYNC_PREVIEW} of ${fmtNum(newIdRows.length)}`
+            : `${fmtNum(newIdRows.length)} entries`;
+          $('feedNewIdsWrap').innerHTML = newIdShown.length
+            ? `<table class="data-table">
+                <thead><tr><th>Date</th><th>Account</th><th>Region</th><th>Groups</th><th class="num-col">Games</th></tr></thead>
+                <tbody>${newIdShown.map((ev) => {
+                  const name = ev.persona_name && ev.persona_name !== ev.id ? ev.persona_name : ev.id;
+                  const groups = Array.isArray(ev.groups) && ev.groups.length
+                    ? ev.groups.map((g) => groupLabels[g] || g).join(', ')
+                    : '—';
+                  return `<tr>
+                    <td class="tabular">${esc(fmtDate(ev.timestamp))}</td>
+                    <td><a href="./profile.html?id=${encodeURIComponent(ev.id)}" style="font-weight:600;color:var(--text-primary);">${esc(name)}</a><div class="tabular" style="font-size:0.74rem;color:var(--text-muted);">${esc(ev.id)}</div></td>
+                    <td>${flagHtml(ev.current_region)}</td>
+                    <td style="font-size:0.78rem;color:var(--text-secondary);">${esc(groups)}</td>
+                    <td class="num-col tabular">${fmtNum(ev.owned_games_count ?? ev.game_count)}</td>
+                  </tr>`;
+                }).join('')}</tbody>
+              </table>`
+            : '<div class="trend-empty">No newly added IDs recorded yet.</div>';
+
+          const corridors = data.top_corridors || [];
+          $('homeCorridorsBody').innerHTML = corridors.length
+            ? corridors.map((c) => `
+                <tr>
+                  <td>${flagHtml(c.from)} <span style="color:var(--text-muted);margin:0 4px;">→</span> ${flagHtml(c.to)}</td>
+                  <td class="num-col tabular" style="color:var(--text-primary);font-weight:600;">${fmtNum(c.count)}</td>
+                  <td class="num-col tabular">${c.avg_delta !== null && c.avg_delta !== undefined ? `+${fmtNum(c.avg_delta)}` : '—'}</td>
+                </tr>
+              `).join('')
+            : '<tr><td colspan="3" class="trend-empty">No transition data available.</td></tr>';
+
+          renderBars('homeOriginsChart', data.top_origins || [], 'code', 'warn', true);
+          renderBars('homeDestinationsChart', data.top_destinations || [], 'code', 'danger', true);
+          renderBars('homeYearlyChart', data.yearly_changes || [], 'year', '', false);
+          renderBars('homeMonthlyChart', data.monthly_changes || [], 'month', '', false);
+
+          regionIntegrityRows = Array.isArray(data.region_integrity) ? data.region_integrity : [];
+          renderRegionIntegrity();
+
+          const groupStats = data.group_stats || [];
+          const groupStatsEl = $('groupStatsBody');
+          if (groupStatsEl) {
+            groupStatsEl.innerHTML = groupStats.length
+              ? groupStats.map((g) => `
+                  <tr>
+                    <td><a href="./ladder.html?group=${encodeURIComponent(g.key)}" style="font-weight:600;color:var(--text-primary);">${esc(g.label)}</a></td>
+                    <td class="num-col tabular">${fmtNum(g.count)}</td>
+                    <td class="num-col tabular" style="color:var(--accent);">${fmtNum(g.median_games)}</td>
+                    <td class="num-col tabular">${fmtNum(g.multi_region_count)} <span style="color:var(--text-muted);font-size:0.78rem;">(${g.multi_region_pct}%)</span></td>
+                    <td class="num-col tabular" style="color:var(--status-danger);">${fmtNum(g.locked_count)} <span style="color:var(--text-muted);font-size:0.78rem;">(${g.locked_pct}%)</span></td>
+                  </tr>
+                `).join('')
+              : '<tr><td colspan="5" class="trend-empty">No group statistics available.</td></tr>';
+          }
+        } catch (err) {
+          $('trendsSummaryNote').textContent = `Could not load trends: ${err.message}`;
+        }
+      }
+
+      let regionIntegrityRows = [];
+      let honestyMinAccounts = 5;
+
+      function localFlagHtml(code) {
+        const cc = String(code || '').trim().toUpperCase();
+        if (!cc || cc === 'ZZ') {
+          return '<span class="tabular" style="font-weight:600;">Unknown</span>';
+        }
+        if (!/^[A-Z]{2}$/.test(cc)) {
+          return `<span class="tabular" style="font-weight:600;">${esc(cc)}</span>`;
+        }
+        return `<img src="./assets/cc_flags/png_16px/${encodeURIComponent(cc.toLowerCase())}.png" alt="${esc(cc)}" class="inline-flag" onerror="this.style.display='none'"><span class="tabular" style="font-weight:600;">${esc(cc)}</span>`;
+      }
+
+      function renderRegionIntegrity() {
+        const honestBody = $('honestRegionsBody');
+        const hoppyBody = $('hoppyRegionsBody');
+        if (!honestBody || !hoppyBody) return;
+
+        const pool = regionIntegrityRows.filter((r) => (Number(r.touched_count) || 0) >= honestyMinAccounts);
+        const zeroHop = pool
+          .filter((r) => (Number(r.suspect_count) || 0) === 0 && (Number(r.hopper_count) || 0) === 0)
+          .sort((a, b) => b.touched_count - a.touched_count || a.code.localeCompare(b.code));
+
+        $('zeroHopBadge').textContent = `${zeroHop.length} zero-hop (${honestyMinAccounts}+ accts)`;
+        $('hopHeavyNote').textContent = `${pool.length} regions shown`;
+        $('regionHonestySummary').textContent = zeroHop.length
+          ? `${zeroHop.length} region${zeroHop.length === 1 ? '' : 's'} with ${honestyMinAccounts}+ accounts have 0 suspected or confirmed hops: ${zeroHop.slice(0, 6).map((r) => `${r.code === 'ZZ' ? 'Unknown' : r.code} (${r.touched_count})`).join(', ')}`
+          : `No regions with ${honestyMinAccounts}+ accounts have 0 recorded changes.`;
+
+        if (!pool.length) {
+          honestBody.innerHTML = '<tr><td colspan="4" class="trend-empty">No regions match this threshold.</td></tr>';
+          hoppyBody.innerHTML = '<tr><td colspan="4" class="trend-empty">No regions match this threshold.</td></tr>';
+          return;
+        }
+
+        const mostHonest = pool
+          .slice()
+          .sort((a, b) => b.clean_pct - a.clean_pct || b.touched_count - a.touched_count || a.code.localeCompare(b.code))
+          .slice(0, 20);
+
+        const mostHoppy = pool
+          .slice()
+          .sort((a, b) => a.clean_pct - b.clean_pct || (b.suspect_count + b.hopper_count) - (a.suspect_count + a.hopper_count) || a.code.localeCompare(b.code))
+          .slice(0, 20);
+
+        const renderRow = (r, isHopMode) => {
+          const pct = isHopMode
+            ? Number((100 - (Number(r.clean_pct) || 0)).toFixed(1))
+            : Number((Number(r.clean_pct) || 0).toFixed(1));
+          const sus = Number(r.suspect_count) || 0;
+          const hop = Number(r.hopper_count) || 0;
+          const isPerfect = sus === 0 && hop === 0;
+          const changeCell = isPerfect
+            ? '<span style="color: var(--status-clean); font-weight: 600;">0 · 0</span>'
+            : `<span style="color: ${sus > 0 ? 'var(--status-warn)' : 'var(--text-muted)'};">${fmtNum(sus)}</span> <span style="color:var(--text-muted);">·</span> <span style="color: ${hop > 0 ? 'var(--status-danger)' : 'var(--text-muted)'}; font-weight: ${hop > 0 ? '600' : '400'};">${fmtNum(hop)}</span>`;
+          const pctColor = isHopMode
+            ? (pct >= 30 ? 'var(--status-danger)' : 'var(--status-warn)')
+            : (isPerfect ? 'var(--status-clean)' : 'var(--text-primary)');
+
+          return `
+            <tr>
+              <td><a href="./ladder.html?cc=${encodeURIComponent(r.code)}" style="color: var(--text-primary);">${localFlagHtml(r.code)}</a></td>
+              <td class="num-col tabular">${fmtNum(r.clean_count)} <span style="color: var(--text-muted);">/ ${fmtNum(r.touched_count)}</span></td>
+              <td class="num-col tabular">${changeCell}</td>
+              <td class="num-col tabular">
+                <div class="integrity-bar-wrap">
+                  <span class="integrity-bar-track"><span class="integrity-bar-fill ${isHopMode ? 'hopped' : 'honest'}" style="width: ${Math.max(0, Math.min(100, pct))}%;"></span></span>
+                  <span style="min-width: 44px; font-weight: 600; color: ${pctColor};">${pct.toFixed(1)}%</span>
+                </div>
+              </td>
+            </tr>
+          `;
+        };
+
+        honestBody.innerHTML = mostHonest.map((r) => renderRow(r, false)).join('');
+        hoppyBody.innerHTML = mostHoppy.map((r) => renderRow(r, true)).join('');
+      }
+
+      const honestyBar = $('honestyMinBar');
+      if (honestyBar) {
+        honestyBar.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-min]');
+          if (!btn) return;
+          honestyMinAccounts = Number(btn.dataset.min) || 5;
+          honestyBar.querySelectorAll('button[data-min]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderRegionIntegrity();
+        });
+      }
+
+      loadActivityAndTrends();
+    })();
+  </script>
+  <script src="./js/quickSearch.js"></script>
+</body>
+</html>

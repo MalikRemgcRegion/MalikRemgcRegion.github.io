@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Page Not Found | Account Tracker</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #162032;
+      --border-hairline: #223047;
+      --border-strong: #314361;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: rgba(11, 17, 32, 0.92);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-mark {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-mark:hover { text-decoration: none; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+    }
+
+    .nav-link-item {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .nav-link-item:hover { color: var(--text-primary); text-decoration: none; }
+
+    .btn-primary-nav {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #0b1120;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-primary-nav:hover { background: #7dd3fc; text-decoration: none; }
+
+    .workspace {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      text-align: center;
+    }
+
+    .code {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 auto 28px;
+      max-width: 480px;
+      color: var(--text-secondary);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover { background: #7dd3fc; text-decoration: none; }
+
+    .btn-secondary {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover { background: #1c2940; text-decoration: none; }
+
+    /* Site brand mark (favicon) & 3-column footer */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+      border-radius: 8px;
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+    .brand-mark:hover .brand-logo {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+    .site-footer {
+      margin-top: auto;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.72);
+      border-top: 1px solid var(--border-hairline);
+    }
+    .site-footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .site-footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .site-footer-heading {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .site-footer-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      width: fit-content;
+    }
+    .site-footer-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .site-footer-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 720px) {
+      .site-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 16px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand-mark" aria-label="Account Tracker" title="Account Tracker"><img src="/favicon.svg" alt="Account Tracker" class="brand-logo" width="32" height="32"></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/ladder.html?group=all&amp;view=ladder" class="nav-link-item">Ladder</a>
+        <a href="/profile.html" class="nav-link-item">Account Profile</a>
+        <a href="/article.html" class="nav-link-item">Articles</a>
+        <a href="/about.html" class="nav-link-item">About</a>
+      </nav>
+      <a href="/ladder.html" class="btn-primary-nav">Browse Ladder</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel">
+      <div class="code">Error 404</div>
+      <h1>Page not found</h1>
+      <p>This page may have been moved or removed. Use the links below to head back to the tracker, ladder, or profile inspector.</p>
+      <div class="actions">
+        <a href="/" class="btn-primary">Back to Home</a>
+        <a href="/ladder.html" class="btn-secondary">Open Ladder</a>
+        <a href="/profile.html" class="btn-secondary">Inspect Profile</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site Footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Discord</h3>
+        <a href="https://discord.gg/GDNXsehQ4" class="site-footer-link" target="_blank" rel="noopener noreferrer">Join Discord -&gt;</a>
+        <p class="site-footer-desc">Community discussion, region alerts, and dataset updates.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Userscript</h3>
+        <a href="/rrgc.user.js" class="site-footer-link">Install rrgc.user.js -&gt;</a>
+        <p class="site-footer-desc">Store-region overlay for Steam-Tracker and SteamDB rankings.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">GitHub Repo</h3>
+        <a href="https://github.com/MalikRemgcRegion/MalikRemgcRegion.github.io" class="site-footer-link" target="_blank" rel="noopener noreferrer">MalikRemgcRegion.github.io -&gt;</a>
+        <p class="site-footer-desc">Public static build and compiled JSON snapshot repository.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

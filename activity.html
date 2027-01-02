@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Latest Sync Activity | Account Tracker</title>
+  <meta name="description" content="Complete latest Steam refresh cycle log: all region transitions, account lock updates, and notable library changes.">
+  <link rel="canonical" href="https://malikremgcregion.github.io/activity.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Account Tracker">
+  <meta property="og:url" content="https://malikremgcregion.github.io/activity.html">
+  <meta property="og:title" content="Latest Sync Activity | Account Tracker">
+  <meta property="og:description" content="Full log of Steam store-region transitions, account lock standing updates, newly added IDs, and notable library changes from the latest sync cycle.">
+  <meta property="og:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Latest Sync Activity | Account Tracker">
+  <meta name="twitter:description" content="Full log of Steam store-region transitions, account lock standing updates, newly added IDs, and notable library changes from the latest sync cycle.">
+  <meta name="twitter:image" content="https://malikremgcregion.github.io/assets/og-card.jpg">
+  <meta name="twitter:image:alt" content="World map showing Steam store-region trajectories and regional collector nodes">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Latest Sync Activity | Account Tracker",
+    "url": "https://malikremgcregion.github.io/activity.html",
+    "description": "Complete log of Steam store-region changes, lock updates, and library jumps from the latest sync cycle.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Account Tracker",
+      "url": "https://malikremgcregion.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #162032;
+      --bg-hover: #1c2940;
+      --border-hairline: #223047;
+      --border-strong: #314361;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --status-clean: #4ade80;
+      --status-warn: #fbbf24;
+      --status-danger: #f87171;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color var(--transition-fast); }
+    a:hover { color: #7dd3fc; text-decoration: underline; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand-mark { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; flex-shrink: 0; }
+    .brand-mark:hover { color: var(--text-primary); text-decoration: none; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; overflow-x: auto; }
+    .nav-link-item {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-link-item.active, .nav-link-item:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .btn-primary-nav {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b1120;
+      background: var(--accent);
+      border-radius: var(--radius-md);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-primary-nav:hover { background: #7dd3fc; color: #0b1120; text-decoration: none; }
+
+    .workspace { max-width: 1420px; margin: 0 auto; padding: 24px 24px 56px; display: flex; flex-direction: column; gap: 24px; }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .header-body {
+      padding: 22px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .page-title { margin: 0 0 4px; font-size: 1.45rem; font-weight: 700; color: var(--text-primary); }
+    .page-subtitle { margin: 0; font-size: 0.86rem; color: var(--text-secondary); }
+
+    .controls-row {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .segmented-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn.active { background: var(--bg-elevated); color: var(--accent); font-weight: 600; }
+
+    .input-ctrl {
+      height: 36px;
+      width: 260px;
+      padding: 0 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }
+    .input-ctrl:focus { border-color: var(--accent); background: var(--bg-elevated); }
+
+    .panel-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--text-primary); }
+    .panel-subtitle { margin: 2px 0 0; font-size: 0.82rem; color: var(--text-secondary); }
+
+    .table-scroll { width: 100%; overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .data-table th {
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 11px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.02);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+    }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+    .data-table tbody tr:hover td { background: var(--bg-hover); }
+    .num-col { text-align: right !important; }
+
+    .inline-flag { width: 16px; height: 12px; object-fit: cover; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+    .delta-up { color: var(--status-clean); font-weight: 600; }
+    .delta-down { color: var(--status-danger); font-weight: 600; }
+    .lock-bad { color: var(--status-danger); font-weight: 600; }
+    .hop-warn { color: var(--status-warn); font-weight: 600; }
+    .empty-msg { padding: 28px 20px; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 12px 16px; gap: 14px; }
+      .nav-links { gap: 14px; flex: 1 1 auto; min-width: 0; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .btn-primary-nav { display: none; }
+      .workspace { padding: 16px 14px 36px; }
+      .input-ctrl { width: 100%; }
+    }
+
+    /* Site brand mark (favicon) & 3-column footer */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+      border-radius: 8px;
+      transition: transform 160ms ease, filter 160ms ease;
+    }
+    .brand-mark:hover .brand-logo {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+    .site-footer {
+      margin-top: auto;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.72);
+      border-top: 1px solid var(--border-hairline);
+    }
+    .site-footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .site-footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .site-footer-heading {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .site-footer-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      width: fit-content;
+    }
+    .site-footer-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .site-footer-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 720px) {
+      .site-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 16px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand-mark" aria-label="Account Tracker" title="Account Tracker"><img src="./favicon.svg" alt="Account Tracker" class="brand-logo" width="32" height="32"></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./ladder.html?group=all&amp;view=ladder" class="nav-link-item">Ladder</a>
+        <a href="./profile.html" class="nav-link-item">Account Profile</a>
+        <a href="./article.html" class="nav-link-item">Articles</a>
+        <a href="./about.html" class="nav-link-item">About</a>
+      </nav>
+      <a href="./ladder.html" class="btn-primary-nav">Browse Ladder</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel">
+      <div class="header-body">
+        <div>
+          <h1 class="page-title">Latest Sync Activity Log</h1>
+          <p class="page-subtitle" id="syncMetaNote">Loading latest refresh cycle...</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <a href="./api/feed.xml" target="_blank" rel="noopener noreferrer" style="font-size: 0.84rem; font-weight: 500;">RSS Feed</a>
+          <a href="./" style="font-size: 0.84rem; font-weight: 500;">← Back to Dashboard</a>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="segmented-bar" id="feedTabBar" role="tablist" aria-label="Filter sync feeds">
+          <button type="button" class="seg-btn active" data-tab="all">All Feeds</button>
+          <button type="button" class="seg-btn" data-tab="regions" id="tabRegions">Region Changes</button>
+          <button type="button" class="seg-btn" data-tab="locks" id="tabLocks">Lock Updates</button>
+          <button type="button" class="seg-btn" data-tab="games" id="tabGames">Library Jumps</button>
+          <button type="button" class="seg-btn" data-tab="new_ids" id="tabNewIds">New IDs Added</button>
+        </div>
+        <input type="text" id="activitySearchInput" class="input-ctrl" placeholder="Filter SteamID64, name, or region..." aria-label="Filter sync entries">
+      </div>
+    </section>
+
+    <section class="panel" id="regions">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Latest Sync Region Changes</h2>
+          <p class="panel-subtitle">Store-region switches detected in the most recent refresh cycle</p>
+        </div>
+        <span class="tabular" id="regionsCount" style="font-size: 0.82rem; color: var(--text-muted);">-</span>
+      </div>
+      <div class="table-scroll" id="regionsWrap">
+        <div class="empty-msg">Loading region changes...</div>
+      </div>
+    </section>
+
+    <section class="panel" id="locks">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Latest Sync Lock Updates</h2>
+          <p class="panel-subtitle">Account locks, disables, trade bans, and standing changes detected in the latest cycle</p>
+        </div>
+        <span class="tabular" id="locksCount" style="font-size: 0.82rem; color: var(--text-muted);">-</span>
+      </div>
+      <div class="table-scroll" id="locksWrap">
+        <div class="empty-msg">Loading lock updates...</div>
+      </div>
+    </section>
+
+    <section class="panel" id="games">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Notable Library Jumps</h2>
+          <p class="panel-subtitle">Largest owned game count swings observed in the latest cycle</p>
+        </div>
+        <span class="tabular" id="gamesCount" style="font-size: 0.82rem; color: var(--text-muted);">-</span>
+      </div>
+      <div class="table-scroll" id="gamesWrap">
+        <div class="empty-msg">Loading library jumps...</div>
+      </div>
+    </section>
+
+    <section class="panel" id="new_ids">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">New IDs Added</h2>
+          <p class="panel-subtitle">Most recently added SteamID64 accounts sorted by first tracked date</p>
+        </div>
+        <span class="tabular" id="newIdsCount" style="font-size: 0.82rem; color: var(--text-muted);">-</span>
+      </div>
+      <div class="table-scroll" id="newIdsWrap">
+        <div class="empty-msg">Loading newly added IDs...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site Footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Discord</h3>
+        <a href="https://discord.gg/GDNXsehQ4" class="site-footer-link" target="_blank" rel="noopener noreferrer">Join Discord -&gt;</a>
+        <p class="site-footer-desc">Community discussion, region alerts, and dataset updates.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">Userscript</h3>
+        <a href="./rrgc.user.js" class="site-footer-link">Install rrgc.user.js -&gt;</a>
+        <p class="site-footer-desc">Store-region overlay for Steam-Tracker and SteamDB rankings.</p>
+      </div>
+      <div class="site-footer-col">
+        <h3 class="site-footer-heading">GitHub Repo</h3>
+        <a href="https://github.com/MalikRemgcRegion/MalikRemgcRegion.github.io" class="site-footer-link" target="_blank" rel="noopener noreferrer">MalikRemgcRegion.github.io -&gt;</a>
+        <p class="site-footer-desc">Public static build and compiled JSON snapshot repository.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/dataClient.js"></script>
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const state = {
+        regions: [],
+        locks: [],
+        games: [],
+        newIds: [],
+        tab: 'all',
+        query: ''
+      };
+
+      const GROUP_LABELS = {
+        remgc: 'RemGC',
+        gamescollectors: 'GamesCollectors',
+        club7000: 'Club 7000',
+        remgcn: 'RemGCN',
+        steamdb1000: 'SteamDB 1000'
+      };
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function fmtDate(ts) {
+        const n = Number(ts);
+        if (!n || Number.isNaN(n)) return '—';
+        const d = new Date(n * 1000);
+        return Number.isNaN(d.getTime()) ? '—' : d.toISOString().split('T')[0];
+      }
+
+      function fmtNum(n) {
+        return Number.isFinite(Number(n)) ? Number(n).toLocaleString('en-US') : '—';
+      }
+
+      function flagHtml(code) {
+        const cc = String(code || '').trim().toUpperCase();
+        if (!cc || cc === 'ZZ') {
+          return '<span class="tabular" style="font-weight: 600;">Unknown</span>';
+        }
+        if (!/^[A-Z]{2}$/.test(cc)) {
+          return `<span class="tabular" style="font-weight: 600;">${esc(cc)}</span>`;
+        }
+        return `<span class="tabular" style="font-weight: 600; white-space: nowrap;"><img class="inline-flag" src="./assets/cc_flags/png_16px/${encodeURIComponent(cc.toLowerCase())}.png" alt="${esc(cc)}" onerror="this.style.display='none'">${esc(cc)}</span>`;
+      }
+
+      function normalizeTab(val) {
+        const v = String(val || '').trim().toLowerCase();
+        if (v === 'regions' || v === 'locks' || v === 'games') return v;
+        if (v === 'new_ids' || v === 'new-ids' || v === 'newids') return 'new_ids';
+        return '';
+      }
+
+      function readInitialTab() {
+        const hash = normalizeTab(window.location.hash.replace(/^#/, ''));
+        if (hash) {
+          state.tab = hash;
+        }
+        const params = new URLSearchParams(window.location.search);
+        const feed = normalizeTab(params.get('feed'));
+        if (feed) {
+          state.tab = feed;
+        }
+        syncTabs();
+      }
+
+      function syncTabs() {
+        document.querySelectorAll('#feedTabBar .seg-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === state.tab);
+        });
+        $('regions').classList.toggle('hidden', state.tab !== 'all' && state.tab !== 'regions');
+        $('locks').classList.toggle('hidden', state.tab !== 'all' && state.tab !== 'locks');
+        $('games').classList.toggle('hidden', state.tab !== 'all' && state.tab !== 'games');
+        $('new_ids').classList.toggle('hidden', state.tab !== 'all' && state.tab !== 'new_ids');
+      }
+
+      function matchesQuery(ev) {
+        if (!state.query) return true;
+        const q = state.query;
+        const groupText = Array.isArray(ev.groups)
+          ? ev.groups.map((g) => `${g} ${GROUP_LABELS[g] || ''}`).join(' ')
+          : '';
+        return [
+          ev.id,
+          ev.persona_name,
+          ev.from_region,
+          ev.to_region,
+          ev.current_region,
+          ev.prev_status,
+          ev.next_status,
+          groupText
+        ].some((v) => {
+          const s = String(v || '').toLowerCase();
+          return s.includes(q) || (s === 'zz' && 'unknown'.includes(q));
+        });
+      }
+
+      function renderAll() {
+        const regRows = state.regions.filter(matchesQuery);
+        $('regionsCount').textContent = `${fmtNum(regRows.length)} entries`;
+        $('regionsWrap').innerHTML = regRows.length
+          ? `<table class="data-table">
+              <thead><tr><th>Date</th><th>Account</th><th>Transition</th><th class="num-col">Games</th><th class="num-col">Regions</th></tr></thead>
+              <tbody>${regRows.map((ev) => {
+                const name = ev.persona_name && ev.persona_name !== ev.id ? ev.persona_name : ev.id;
+                return `<tr>
+                  <td class="tabular">${esc(fmtDate(ev.timestamp))}</td>
+                  <td><a href="./profile.html?id=${encodeURIComponent(ev.id)}" style="font-weight:600;color:var(--text-primary);">${esc(name)}</a><div class="tabular" style="font-size:0.74rem;color:var(--text-muted);">${esc(ev.id)}</div></td>
+                  <td>${flagHtml(ev.from_region)} <span style="color:var(--text-muted);margin:0 4px;">→</span> ${flagHtml(ev.to_region)}</td>
+                  <td class="num-col tabular">${fmtNum(ev.owned_games_count ?? ev.game_count)}</td>
+                  <td class="num-col tabular hop-warn">${fmtNum(ev.hop_count || 2)}</td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table>`
+          : '<div class="empty-msg">No matching region changes found.</div>';
+
+        const lockRows = state.locks.filter(matchesQuery);
+        $('locksCount').textContent = `${fmtNum(lockRows.length)} entries`;
+        $('locksWrap').innerHTML = lockRows.length
+          ? `<table class="data-table">
+              <thead><tr><th>Date</th><th>Account</th><th>Status Change</th><th>Region</th><th class="num-col">Games</th></tr></thead>
+              <tbody>${lockRows.map((ev) => {
+                const name = ev.persona_name && ev.persona_name !== ev.id ? ev.persona_name : ev.id;
+                const cls = ev.is_lock ? 'lock-bad' : 'delta-up';
+                return `<tr>
+                  <td class="tabular">${esc(fmtDate(ev.timestamp))}</td>
+                  <td><a href="./profile.html?id=${encodeURIComponent(ev.id)}" style="font-weight:600;color:var(--text-primary);">${esc(name)}</a><div class="tabular" style="font-size:0.74rem;color:var(--text-muted);">${esc(ev.id)}</div></td>
+                  <td><span style="color:var(--text-muted);">${esc(ev.prev_status || 'Unlocked')}</span> → <span class="${cls}">${esc(ev.next_status || 'Unlocked')}</span></td>
+                  <td>${flagHtml(ev.current_region)}</td>
+                  <td class="num-col tabular">${fmtNum(ev.game_count)}</td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table>`
+          : '<div class="empty-msg">No matching lock updates found.</div>';
+
+        const gameRows = state.games.filter(matchesQuery);
+        $('gamesCount').textContent = `${fmtNum(gameRows.length)} entries`;
+        $('gamesWrap').innerHTML = gameRows.length
+          ? `<table class="data-table">
+              <thead><tr><th>Date</th><th>Account</th><th>Region</th><th class="num-col">Previous</th><th class="num-col">Current</th><th class="num-col">Delta</th></tr></thead>
+              <tbody>${gameRows.map((ev) => {
+                const name = ev.persona_name && ev.persona_name !== ev.id ? ev.persona_name : ev.id;
+                const d = Number(ev.delta) || 0;
+                const cls = d >= 0 ? 'delta-up' : 'delta-down';
+                return `<tr>
+                  <td class="tabular">${esc(fmtDate(ev.timestamp))}</td>
+                  <td><a href="./profile.html?id=${encodeURIComponent(ev.id)}" style="font-weight:600;color:var(--text-primary);">${esc(name)}</a><div class="tabular" style="font-size:0.74rem;color:var(--text-muted);">${esc(ev.id)}</div></td>
+                  <td>${flagHtml(ev.current_region)}</td>
+                  <td class="num-col tabular">${fmtNum(ev.prev_games)}</td>
+                  <td class="num-col tabular">${fmtNum(ev.new_games)}</td>
+                  <td class="num-col tabular ${cls}">${d > 0 ? `+${fmtNum(d)}` : fmtNum(d)}</td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table>`
+          : '<div class="empty-msg">No matching library jumps found.</div>';
+
+        const newIdRows = state.newIds.filter(matchesQuery);
+        $('newIdsCount').textContent = `${fmtNum(newIdRows.length)} entries`;
+        $('newIdsWrap').innerHTML = newIdRows.length
+          ? `<table class="data-table">
+              <thead><tr><th>Date Added</th><th>Account</th><th>Region</th><th>Groups</th><th class="num-col">Games</th></tr></thead>
+              <tbody>${newIdRows.map((ev) => {
+                const name = ev.persona_name && ev.persona_name !== ev.id ? ev.persona_name : ev.id;
+                const groups = Array.isArray(ev.groups) && ev.groups.length
+                  ? ev.groups.map((g) => GROUP_LABELS[g] || g).join(', ')
+                  : '—';
+                return `<tr>
+                  <td class="tabular">${esc(fmtDate(ev.timestamp))}</td>
+                  <td><a href="./profile.html?id=${encodeURIComponent(ev.id)}" style="font-weight:600;color:var(--text-primary);">${esc(name)}</a><div class="tabular" style="font-size:0.74rem;color:var(--text-muted);">${esc(ev.id)}</div></td>
+                  <td>${flagHtml(ev.current_region)}</td>
+                  <td style="font-size:0.8rem;color:var(--text-secondary);">${esc(groups)}</td>
+                  <td class="num-col tabular">${fmtNum(ev.owned_games_count ?? ev.game_count)}</td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table>`
+          : '<div class="empty-msg">No matching newly added IDs found.</div>';
+      }
+
+      async function load() {
+        try {
+          const data = await window.TrackerAPI.get('api/activity');
+          const changes = data.recent_changes || {};
+          state.regions = Array.isArray(changes.region_changes) ? changes.region_changes : [];
+          state.locks = Array.isArray(changes.lock_changes) ? changes.lock_changes : [];
+          state.games = Array.isArray(changes.notable_game_changes) ? changes.notable_game_changes : [];
+          state.newIds = Array.isArray(changes.new_accounts) ? changes.new_accounts : [];
+
+          if (!state.newIds.length) {
+            try {
+              const accPayload = await window.TrackerAPI.get('api/accounts?limit=10000');
+              const rows = Array.isArray(accPayload.accounts) ? accPayload.accounts : [];
+              state.newIds = rows
+                .map((a) => ({
+                  id: String(a.id),
+                  persona_name: a.persona_name || String(a.id),
+                  current_region: a.current_region || 'ZZ',
+                  game_count: Number(a.game_count) || 0,
+                  owned_games_count: a.owned_games_count ?? null,
+                  groups: Array.isArray(a.groups) ? a.groups : [],
+                  timestamp: Array.isArray(a.timestamps) && a.timestamps.length ? Number(a.timestamps[0]) || 0 : 0
+                }))
+                .filter((a) => a.timestamp > 0)
+                .sort((a, b) => b.timestamp - a.timestamp || a.id.localeCompare(b.id))
+                .slice(0, 50);
+            } catch {
+              // ignore fallback error
+            }
+          }
+
+          const refreshDate = data.last_refresh_at ? window.TrackerAPI.formatRelativeUpdate(data.last_refresh_at) : '';
+          $('syncMetaNote').textContent = `${fmtNum(state.regions.length)} region changes · ${fmtNum(state.locks.length)} lock updates · ${fmtNum(state.games.length)} library jumps · ${fmtNum(state.newIds.length)} new IDs${refreshDate ? ` · Synced ${refreshDate}` : ''}`;
+
+          $('tabRegions').textContent = `Region Changes (${fmtNum(state.regions.length)})`;
+          $('tabLocks').textContent = `Lock Updates (${fmtNum(state.locks.length)})`;
+          $('tabGames').textContent = `Library Jumps (${fmtNum(state.games.length)})`;
+          $('tabNewIds').textContent = `New IDs Added (${fmtNum(state.newIds.length)})`;
+
+          renderAll();
+        } catch (err) {
+          $('syncMetaNote').textContent = `Failed to load sync activity: ${err.message}`;
+        }
+      }
+
+      $('feedTabBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-tab]');
+        if (!btn) return;
+        state.tab = btn.dataset.tab;
+        syncTabs();
+      });
+
+      $('activitySearchInput').addEventListener('input', (e) => {
+        state.query = e.target.value.trim().toLowerCase();
+        renderAll();
+      });
+
+      readInitialTab();
+      load();
+    })();
+  </script>
+  <script src="./js/quickSearch.js"></script>
+</body>
+</html>
